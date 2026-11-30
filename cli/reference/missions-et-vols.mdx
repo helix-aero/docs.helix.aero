@@ -4,7 +4,7 @@ description: "Reference of the tools that read the state of the planner, open or
 icon: "folder-open"
 ---
 
-These nine tools cover the life of a mission: reading the state of the application, opening or creating a mission, adding and selecting flights, and choosing the equipment.
+These ten tools cover the life of a mission: reading the state of the application, opening or creating a mission, adding and selecting flights, and choosing or creating the equipment.
 
 | Tool | Role |
 |---|---|
@@ -17,6 +17,7 @@ These nine tools cover the life of a mission: reading the state of the applicati
 | [`flight_select`](#flight_select) | Makes a flight active. |
 | [`flight_configure`](#flight_configure) | Sets the name, aircraft and sensor of a flight. |
 | [`equipment_list`](#equipment_list) | Lists the aircraft and sensors of the catalog. |
+| [`equipment_create`](#equipment_create) | Creates an aircraft or a sensor, from a copy or from a blank sheet. |
 
 A mission contains one or several **flights**, and a flight contains **elements** (the tasks of the application: zone, corridor, waypoint…). See [Manage flights](/flight-planner/missions/vols).
 
@@ -141,6 +142,7 @@ helix-cli flight_configure --name "Flight 1" --aircraftId <aircraftId> --sensorI
 - An unknown `aircraftId` or `sensorId` gives `NOT_FOUND`, with the hint to check `equipment_list`.
 - With no flight in the mission, the command gives `NOT_FOUND` and invites you to run `flight_add`.
 - A sensor given in the call is applied to the elements of the flight that exist at that moment. Configure the flight **after** adding its zones.
+- With `name` alone, the flight is only renamed: its computed plans stay valid. Giving an aircraft or a sensor, on the other hand, makes the plans out of date.
 
 ## `equipment_list`
 
@@ -155,7 +157,39 @@ Lists the aircraft and sensors of the catalog, to obtain the identifiers that `f
 helix-cli equipment_list --kind sensor --query "wide"
 ```
 
-**Result:** an `aircraft` list and/or a `sensors` list, depending on `kind`. Each entry has its `id`, its `name`, its `manufacturer` and its `type`.
+**Result:** an `aircraft` list and/or a `sensors` list, depending on `kind`. Each entry has its `id`, its `name`, its `manufacturer`, its `type` and `userMade`, which is `true` for an entry that you created (see [`equipment_create`](#equipment_create)) and `false` for an entry of the catalog.
+
+## `equipment_create`
+
+Creates an aircraft or a sensor, the way the **Catalog** screen does. An entry of the catalog is **never modified in place**: you start from a copy of an existing entry, or from a blank sheet, and you change the fields you want.
+
+| Argument | Type | Required | Description |
+|---|---|---|---|
+| `kind` | `aircraft` or `sensor` | Yes | What to create. |
+| `fromId` | text | One of the two | Identifier of the entry to copy, as returned by `equipment_list`. |
+| `type` | `drone`, `airplane` or `helicopter` (aircraft); `camera`, `thermal` or `lidar` (sensor) | One of the two | Type of a blank sheet. |
+| `fields` | object | No | The fields to set, by name. Their value is a text or a number. |
+| `compatibleSensorIds` | list of text | No | Sensors compatible with the new aircraft (aircraft only). |
+
+Give `fromId` **or** `type`, not both and not neither.
+
+Fields of an aircraft: `name`, `callSign`, `droneType`, `flightControlStack`, `cruiseSpeedKmh`, `maxHorizontalSpeedMs`, `maxFlightTimeMin`, `ceilingM`, `climbRateMs`, `descentRateMs`, `maxClimbRateMs`, `maxDescentRateMs`, `minTurnRadiusM`, `maxBankDeg`, `stallSpeedMs`, `maxTurnRateDegS`, `minObstacleClearanceM`, `maxRangeM` and `maxPayloadKg`.
+
+Fields of a sensor: `name`, `manufacturer`, `imageWidthPx`, `imageHeightPx`, `pixelSizeUm`, `sensorWidthMm`, `sensorHeightMm`, `focalLengthsMm`, `intervalS`, `recommendedSpeedMs`, `fovAcrossDeg`, `maxRangeM`, `prrHz`, `wavelengthNm` and `beamDivergenceMrad`.
+
+```sh
+helix-cli equipment_create --kind sensor --fromId <sensorId> --fields.name "Wide, custom lens" --fields.focalLengthsMm 24
+helix-cli equipment_create --kind aircraft --type drone --fields.name "My drone" --fields.cruiseSpeedKmh 54 --fields.maxFlightTimeMin 30
+```
+
+**Result:** `id`, `kind`, `type` and `name` of the new entry. It is saved in your catalog and can be used at once with [`flight_configure`](#flight_configure).
+
+The tool applies the same rules as the **Save** button of the sheet:
+
+- **Missing mandatory fields:** refused with `INVALID_ARGS`, and the answer lists the fields to give.
+- **Unknown field:** refused with `INVALID_ARGS`, and the answer lists the known fields.
+- **Field that this entry does not accept:** refused. For example, the flight controller of a copy that you made yourself cannot be set to a DJI platform.
+- **Unknown `fromId`:** `NOT_FOUND`, with the hint to check `equipment_list`.
 
 ## See also
 

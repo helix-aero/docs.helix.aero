@@ -4,7 +4,7 @@ description: "Connect Claude Desktop, Cursor or another AI assistant to Flight P
 icon: "plug"
 ---
 
-AI assistants such as Claude Desktop or Cursor speak **MCP** (Model Context Protocol). With the MCP bridge of `helix-cli`, such an assistant can use the same 31 tools as the command line: read the state of the mission, add a zone, set the parameters, compute the plan, run the quality check, export.
+AI assistants such as Claude Desktop or Cursor speak **MCP** (Model Context Protocol). With the MCP bridge of `helix-cli`, such an assistant can use the same 39 tools as the command line: read the state of the mission, add a zone, set the parameters, compute the plan, run the quality check, export.
 
 ## How it works
 
@@ -92,7 +92,7 @@ The note under **Status** reminds you that the server starts with the applicatio
 
 ## What the assistant sees
 
-- **The tools:** the 31 tools of the [command reference](/cli/reference/missions-et-vols), with their description (in English) and the schema of their arguments. Tools that only read are marked as such.
+- **The tools:** the 39 tools of the [command reference](/cli/reference/missions-et-vols), with their description (in English) and the schema of their arguments. Tools that only read are marked as such.
 - **A usage hint:** the server tells the assistant the typical order of use: list the missions, open one, read its geometry, select or add an element, set the parameters, compute the plan, run the quality check. Distances are in meters, angles in degrees, coordinates in WGS84, and the tools act on the active element.
 - **Errors it can read:** when a tool fails, the assistant receives the text `CODE: message`, flagged as an error, so that it can correct its call. A tool that does not exist is reported as a protocol error.
 - **Progress:** for long operations (plan, quality check), an assistant that asks for it receives progress notifications.

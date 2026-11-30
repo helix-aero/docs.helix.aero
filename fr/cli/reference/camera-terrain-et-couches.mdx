@@ -4,7 +4,7 @@ description: "Référence des outils qui lisent et placent la caméra, cadrent u
 icon: "camera"
 ---
 
-Ces cinq outils commandent ce que vous voyez sur le globe et donnent accès au terrain.
+Ces six outils commandent ce que vous voyez sur le globe et donnent accès au terrain et à la météo du vol.
 
 | Outil | Rôle |
 |---|---|
@@ -12,6 +12,7 @@ Ces cinq outils commandent ce que vous voyez sur le globe et donnent accès au t
 | [`camera_set`](#camera_set) | Place la caméra, par des angles ou en visant une cible. |
 | [`camera_frame`](#camera_frame) | Amène la caméra sur un élément ou sur toute la mission. |
 | [`terrain_at`](#terrain_at) | Donne la hauteur du sol en un point. |
+| [`weather_get`](#weather_get) | Lit le panneau **Météo** : stations, METAR, TAF et heures du soleil. |
 | [`layers_set`](#layers_set) | Affiche ou masque des couches. |
 
 ## Les hauteurs : HAE, AMSL et AGL
@@ -126,6 +127,41 @@ helix-cli terrain_at --lat 42.302 --lon 9.153
 | `geoidUndulationM` | Ondulation du géoïde en ce point, en mètres. `groundAmslM` vaut `groundHaeM` moins cette valeur. |
 
 Les valeurs sont arrondies au centimètre. Si aucune hauteur de terrain n'est disponible en ce point, la commande donne `NOT_FOUND` (`aucune hauteur de terrain à ce point`).
+
+## `weather_get`
+
+Lit ce que montre le panneau **Météo** pour le vol actif : les stations météo retenues pour l'appareil, le départ et l'arrivée, leurs bulletins METAR et TAF, et le lever et le coucher du soleil.
+
+| Argument | Type | Obligatoire | Description |
+|---|---|---|---|
+| `date` | texte | Non | Jour du vol, `AAAA-MM-JJ`. Vide : temps réel. |
+| `station` | texte | Non | Code OACI de la station à utiliser pour le vol, à la place de la plus proche. Vide : la plus proche. |
+| `departure` | texte | Non | Code OACI de la station de départ. Vide : la plus proche. |
+| `arrival` | texte | Non | Code OACI de la station d'arrivée. Vide : la plus proche. |
+| `refresh` | `true` ou `false` | Non | Redemande les bulletins. |
+
+```sh
+helix-cli weather_get --pretty
+helix-cli weather_get --date 2026-12-04 --station LFKJ
+```
+
+**Résultat :**
+
+| Champ | Contenu |
+|---|---|
+| `date`, `utc` | Le jour affiché, et si les heures sont en UTC. |
+| `drone`, `departure`, `arrival` | La station retenue pour chaque point du vol. |
+| `icaos` | Les codes OACI des stations utilisées. |
+| `routeM` | Longueur de la route, en mètres. |
+| `loading` | `true` tant que les bulletins sont en cours de récupération. |
+| `error` | La raison si la récupération a échoué, sinon `null`. |
+| `metars`, `tafs` | Les bulletins, sous la forme `{ "icao": …, "raw": … }`, avec le texte tel que la station l'a émis. |
+| `solar` | `sunrise`, `sunset`, `noon` et `dayLength` au point de référence du vol, ou `null`. |
+
+À savoir :
+
+- Les bulletins sont récupérés en arrière-plan. Le premier appel, ou un appel qui change la `date` ou une station, répond avec `loading` à `true` et sans bulletin : **rappelez** jusqu'à ce que `loading` passe à `false`.
+- Une `date` qui n'est pas au format `AAAA-MM-JJ` donne `INVALID_ARGS`.
 
 ## `layers_set`
 

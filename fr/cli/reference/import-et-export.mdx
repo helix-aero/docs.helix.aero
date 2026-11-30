@@ -4,13 +4,14 @@ description: "Référence des outils qui importent des zones et des obstructions
 icon: "file-export"
 ---
 
-Ces trois outils lisent et écrivent des fichiers. Ils font le même travail que le menu **Import** et la fenêtre **Export** de l'application. Voir [Importer des données](/fr/flight-planner/import-export/importer) et [Exporter le plan de vol](/fr/flight-planner/import-export/exporter).
+Ces quatre outils lisent et écrivent des fichiers, ou envoient les vols à DJI Pilot. Ils font le même travail que le menu **Import** et la fenêtre **Export** de l'application. Voir [Importer des données](/fr/flight-planner/import-export/importer) et [Exporter le plan de vol](/fr/flight-planner/import-export/exporter).
 
 | Outil | Rôle |
 |---|---|
 | [`kml_import`](#kml_import) | Importe des polygones de fichiers en zones. |
 | [`obstructions_import`](#obstructions_import) | Importe des obstructions depuis un fichier. |
 | [`mission_export`](#mission_export) | Écrit la mission en fichier KMZ, KML ou .helix. |
+| [`cloud_push`](#cloud_push) | Envoie des vols à DJI Cloud, pour DJI Pilot. |
 
 <Warning>
 Les chemins que vous donnez sont **lus et écrits par l'application**, pas par `helix-cli`. Donnez toujours des chemins absolus, sur un disque que l'application peut atteindre. Voir [Arguments](/fr/cli/utilisation/arguments#chemins-de-fichiers).
@@ -70,6 +71,7 @@ Pour ajouter une seule obstruction à partir de ses coordonnées, utilisez [`obs
 | `format` | `kmz`, `kml` ou `helix` | Oui | Le format du fichier. |
 | `path` | texte | Oui | Le chemin du fichier à écrire. |
 | `flightIds` | liste de textes | Non | Les vols à exporter. Par défaut, le vol actif. |
+| `altitude` | `amsl` ou `relative` | Non | `kmz` seulement : altitudes au-dessus du niveau de la mer, ou relatives au point de décollage. Par défaut, le choix de la fenêtre **Export**. |
 
 Les formats :
 
@@ -92,6 +94,25 @@ helix-cli mission_export --format kml --path "C:/Missions/corte-lot3.kml" --flig
 - Chaque format suit les règles de licence de l'interface. Un format que votre licence n'autorise pas donne `LICENSE_REQUIRED` et le code de sortie 4.
 - Si l'export est refusé ou échoue, la commande se termine avec la vraie raison, par exemple un terrain manquant ou un appareil absent. Les mêmes contrôles que dans la fenêtre **Export** s'appliquent.
 - Sans vol à exporter, la commande donne `NOT_FOUND` (`aucun vol à exporter`). Un `path` vide donne `INVALID_ARGS`.
+
+## `cloud_push`
+
+Envoie des vols à **DJI Cloud** : le KMZ de wayline est stocké sur le portail Helix et DJI Pilot l'y récupère. C'est le choix **Cloud** de la fenêtre **Envoyer à DJI Pilot**.
+
+| Argument | Type | Obligatoire | Description |
+|---|---|---|---|
+| `flightIds` | liste de textes | Non | Les vols à envoyer. Par défaut, le vol actif. |
+
+```sh
+helix-cli cloud_push --flightIds <vol1> --flightIds <vol2>
+```
+
+À savoir :
+
+- Un vol sans plan calculé, ou sans appareil DJI, est **ignoré**, et la réponse donne la raison pour chaque vol.
+- L'outil exige la licence Cloud et une session en ligne. Sans elles, la commande se termine avec la raison.
+- La commande peut durer jusqu'à 180 secondes.
+- L'envoi vers le **pont local** de DJI Pilot (même réseau que la radiocommande) se fait depuis la fenêtre **Envoyer à DJI Pilot** de l'application, pas par cet outil.
 
 ## Voir aussi
 
