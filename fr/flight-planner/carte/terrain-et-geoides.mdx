@@ -1,99 +1,196 @@
 ---
 title: "Terrain (MNT) et géoïdes"
-description: "Comprendre le rôle du relief dans le calcul des altitudes, ajouter ou télécharger un modèle numérique de terrain, gérer les grilles de géoïdes et purger le cache terrain."
+description: "Comprendre le rôle du relief dans le calcul des altitudes, gérer les sources de relief (Copernicus, SRTM, haute définition, tuiles photoréalistes, vos propres MNT), les grilles de géoïdes et le cache terrain."
 icon: "mountain"
 ---
 
-Le relief change l'altitude réelle de votre drone ou de votre avion au-dessus du sol. Helix utilise un **Modèle numérique d'élévation (MNT)** pour connaître le sol sous chaque point du vol, et des **géoïdes** pour convertir les altitudes entre la référence GPS et le niveau de la mer.
+Le relief change la hauteur réelle de votre drone ou de votre avion au-dessus du sol. Helix utilise un **modèle numérique d'élévation** (MNT, ou DEM en anglais) : une carte qui donne l'altitude du sol en chaque point. Il sert à afficher le relief et à calculer les trajectoires.
 
 ## Pourquoi le terrain compte
 
-Le mode d'altitude du vol décide de la référence utilisée. Il se règle dans l'onglet **VOL** du panneau **Tâches**, champ **Mode** :
+Le mode d'altitude du vol décide de la référence utilisée. Il se règle dans l'onglet **VOL** du panneau **Tâches** (voir [Onglet VOL](/fr/flight-planner/parametres/onglet-vol)).
 
-| Mode | Ce que cela veut dire | Quand l'utiliser |
-|---|---|---|
-| **AMSL** | Altitude au-dessus du niveau de la mer, constante sur le tracé. | Vol à altitude constante. |
-| **AGL** | Hauteur au-dessus du sol, en suivant le relief. | Drones uniquement. |
-| **iAGL** | Hauteur au-dessus du sol, en suivant le relief. | Vol qui doit suivre le terrain. |
+| Mode | Ce que cela veut dire |
+|---|---|
+| **AMSL** | Altitude au-dessus du niveau de la mer. Elle ne change pas le long du tracé. |
+| **AGL** / **IAGL** | Hauteur au-dessus du sol. Le vol suit le relief. |
 
-Helix refuse certaines combinaisons et l'indique à l'écran :
+Sans relief chargé sur la zone, un calcul qui suit le terrain est impossible. Helix affiche alors **MNT indisponible** avec le message « Le MNT n'est pas chargé sur cette zone. Zoomez sur l'AOI puis recalculez. » Faites ce qu'il dit : zoomez sur la zone, puis relancez le calcul.
 
-- Le mode **AGL** est réservé aux drones. Pour un avion, l'écran propose **iAGL** ou **AMSL**.
-- Si l'altitude **AMSL** passe sous le relief de la zone, Helix l'indique. Augmentez l'altitude, ou passez en mode **AGL** ou **iAGL**.
+Si une altitude AMSL passe sous le relief de la zone, Helix l'indique et vous demande de monter l'altitude.
 
-Sans MNT chargé sur la zone, le calcul ne peut pas suivre le relief. Helix affiche alors le message « MNT indisponible » : zoomez sur la zone, puis recalculez.
+## La section Terrain
 
-## Les altitudes : AMSL et HAE
+<Steps>
+  <Step title="Ouvrir le panneau">
+    Cliquez sur l'icône **Carte / Sources** dans la barre verticale à droite de l'écran.
+  </Step>
+  <Step title="Passer à Terrain">
+    Dans la colonne d'icônes à gauche du panneau, cliquez sur **Terrain**.
+  </Step>
+</Steps>
 
-Le GPS mesure une altitude par rapport à une surface mathématique lisse, l'**ellipsoïde** (on l'appelle **HAE**, hauteur ellipsoïdale). Cette surface ne suit pas exactement la mer ni les reliefs. Le **géoïde** est la surface qui suit le niveau moyen de la mer, et l'altitude **AMSL** se mesure par rapport à lui. Entre les deux, l'écart varie d'un endroit à l'autre : une grille de géoïde permet donc de convertir l'un en l'autre.
-
-```mermaid
-flowchart LR
-    A["Altitude GPS (HAE, ellipsoïde)"] -->|"grille de géoïde"| B["Altitude AMSL (niveau de la mer)"]
-```
-
-## Fenêtre Modèle numérique d'élévation
-
-La fenêtre s'intitule **Modèle numérique d'élévation** et liste les sources de relief disponibles.
-
-<Frame caption="La fenêtre Modèle numérique d'élévation (MNT)">
-  <img src="/images/flight-planner/mnt.png" alt="Fenêtre Modèle numérique d'élévation avec la source Tuiles photoréalistes et le bouton Ajouter un DEM" />
+<Frame caption="La section Terrain : tuiles photoréalistes, sources de relief et boutons du bas">
+  <img src="/images/flight-planner/mnt.png" alt="Section Terrain avec la ligne Tuiles photoréalistes, les sources GLO30, SRTM1 et Haute définition, et les boutons Ajouter et Pré-charger l'AOI" />
 </Frame>
 
-### Sources proposées
+La liste montre, de haut en bas, la ligne **Tuiles photoréalistes**, puis les sources de relief par ordre de priorité : vos propres MNT (en tête), **Haute définition**, **GLO30** et **SRTM1**.
 
-- **Tuiles photoréalistes** (portée **Mondial**) : relief issu des tuiles 3D de la carte.
-- **GLO30**, **SRTM1** et **Haute définition** (de 0,5 à 30 m) : modèles de relief intégrés à Helix.
+### Les sources de relief
 
-La liste **DEM actifs** indique les sources actives. La mention **Utilisé pour le calcul** signale celle qui sert au calcul.
+| Source | Résolution | Affichée par défaut | Utilisée au calcul par défaut |
+|---|---|---|---|
+| Vos propres MNT | selon le fichier | Oui | Oui (au moment de l'import) |
+| **Haute définition** | de 0,5 à 30 m selon la région | Non | Non |
+| **GLO30** | 30 m, mondial | Oui | Oui |
+| **SRTM1** | 30 m | Non | Non |
 
-### Ajouter un DEM
+Ces trois sources sont intégrées : on peut les masquer, pas les supprimer. L'icône **i** de la ligne **Haute définition** (infobulle **À propos de cette donnée**) explique que c'est une fusion de sources ouvertes (Copernicus, IGN RGE ALTI, LiDAR HD…) : très précise, mais elle peut montrer des défauts venant des fournisseurs de données.
 
-1. Cliquez sur **Ajouter un DEM** en bas de la fenêtre.
-2. Donnez un **Nom du DEM**.
-3. Choisissez le fichier. Helix accepte un raster, un nuage de points ou une pyramide **.hdem**.
-4. Pour un nuage de points, cliquez sur **Classes…** pour choisir les classes à importer.
-5. Vérifiez le champ **SCR** (système de coordonnées). Helix le propose à partir du fichier.
-6. Vérifiez la **Référence verticale**. Elle est indiquée comme « déclaré par le fichier » ou « déduit du nom du fichier ».
+### Les commandes d'une ligne
 
-Pendant l'import, Helix affiche les étapes : **Analyse**, **Lecture**, **Rastérisation**, **Pyramide** puis **Enregistrement**. Le message **DEM importé** confirme la fin.
+| Commande | Ce qu'elle fait |
+|---|---|
+| **Œil** | Affiche ou masque la source sur la carte. |
+| Case **Calcul** (icône de puce) | Coché : la source sert aussi aux calculs (AGL, iAGL, contrôle qualité). Décoché : affichage seul. |
+| **Pastille** de résolution | Rappelle la précision de la source. |
+| **↑** et **↓** | Changent la priorité. La source du haut l'emporte sur celles du dessous, là où elles se recouvrent. Vous pouvez aussi **glisser-déposer** une ligne. |
+| Icône de **dossier** | Ouvre le dossier du fichier (vos MNT seulement). |
+| **Corbeille** | Supprime la source (vos MNT seulement, avec confirmation). |
 
-### Téléchargement
+<Note>
+Il faut toujours au moins une source cochée **Calcul**. Pour en changer, cochez d'abord la nouvelle, puis décochez l'ancienne.
+</Note>
 
-Pour télécharger le relief de la zone du vol à l'avance, cliquez sur **Pré-télécharger AOI** au bas de la fenêtre. Le bouton est grisé tant qu'aucune zone n'est prête.
+À la suppression d'un MNT, la fenêtre précise si le fichier de travail créé par Helix est effacé du disque (**La pyramide importée sera effacée du disque.**) ou si votre fichier d'origine est conservé (**La pyramide d'origine n'est pas effacée (fichiers hors de l'app).**).
 
-{/* CAPTURE À FAIRE : fenêtre Ajouter un DEM après sélection d'un fichier, avec Nom du DEM, SCR et Référence verticale */}
+### Tuiles photoréalistes
+
+La première ligne affiche le relief en 3D photoréaliste (bâtiments, arbres). Elle est **mondiale** et désactivée par défaut.
+
+<Steps>
+  <Step title="Saisir votre jeton">
+    Allez dans **Réglages**, onglet **Compte**, et saisissez votre **Jeton Cesium ion**. Il est gardé sur cet ordinateur uniquement. Tant qu'il manque, l'œil est grisé (infobulle **Jeton Cesium ion requis — Réglages**).
+  </Step>
+  <Step title="Activer l'affichage">
+    Revenez sur la ligne **Tuiles photoréalistes** et cliquez sur l'œil.
+  </Step>
+  <Step title="Utiliser pour le calcul (facultatif)">
+    Cochez la case **Calcul** : les vols en AGL et iAGL se calculent alors sur cette surface (toits, cime des arbres) au lieu du MNT. La case n'est active que quand l'œil est allumé.
+  </Step>
+</Steps>
+
+Si Cesium refuse le jeton, le message **Jeton Cesium ion refusé** s'affiche avec un code d'erreur : vérifiez le jeton dans **Réglages**, onglet **Compte**.
+
+## Ajouter votre propre MNT
+
+Utile quand vous avez un relevé plus précis que les sources intégrées (LiDAR, MNT d'un institut cartographique…).
+
+<Steps>
+  <Step title="Choisir les fichiers">
+    En bas de la section **Terrain**, cliquez sur **Ajouter**. Sélectionnez un ou plusieurs fichiers d'élévation : LAS, LAZ, GeoTIFF (.tif, .tiff), HGT, HDEM, XYZ, CSV ou JSON.
+  </Step>
+  <Step title="Attendre l'analyse">
+    La fenêtre **Ajouter un DEM** s'ouvre. Helix affiche **Analyse du fichier…** puis un résumé sous le nom du fichier, par exemple « Raster • emprise 363 955 m² » (pour un nuage de points, le nombre de points est aussi indiqué).
+  </Step>
+  <Step title="Nommer le MNT">
+    Dans **Nom du DEM**, tapez un nom parlant, par exemple « LiDAR Ajaccio 50 cm ». Par défaut, Helix reprend le nom du fichier.
+  </Step>
+  <Step title="Choisir les classes (nuage de points)">
+    Pour un nuage de points LAS ou LAZ, la ligne **Classes LAS** résume ce qui sera lu. Cliquez sur **Classes…** pour choisir. Voir plus bas.
+  </Step>
+  <Step title="Régler la résolution">
+    Sous **Résolution de la pyramide**, gardez **Pleine résolution** (choix par défaut, précision du fichier indiquée entre parenthèses) ou choisissez **Décimer au pas de** et saisissez un pas en mètres. Un pas plus grand donne un fichier plus léger et moins précis. Il doit être au moins égal à la résolution du fichier ; par défaut Helix propose le double.
+  </Step>
+  <Step title="Vérifier le SCR">
+    Le **SCR** est le système de coordonnées du fichier. Helix le propose quand le fichier le déclare. Sinon il est indiqué en rouge : **Non déclaré par le fichier : choisissez-le.** Tapez un code ou un nom dans le champ (par exemple « 2154 », « Lambert-93 » ou « UTM 32N ») et cliquez sur le résultat.
+  </Step>
+  <Step title="Choisir la référence verticale">
+    Sous **Référence verticale**, choisissez la grille de géoïde qui correspond aux altitudes du fichier. Les grilles sont proposées une fois l'emprise du fichier et le catalogue en ligne connus ; Helix en suggère une quand il le peut (mention « suggéré »). Le choix **Aucun géoïde (hauteurs ellipsoïdales)** lit les altitudes comme des hauteurs GPS brutes. Une grille « non téléchargée » se télécharge à l'import. Le bouton **Gérer les géoïdes** ouvre la liste complète.
+  </Step>
+  <Step title="Importer">
+    Cliquez sur **Importer**. Des étapes s'affichent : **Analyse**, **Lecture**, **Rastérisation**, **Pyramide**, **Enregistrement**. Le message **DEM importé** confirme la fin. Le nouveau MNT passe en haut de la liste, et il est prioritaire sur les autres dans son emprise.
+  </Step>
+</Steps>
+
+<Frame caption="La fenêtre Ajouter un DEM, avec le nom, la résolution, le SCR et la référence verticale">
+  <img src="/images/flight-planner/terrain-ajouter-dem.png" alt="Fenêtre Ajouter un DEM après sélection d'un fichier" />
+</Frame>
+
+<Warning>
+Si le fichier est dans un système de coordonnées national sans géoïde choisi, Helix prévient : les altitudes seront lues comme des hauteurs ellipsoïdales, avec un écart qui peut atteindre une cinquantaine de mètres (environ 48 m en Corse). Choisissez la grille du système d'altitude de votre fichier.
+</Warning>
+
+Si vous importez une pyramide **.hdem** déjà prête, Helix l'enregistre telle quelle : elle n'est ni copiée ni jamais effacée par l'app.
+
+### Choisir les classes d'un nuage de points
+
+Un nuage LAS ou LAZ classe ses points (sol, végétation, bâtiments, bruit…). Pour un MNT, on garde en général le sol.
+
+<Steps>
+  <Step title="Ouvrir la fenêtre">
+    Dans **Ajouter un DEM**, cliquez sur **Classes…**. La fenêtre **Classes à importer** s'ouvre.
+  </Step>
+  <Step title="Compter les classes">
+    Cliquez sur **Compter les classes**. Une barre de progression s'affiche (**Annuler le comptage** l'interrompt). Le tableau donne pour chaque classe son code, son nom, son nombre de points et sa part.
+  </Step>
+  <Step title="Cocher ce qu'il faut garder">
+    Les classes de bruit sont décochées par défaut. **Tout cocher**, **Aucune** et **Rétablir par défaut** aident à aller vite. La ligne « withheld » regroupe les points mis de côté par le producteur du fichier : décochée par défaut.
+  </Step>
+  <Step title="Filet anti-pics">
+    La case **Écarter les points isolés (filet anti-pics)** est cochée par défaut. Elle retire les points sans voisins et les amas flottants (oiseaux, reflets). Laissez-la cochée sauf besoin précis.
+  </Step>
+  <Step title="Valider">
+    **Retour** revient à la fenêtre précédente, **Importer** lance l'import.
+  </Step>
+</Steps>
+
+## Pré-charger le relief d'une zone
+
+Le bouton vert **Pré-charger l'AOI**, en bas de la section **Terrain**, télécharge à l'avance le fond de carte et le relief d'une zone, pour travailler sans connexion. Il lance le même tracé que **TRACER UNE ZONE** de la section **Zone offline** : voir [Zones offline](/fr/flight-planner/carte/zones-offline).
 
 ## Réglages → Géoïdes
 
-Les géoïdes servent à convertir les altitudes. Ils se gèrent dans **Réglages**, onglet **Géoïdes**.
+Un **géoïde** est la surface qui suit le niveau moyen de la mer. Le GPS, lui, mesure par rapport à une forme mathématique lisse : l'**ellipsoïde** (altitude **HAE**). L'écart entre les deux change d'un endroit à l'autre ; une **grille de géoïde** permet de passer de l'un à l'autre (altitude **AMSL**, au-dessus du niveau de la mer).
 
 <Frame caption="Réglages, onglet Géoïdes : bouton GÉRER">
   <img src="/images/flight-planner/reglages-geoides.png" alt="Réglages, onglet Géoïdes, avec la ligne Grilles de transformation verticale et le bouton GÉRER" />
 </Frame>
 
-1. Ouvrez **Réglages**, puis l'onglet **Géoïdes**.
-2. Cliquez sur **GÉRER** dans la ligne **Grilles de transformation verticale**.
-3. La fenêtre **Grilles de géoïdes** s'ouvre. Elle indique le nombre de grilles installées et le nombre total disponible.
-4. Cherchez la grille de votre zone de travail dans le champ de recherche (par exemple « Corse »), puis téléchargez-la.
+<Steps>
+  <Step title="Ouvrir la fenêtre">
+    Ouvrez **Réglages**, onglet **Géoïdes**, puis cliquez sur **GÉRER** dans la ligne **Grilles de transformation verticale**. Le nombre de grilles déjà installées est écrit dessous.
+  </Step>
+  <Step title="Chercher la grille">
+    La fenêtre **Grilles de géoïdes** liste les grilles disponibles (nom, système d'altitude, pays, fichier et taille). Tapez par exemple « RAF20 », « Corse » ou « EGM » dans le champ **Rechercher**.
+  </Step>
+  <Step title="Télécharger">
+    Cliquez sur la flèche de téléchargement (**↓**) au bout de la ligne de la grille voulue. Une grille installée est marquée d'une coche, et sa corbeille permet de l'effacer.
+  </Step>
+</Steps>
 
-Si une grille manque, Helix affiche **Géoïde non téléchargé**. Le calcul ne peut pas convertir les altitudes tant que la grille n'est pas installée. Téléchargez-la dans cette fenêtre, puis recalculez le vol.
+En bas de la fenêtre, un compteur indique le nombre de grilles installées sur ce poste (« local ») et celles de la liste de secours, à côté des boutons **Rafraîchir** (recharge le catalogue en ligne) et **Fermer**. Si le catalogue en ligne est injoignable, la liste de secours (hors ligne) est utilisée.
+
+Si une grille manque, Helix affiche **Géoïde non téléchargé** et ne peut pas convertir les altitudes : téléchargez-la, puis recalculez le vol.
 
 ## Réglages → Cache terrain
 
-Le cache terrain garde en local les tuiles de relief et de fond de carte. Cela évite de les retélécharger à chaque ouverture.
+Le cache terrain garde sur votre disque les tuiles de relief et de fond de carte déjà vues. Elles se rechargent plus vite et restent visibles hors ligne sur les zones visitées.
 
 <Frame caption="Réglages, onglet Cache terrain">
   <img src="/images/flight-planner/reglages-cache-terrain.png" alt="Réglages, onglet Cache terrain, avec l'utilisation actuelle, le dossier de cache et la taille maximale" />
 </Frame>
 
-- **Utilisation actuelle** : la place occupée, par exemple « 617 Ko / 5.0 Go ». Le bouton **PURGER LE CACHE** vide le cache.
-- **Dossier de cache** : le dossier où sont stockées les tuiles. **PARCOURIR** permet d'en choisir un autre, puis **SAUVER**.
-- **Taille max du cache** : la limite en Go. Le minimum est de 2 Go. Quand la limite est atteinte, les tuiles les plus anciennes sont supprimées automatiquement. Cliquez sur **SAUVER** après une modification.
+| Réglage | Ce qu'il fait | Par défaut |
+|---|---|---|
+| **Utilisation actuelle** | Montre la place occupée (par exemple « 617 Ko / 5.0 Go »). **PURGER LE CACHE** vide tout ; il faut cliquer une seconde fois pour **confirmer la purge**. Le dossier et la taille maximale ne changent pas. | — |
+| **Dossier de cache** | Où sont rangées les tuiles. **PARCOURIR** permet d'en choisir un autre, puis **SAUVER**. Un disque rapide (SSD) accélère l'affichage. | dossier propre à l'application |
+| **Taille max du cache** | Limite en Go (minimum 2 Go). Quand elle est atteinte, les tuiles les plus anciennes sont supprimées. Cliquez sur **SAUVER** après modification. | 5 Go |
 
 ## Voir aussi
 
 - [Fonds de carte et couches](/fr/flight-planner/carte/fonds-et-couches)
+- [Zones offline](/fr/flight-planner/carte/zones-offline)
 - [Mesurer sur la carte](/fr/flight-planner/carte/mesures)
 - [Altitude, GSD et vitesse (onglet VOL)](/fr/flight-planner/parametres/onglet-vol)
 - [Contrôle qualité (QC)](/fr/flight-planner/qualite/controle-qualite)

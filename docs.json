@@ -26,7 +26,8 @@
                   "flight-planner/index",
                   "flight-planner/demarrage/connexion",
                   "flight-planner/demarrage/premiere-mission",
-                  "flight-planner/demarrage/interface"
+                  "flight-planner/demarrage/interface",
+                  "flight-planner/demarrage/raccourcis"
                 ]
               },
               {
@@ -36,6 +37,7 @@
                   "flight-planner/missions/creer-une-mission",
                   "flight-planner/missions/vols",
                   "flight-planner/missions/taches",
+                  "flight-planner/missions/calcul-du-plan",
                   "flight-planner/missions/decoupe"
                 ]
               },
@@ -52,8 +54,10 @@
                 "group": "Map and tools",
                 "pages": [
                   "flight-planner/carte/fonds-et-couches",
+                  "flight-planner/carte/navigation-3d",
                   "flight-planner/carte/mesures",
                   "flight-planner/carte/terrain-et-geoides",
+                  "flight-planner/carte/zones-offline",
                   "flight-planner/carte/meteo"
                 ]
               },
@@ -67,6 +71,7 @@
                 "group": "Import and export",
                 "pages": [
                   "flight-planner/import-export/importer",
+                  "flight-planner/import-export/import-groupe",
                   "flight-planner/import-export/exporter",
                   "flight-planner/import-export/dji"
                 ]
@@ -131,6 +136,35 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Portal",
+            "groups": [
+              {
+                "group": "Portal: getting started",
+                "pages": [
+                  "portail/index",
+                  "portail/compte"
+                ]
+              },
+              {
+                "group": "Portal: team and subscription",
+                "pages": [
+                  "portail/organisations",
+                  "portail/abonnements-et-droits",
+                  "portail/facturation",
+                  "portail/machines"
+                ]
+              },
+              {
+                "group": "Portal: software and help",
+                "pages": [
+                  "portail/telechargements",
+                  "portail/support",
+                  "portail/faq"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -146,7 +180,8 @@
                   "fr/flight-planner/index",
                   "fr/flight-planner/demarrage/connexion",
                   "fr/flight-planner/demarrage/premiere-mission",
-                  "fr/flight-planner/demarrage/interface"
+                  "fr/flight-planner/demarrage/interface",
+                  "fr/flight-planner/demarrage/raccourcis"
                 ]
               },
               {
@@ -156,6 +191,7 @@
                   "fr/flight-planner/missions/creer-une-mission",
                   "fr/flight-planner/missions/vols",
                   "fr/flight-planner/missions/taches",
+                  "fr/flight-planner/missions/calcul-du-plan",
                   "fr/flight-planner/missions/decoupe"
                 ]
               },
@@ -172,8 +208,10 @@
                 "group": "Carte et outils",
                 "pages": [
                   "fr/flight-planner/carte/fonds-et-couches",
+                  "fr/flight-planner/carte/navigation-3d",
                   "fr/flight-planner/carte/mesures",
                   "fr/flight-planner/carte/terrain-et-geoides",
+                  "fr/flight-planner/carte/zones-offline",
                   "fr/flight-planner/carte/meteo"
                 ]
               },
@@ -187,6 +225,7 @@
                 "group": "Import et export",
                 "pages": [
                   "fr/flight-planner/import-export/importer",
+                  "fr/flight-planner/import-export/import-groupe",
                   "fr/flight-planner/import-export/exporter",
                   "fr/flight-planner/import-export/dji"
                 ]
@@ -248,6 +287,35 @@
                 "pages": [
                   "fr/cli/exemples/scenarios",
                   "fr/cli/aide/depannage"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Portail",
+            "groups": [
+              {
+                "group": "Portail : pour commencer",
+                "pages": [
+                  "fr/portail/index",
+                  "fr/portail/compte"
+                ]
+              },
+              {
+                "group": "Portail : équipe et abonnement",
+                "pages": [
+                  "fr/portail/organisations",
+                  "fr/portail/abonnements-et-droits",
+                  "fr/portail/facturation",
+                  "fr/portail/machines"
+                ]
+              },
+              {
+                "group": "Portail : logiciel et aide",
+                "pages": [
+                  "fr/portail/telechargements",
+                  "fr/portail/support",
+                  "fr/portail/faq"
                 ]
               }
             ]

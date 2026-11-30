@@ -1,137 +1,216 @@
 ---
 title: "Réglages"
-description: "Parcourir les réglages du Flight Planner : compte, licence, préférences, apparence, géoïdes, cache terrain, performance, mises à jour et diagnostics."
+description: "Tous les réglages du Flight Planner : compte, licence, langue et unités, apparence, géoïdes, cache terrain, serveur, performance, mises à jour et diagnostics, avec leurs valeurs par défaut."
 icon: "gear"
 ---
 
-La fenêtre **Réglages** regroupe les paramètres de l'application : votre compte, votre licence, la langue et les unités, l'affichage, le cache des données de terrain et les diagnostics. Vous y passez rarement, sauf pour changer la langue, les unités ou le dossier du cache.
+La fenêtre **Réglages** regroupe les paramètres de l'application. Vous y passez rarement, sauf pour changer la langue, les unités, le dossier du cache ou vérifier votre licence.
 
 ## Ouvrir les réglages
 
-1. Repérez l'icône en forme de **roue dentée** en haut à droite de la fenêtre, à gauche du statut de connexion.
-2. Cliquez dessus. La fenêtre **Réglages** s'ouvre.
-3. Choisissez une section dans la colonne de gauche. Le contenu s'affiche à droite.
+<Steps>
+  <Step title="Cliquer sur la roue dentée">
+    Elle se trouve en haut à droite de la fenêtre, à côté de l'indicateur de synchronisation, sur le tableau de bord comme dans une mission. Les **Réglages** occupent alors toute la fenêtre.
+  </Step>
+  <Step title="Choisir une section">
+    Les sections sont listées dans la colonne de gauche : **Compte**, **Licence**, **Préférences**, **Apparence**, **Géoïdes**, **Cache terrain**, **Serveur**, **Performance**, **Mises à jour** et **Diagnostics**. Le contenu s'affiche à droite.
+  </Step>
+  <Step title="Fermer la fenêtre">
+    Cliquez sur la croix en haut à droite, ou appuyez sur la touche **Échap**.
+  </Step>
+</Steps>
 
-Pour fermer la fenêtre, cliquez sur la croix **×** en haut à droite.
+Les changements s'enregistrent tout de suite. Quand une section a un bouton **Sauver** ou **Sauvegarder**, il faut cliquer dessus (ou appuyer sur **Entrée**) pour valider la valeur saisie.
 
 ## Compte
-
-Cette section affiche l'adresse e-mail du compte connecté et permet de vous déconnecter.
 
 <Frame caption="Réglages, section Compte">
   <img src="/images/flight-planner/reglages-compte.png" alt="Section Compte des réglages avec l'e-mail, le champ Jeton Cesium ion et le bouton Se déconnecter" />
 </Frame>
 
-- **Email** : l'adresse du compte. Elle s'affiche **Non connecté** si aucune session n'est ouverte.
-- **Jeton Cesium ion** : champ masqué pour saisir votre jeton. Cliquez sur l'icône en forme d'œil pour l'afficher. Le jeton reste stocké uniquement sur cet appareil.
-- **Se déconnecter** : ferme la session sur cet appareil.
+| Option | Ce qu'elle fait | Par défaut |
+|---|---|---|
+| **Email** | Affiche l'adresse du compte connecté. Elle indique **Non connecté** si aucune session n'est ouverte. | — |
+| **Jeton Cesium ion** | Votre clé personnelle pour afficher les tuiles 3D photoréalistes sur la carte. Collez-la, puis cliquez sur **Sauvegarder** (ou **Entrée**). L'icône en forme d'œil affiche ou masque la clé. Elle reste uniquement sur cet ordinateur et n'est jamais envoyée à Helix. | Vide |
+| **Se déconnecter** | Ferme la session sur cet ordinateur. | — |
 
-Si la session expire, l'application vous demande de vous reconnecter depuis **Réglages → Compte**. Voir [Se connecter](/fr/flight-planner/demarrage/connexion).
+Quand le jeton est enregistré, l'application confirme par **Sauvegarde effectuée**. Si le jeton est refusé, un message **Jeton Cesium ion refusé** s'affiche : vérifiez-le.
 
 ## Licence
-
-Cette section indique le statut de la licence de l'ordinateur et son type.
 
 <Frame caption="Réglages, section Licence">
   <img src="/images/flight-planner/reglages-licence.png" alt="Section Licence avec le statut, le type de licence, l'organisation et le bouton Désactiver" />
 </Frame>
 
+Cette section indique l'état de la licence de cet ordinateur.
+
 - **Statut** : **Active** ou **Inactive**.
-- **Type de licence** et **Organisation** : les informations de votre licence.
-- **Désactiver cette machine ?** : le bouton **Désactiver** retire l'activation de la licence sur cet ordinateur.
+- **Type de licence** : affiche **En ligne** ou **Hors ligne** selon la façon dont la licence a été validée, ou un tiret si elle n'est pas valide.
+- **Organisation** : le domaine de votre adresse e-mail.
+- **Désactiver cette machine ?** : cliquez sur **Désactiver**, puis sur **Confirmer** (ou **Annuler**). Vous êtes ensuite déconnecté de cet ordinateur.
+
+<Info>
+Pour libérer un poste de votre licence depuis un autre ordinateur, utilisez le portail Helix ou contactez votre administrateur.
+</Info>
 
 ## Préférences
-
-Cette section règle la langue et les unités affichées.
 
 <Frame caption="Réglages, section Préférences">
   <img src="/images/flight-planner/reglages-preferences.png" alt="Section Préférences avec la langue, l'unité de distance et les unités de vitesse" />
 </Frame>
 
-- **Langue** : liste déroulante. Les choix sont **Français** et **English**.
-- **Unité de distance** : **MÈTRES** ou **PIEDS**.
-- **Unité de vitesse — drone** : **M/S**, **KM/H** ou **KT**.
-- **Unité de vitesse — avion / hélico** : **KT**, **KM/H** ou **M/S**.
+| Option | Ce qu'elle fait | Par défaut |
+|---|---|---|
+| **Langue** | Langue de l'interface : **Français** ou **English**. | **Français** |
+| **Unité de distance** | Affiche les distances et altitudes en **MÈTRES** ou en **PIEDS**. | Mètres |
+| **Unité de vitesse — drone** | Unité des vitesses pour les drones : **M/S**, **KM/H** ou **KT** (nœuds). | M/S |
+| **Unité de vitesse — avion / hélico** | Unité des vitesses pour les avions et hélicoptères : **KT**, **KM/H** ou **M/S**. | KT |
 
-Les deux unités de vitesse sont indépendantes. Vous pouvez donc afficher les drones en mètres par seconde et les avions en nœuds.
+Les deux unités de vitesse sont indépendantes : vous pouvez afficher les drones en mètres par seconde et les avions en nœuds. Changer d'unité convertit les valeurs affichées ; rien n'est modifié dans vos missions.
 
 ## Apparence
 
 <Frame caption="Réglages, section Apparence">
-  <img src="/images/flight-planner/reglages-apparence.png" alt="Section Apparence avec la liste déroulante Thème réglée sur Sombre" />
+  <img src="/images/flight-planner/reglages-apparence.png" alt="Section Apparence avec la liste déroulante Thème et les curseurs du verre des panneaux" />
 </Frame>
 
-La liste déroulante **Thème** propose trois choix :
+| Option | Ce qu'elle fait | Par défaut |
+|---|---|---|
+| **Thème** | **Système** suit le thème de votre ordinateur. **Clair** et **Sombre** imposent un fond clair ou sombre. | **Sombre** |
+| **Intensité du flou** | Règle le flou du fond derrière les panneaux. De 100 % à 200 %. Augmenter ce réglage ne ralentit pas l'application. | 100 % |
+| **Assombrissement du flou** | Ajoute une teinte sombre sur le flou pour lire plus à l'aise. De 0 % à 140 %. Sans effet sur la fluidité. | 100 % |
+| **Revenir aux valeurs d'origine** | Remet les deux curseurs à 100 %. Grisé tant que vous n'avez rien changé. | — |
 
-- **Système** : suit le thème de votre ordinateur.
-- **Clair** : fond clair en permanence.
-- **Sombre** : fond sombre en permanence.
+Les curseurs agissent en direct pendant que vous les déplacez ; la valeur est enregistrée au relâchement.
 
 ## Géoïdes
 
-Les géoïdes servent à convertir les altitudes. Ils sont nécessaires pour que les hauteurs soient exactes. Le détail se trouve dans [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides).
+Un géoïde permet de convertir les altitudes mesurées par GPS en altitudes au-dessus du niveau de la mer. Il est nécessaire pour que les hauteurs soient exactes. Le détail se trouve dans [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides).
 
 <Frame caption="Réglages, section Géoïdes">
-  <img src="/images/flight-planner/reglages-geoides.png" alt="Section Géoïdes avec la ligne Grilles de transformation verticale et le bouton GÉRER" />
+  <img src="/images/flight-planner/reglages-geoides.png" alt="Section Géoïdes avec la ligne Grilles de transformation verticale et le bouton Gérer" />
 </Frame>
 
-Cliquez sur **GÉRER** pour ouvrir la fenêtre **Grilles de géoïdes**.
+Cliquez sur **GÉRER** pour ouvrir la fenêtre **Grilles de géoïdes**. Le nombre de grilles déjà présentes sur l'ordinateur s'affiche sous le bouton (par exemple « 2 local »).
+
+Dans la fenêtre :
+
+1. Tapez dans **Rechercher (RAF20, Corse, EGM…)** pour filtrer la liste.
+2. Cliquez sur l'icône de téléchargement d'une grille pour l'installer, ou sur la corbeille pour la retirer.
+3. **Rafraîchir** recharge la liste des grilles disponibles. **Fermer** ferme la fenêtre.
+
+Si la liste en ligne est indisponible, la fenêtre l'indique (« fallback hors-ligne »).
 
 ## Cache terrain
 
-Le cache conserve sur votre disque les données de terrain et les fonds de carte déjà téléchargés. Ainsi, elles s'affichent plus vite la fois suivante.
+Le cache conserve sur votre disque les données de terrain et les fonds de carte déjà chargés. Ils s'affichent ainsi plus vite à chaque retour sur une zone visitée, et restent visibles hors ligne.
 
 <Frame caption="Réglages, section Cache terrain">
   <img src="/images/flight-planner/reglages-cache-terrain.png" alt="Section Cache terrain avec l'utilisation actuelle, le dossier de cache et la taille maximale" />
 </Frame>
 
-- **Utilisation actuelle** : la place occupée par le cache, par exemple **617 Ko / 5.0 Go**. Le bouton **PURGER LE CACHE** le vide. L'application demande une confirmation. Le dossier et la taille maximale ne changent pas.
-- **Dossier de cache** : le dossier actuel s'affiche. Cliquez sur **PARCOURIR** pour en choisir un autre, puis sur **SAUVER** pour l'appliquer.
-- **Taille max du cache** : saisissez la taille en Go, puis cliquez sur **SAUVER**. La valeur minimale est de **2 Go**. Quand la limite est atteinte, les tuiles les plus anciennes sont supprimées automatiquement.
+| Option | Ce qu'elle fait | Par défaut |
+|---|---|---|
+| **Utilisation actuelle** | Place occupée par le cache, avec une barre de remplissage. Elle passe à la couleur d'alerte près de 100 %. | — |
+| **PURGER LE CACHE** | Vide le cache. Cliquez une première fois, puis sur **Confirmer la purge**. Le dossier et la taille maximale ne changent pas. Grisé si le cache est déjà vide. | — |
+| **Dossier de cache** | Dossier où le cache est rangé. Saisissez le chemin, puis cliquez sur **SAUVER**. Un disque rapide (SSD) accélère l'affichage du terrain. | Un dossier de l'application |
+| **PARCOURIR** | Ouvre un sélecteur de dossier (disponible sous macOS ; sous Windows, saisissez le chemin à la main). | — |
+| **Taille max du cache** | Taille maximale en Go, puis **SAUVER**. Minimum **2 Go**. Quand la limite est atteinte, les tuiles les plus anciennes sont supprimées automatiquement. | 5 Go |
+
+Après chaque action, l'application confirme : **Dossier appliqué**, **Dossier inchangé**, **Sauvegardé**, **Cache vidé (… libérés)** ou **Cache déjà vide**. Si une valeur est trop basse, elle indique **Minimum 2 Go**.
+
+## Serveur
+
+Cette section règle deux services qui tournent seulement sur votre ordinateur.
+
+<Frame caption="Réglages, section Serveur">
+  <img src="/images/flight-planner/reglages-serveur.png" alt="Section Serveur avec le mot de passe du serveur DJI Pilot local et la carte Serveur MCP" />
+</Frame>
+
+### Serveur DJI Pilot local
+
+Le pont qui permet d'envoyer un plan de vol directement à DJI Pilot sur la même radiocommande. Voir [Travailler avec DJI](/fr/flight-planner/import-export/dji).
+
+| Option | Ce qu'elle fait | Par défaut |
+|---|---|---|
+| **Mot de passe** | Code à 6 chiffres que vous saisissez ensuite dans DJI Pilot. L'icône en forme d'œil l'affiche ou le masque. Cliquez sur **SAUVER** pour l'enregistrer. Si le pont est actif, il redémarre : « Enregistré — serveur redémarré. » | Vide |
+
+### Serveur MCP (agent IA)
+
+Cette carte apparaît quand la fonction est disponible sur votre poste. Elle permet de relier un assistant IA ou des scripts à l'application lancée, en local uniquement.
+
+- **État** : **Actif** (suivi de l'adresse locale du serveur), **Arrêté**, **Erreur**, ou **Add-on MCP ou CLI requis** si votre licence ne l'inclut pas. Les boutons **ARRÊTER** / **DÉMARRER** et **RELANCER** le pilotent. Il démarre avec l'application, en local uniquement.
+- **Accès** : une ligne par accès, marquée **Inclus** ou **Non inclus** selon votre licence.
+  - **Assistants IA (MCP)** : le bouton **COPIER LA CONFIG IA** copie la configuration à coller dans votre assistant (il affiche **Copié ✓** pendant 2 secondes).
+  - **Scripts (CLI)** : sous macOS, le bouton **Installer** met l'outil en ligne de commande à disposition ; il affiche **Installée** une fois fait. Sur les autres systèmes, le bouton **DOC ↗** ouvre la documentation de l'outil.
+  - Si l'accès n'est pas inclus, **Voir les offres ↗** ouvre la page des offres.
 
 ## Performance
 
-Cette section règle l'affichage du viewer 3D. Les réglages par défaut conviennent à la plupart des ordinateurs. Ne les modifiez que si l'affichage est lent ou saccadé.
+Cette section règle l'affichage du viewer 3D. Les réglages par défaut conviennent à la plupart des ordinateurs. Ne les modifiez que si l'affichage est lent, saccadé ou vide.
 
 <Frame caption="Réglages, section Performance">
-  <img src="/images/flight-planner/reglages-performance.png" alt="Section Performance avec le backend, l'adapter GPU, l'anti-crénelage, la fréquence maximale et la synchronisation verticale" />
+  <img src="/images/flight-planner/reglages-performance.png" alt="Section Performance avec l'adaptateur GPU, le backend, la fréquence maximale et la synchronisation verticale" />
 </Frame>
 
-- **Backend** : le moteur graphique utilisé par l'application. Le choix **Rendu logiciel** est un mode de secours pour un ordinateur sans carte graphique adaptée. Il est plus lent. Ce choix n'est pas disponible sur macOS.
-- **Adapter GPU** : la carte graphique à utiliser. Si votre ordinateur en possède plusieurs, la liste les montre toutes. Le mot **intégré** indique une carte graphique intégrée au processeur.
-- **Anti-crénelage** : lisse les bords des formes à l'écran. **FXAA (défaut)** est recommandé. **Désactivé (arêtes non lissées)** rend l'image un peu plus rapide, avec des bords plus crénelés.
-- **Fréquence maximale du viewer** : limite le nombre d'images par seconde. **Fréquence écran (auto)** suit l'écran. **Illimité** n'impose aucune limite. **Personnalisé** permet de fixer une valeur. Une limite plus basse réduit la charge de l'ordinateur.
-- **Synchronisation verticale** : évite que l'image se déchire pendant les mouvements rapides. Les choix sont **Activée (défaut)**, **Désactivée** et **Sans blocage**.
-- **GPU** : bloc d'information en lecture seule. Il indique la carte graphique utilisée et son constructeur.
+| Option | Ce qu'elle fait | Par défaut |
+|---|---|---|
+| **Adapter GPU** | Choisit la carte graphique utilisée par l'application. La liste indique pour chacune si elle est **GPU dédié** ou **intégré**. Sans choix de votre part, l'application prend la carte dédiée si elle existe, sinon la meilleure disponible. | Choix automatique |
+| **Backend** | Choisit la technologie d'affichage : **Automatique**, **DirectX 12** (Windows), **Vulkan** ou **Rendu logiciel**. En automatique, la technologie retenue s'affiche entre parenthèses, par exemple **Automatique (Vulkan)**. **Rendu logiciel** est un mode de secours : à utiliser si la fenêtre reste blanche ou si l'application plante au démarrage. Il est plus lent, et indisponible sur macOS. | **Automatique** |
+| **Fréquence maximale du viewer** | Limite le nombre d'images par seconde. **Fréquence écran** suit votre écran (sa fréquence s'affiche entre parenthèses, par exemple « Fréquence écran (60 Hz) », ou « (auto) » si elle est inconnue). Les autres choix sont **30 FPS**, **60 FPS**, **120 FPS**, **Personnalisé** et **Illimité**. Une limite basse réduit la charge de l'ordinateur. | **Fréquence écran** |
+| **Synchronisation verticale** | Évite que l'image se déchire pendant les mouvements. **Activée (défaut)** convient à presque tous. **Désactivée** et **Sans blocage** ne sont proposées que si votre écran les accepte. | **Activée (défaut)** |
+| **GPU** | Information en lecture seule : la carte graphique utilisée. | — |
 
-Si un changement demande un redémarrage, un bouton **Redémarrer** apparaît. Le changement prend effet après ce redémarrage.
+Sous ces options, un bloc d'information affiche le **Backend** utilisé, le **Constructeur** de la carte, le **Workgroup max** et la ligne **RT cores (BVH HW)** (**Disponible** ou **Indisponible**). Ces lignes servent surtout au support.
+
+Pour **Personnalisé**, un champ apparaît : saisissez une valeur entre 15 et 360 images par seconde (60 au départ), puis cliquez sur **FPS** ou appuyez sur **Entrée**.
+
+### Changer de carte graphique ou de backend
+
+1. Choisissez l'**Adapter GPU** ou le **Backend** voulu.
+2. Un bandeau apparaît : « Modification prise en compte — un redémarrage de l'application est nécessaire pour qu'elle prenne effet. »
+3. Cliquez sur **Redémarrer**.
+
+<Warning>
+Si vous choisissez une carte intégrée alors qu'une carte dédiée est disponible, l'application obéit à votre choix. Si la fenêtre devient entièrement blanche, revenez sur la carte dédiée ou sur **Automatique**.
+</Warning>
 
 ## Mises à jour
-
-Cette section affiche la version installée et permet de vérifier s'il existe une nouvelle version.
 
 <Frame caption="Réglages, section Mises à jour">
   <img src="/images/flight-planner/reglages-mises-a-jour.png" alt="Section Mises à jour avec la version actuelle, le statut et le bouton Vérifier" />
 </Frame>
 
-- **Version actuelle** : le numéro de la version installée.
-- **Statut** : indique si la vérification est possible. Le message **Une licence active est requise pour les mises à jour.** s'affiche quand la licence n'est pas active. Voir la section [Licence](#licence).
-- **Action** : le bouton **Vérifier** lance la recherche d'une nouvelle version.
+| Ligne | Ce qu'elle fait |
+|---|---|
+| **Version actuelle** | Le numéro de la version installée. |
+| **Licences tierces** | Le bouton **Afficher** ouvre la liste des licences des composants utilisés par l'application. |
+| **Statut** | **Vérifiez les mises à jour disponibles.**, **Vérification…**, **L'application est à jour.**, **Mise à jour disponible.** ou **Échec de la vérification.** Sans licence active : **Une licence active est requise pour les mises à jour.** |
+| **Action** | **Vérifier** lance la recherche d'une nouvelle version. Quand une version est disponible, le bouton **Installer** apparaît. |
+
+La vérification se lance aussi toute seule quand vous ouvrez cette section avec une licence active. Voir aussi [Se connecter](/fr/flight-planner/demarrage/connexion#mettre-à-jour-lapplication).
 
 ## Diagnostics
 
-Cette section gère l'envoi des rapports d'erreur à Helix. Elle est utile si le support vous demande des informations sur un incident.
-
 <Frame caption="Réglages, section Diagnostics">
-  <img src="/images/flight-planner/reglages-diagnostics.png" alt="Section Diagnostics avec l'interrupteur Activer les diagnostics et le bouton Exporter" />
+  <img src="/images/flight-planner/reglages-diagnostics.png" alt="Section Diagnostics avec les interrupteurs et le bouton Exporter" />
 </Frame>
 
-- **Activer les diagnostics** : interrupteur. Une fois activé, l'application envoie les rapports de plantage et d'erreur à Helix. Ces rapports ne contiennent aucune donnée de vol. Les rapports locaux sont supprimés après 30 jours.
-- **Exporter les diagnostics** : cliquez sur **EXPORTER** pour copier les rapports locaux dans un dossier. Joignez ce dossier à votre demande d'assistance.
+Cette section gère l'envoi des rapports d'erreur et la mesure d'usage. Elle est utile si le support vous demande des informations sur un incident.
+
+| Option | Ce qu'elle fait | Par défaut |
+|---|---|---|
+| **Activer les diagnostics** | Envoie les rapports de plantage et d'erreur à Helix, sans donnée de vol. Les plantages natifs s'activent au prochain démarrage. Les rapports locaux sont supprimés après 30 jours. | Activé |
+| **Mesure anonyme d'usage** | Compte les fonctions utilisées, sans aucun identifiant. Désactiver supprime les compteurs non envoyés. | Activé |
+| **Partage détaillé avec mon organisation** | Rattache l'usage à votre organisation, si elle l'a accepté. | Désactivé |
+| **Exporter les diagnostics** | Le bouton **EXPORTER** demande où enregistrer un dossier (nommé « helix-diagnostics » par défaut) et y copie les rapports locaux. Joignez son contenu à votre demande de support. | — |
+
+Après l'export, l'application affiche **Diagnostics exportés**. En cas d'échec, le message commence par **Échec de l'export**.
 
 ## Voir aussi
 
 - [Se connecter](/fr/flight-planner/demarrage/connexion)
 - [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides)
+- [Travailler avec DJI](/fr/flight-planner/import-export/dji)
 - [Questions fréquentes et dépannage](/fr/flight-planner/aide/faq)
 - [Glossaire](/fr/flight-planner/aide/glossaire)

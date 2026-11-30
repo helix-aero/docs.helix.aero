@@ -1,6 +1,6 @@
 ---
 title: "Glossaire"
-description: "Définitions courtes des termes utilisés dans Helix Flight Planner : altitudes, bandes, capteurs, contrôle qualité, DJI et météo."
+description: "Définitions courtes des termes utilisés dans Helix Flight Planner : altitudes, bandes, capteurs, contrôle qualité, DJI, météo et réglages."
 icon: "book"
 ---
 
@@ -9,15 +9,21 @@ Ce glossaire explique les mots qui reviennent dans Helix Flight Planner. Les ter
 ## A
 
 **AGL**
-: Hauteur au-dessus du sol. Le vol suit le relief, donc l'altitude reste constante par rapport au terrain. Voir [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides).
+: Hauteur au-dessus du sol. Le vol suit le relief, donc la hauteur reste constante par rapport au terrain. Ce mode est réservé aux drones. Voir [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides).
 
 **AMSL**
 : Altitude au-dessus du niveau de la mer. Le vol garde la même altitude par rapport à la mer, quel que soit le relief. Voir [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides).
+
+**Anti-crénelage**
+: Réglage d'affichage qui lisse les bords des formes à l'écran. Voir [Réglages](/fr/flight-planner/reglages#performance).
 
 **AOI**
 : Zone d'intérêt, c'est-à-dire la surface que vous voulez réellement couvrir. Le champ **Buffer AOI** ajoute une marge autour de cette zone pour que les bords soient bien photographiés. Voir [Onglet GÉOMÉTRIE](/fr/flight-planner/parametres/onglet-geometrie).
 
 ## B
+
+**Backend**
+: Technologie utilisée par l'application pour afficher la carte 3D (**DirectX 12**, **Vulkan**…). Se change dans **Réglages → Performance**. Voir [Réglages](/fr/flight-planner/reglages#performance).
 
 **Bande**
 : Une ligne de vol parcourue d'un bout à l'autre sans virer. Les bandes calculées par Helix apparaissent sur la zone, dans la liste **BANDES** du panneau de gauche. Voir [Les bandes de vol](/fr/flight-planner/parametres/bandes).
@@ -26,6 +32,9 @@ Ce glossaire explique les mots qui reviennent dans Helix Flight Planner. Les ter
 : Marge ajoutée autour de la zone d'intérêt (AOI) pour couvrir ses bords. Voir [Onglet GÉOMÉTRIE](/fr/flight-planner/parametres/onglet-geometrie).
 
 ## C
+
+**Cache**
+: Espace sur votre disque où l'application garde le terrain et les fonds de carte déjà chargés, pour les afficher plus vite. Voir [Réglages](/fr/flight-planner/reglages#cache-terrain).
 
 **Capteur**
 : L'appareil photo ou le LiDAR qui prend les données. Le choix du capteur détermine la résolution et l'emprise au sol. Voir [Choisir le capteur](/fr/flight-planner/parametres/onglet-capteur).
@@ -38,13 +47,32 @@ Ce glossaire explique les mots qui reviennent dans Helix Flight Planner. Les ter
 **Déclenchement**
 : Réglage qui détermine quand l'appareil prend ses photos pendant le vol. Il se trouve dans l'onglet **CAPTEUR**. Voir [Onglet CAPTEUR](/fr/flight-planner/parametres/onglet-capteur).
 
+**Découpe multi-vol**
+: Coupe une grande zone en plusieurs vols, par exemple pour respecter l'autonomie de l'appareil. Voir [Découper une zone](/fr/flight-planner/missions/decoupe).
+
 **DEM / MNT**
 : Modèle numérique de terrain : une carte du relief qui donne l'altitude du sol en chaque point. Helix l'utilise pour suivre le terrain en mode AGL ou iAGL. Voir [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides).
+
+## E
+
+**Empreinte**
+: Surface au sol vue par le capteur à chaque prise de vue. C'est un critère du contrôle qualité. Voir [Contrôle qualité (QC)](/fr/flight-planner/qualite/controle-qualite).
+
+## F
+
+**FGL**
+: Mode d'altitude proposé aux avions, à la place de l'AGL. Il se règle dans l'onglet **VOL**. Voir [Onglet VOL](/fr/flight-planner/parametres/onglet-vol).
+
+**FMS**
+: Application du pilote, sur tablette, qui reçoit le plan de vol au format .helix (missions de drone). Voir [Exporter le plan de vol](/fr/flight-planner/import-export/exporter).
+
+**FPS**
+: Images par seconde. **Fréquence maximale du viewer** limite ce nombre pour réduire la charge de l'ordinateur. Voir [Réglages](/fr/flight-planner/reglages#performance).
 
 ## G
 
 **GCP**
-: Points d'appui au sol, repérés par leurs coordonnées précises. Ils servent à recaler les photos après le vol. Ils s'importent depuis le menu **Import**. Voir [Importer des données](/fr/flight-planner/import-export/importer).
+: Points d'appui au sol, repérés par leurs coordonnées précises. Ils servent à recaler les photos après le vol. Ils s'importent depuis le menu **Import** de la barre du haut. Voir [Importer des données](/fr/flight-planner/import-export/importer).
 
 **Géoïde**
 : Surface qui suit le niveau moyen de la mer. Le GPS mesure une altitude par rapport à une autre surface, et le géoïde permet de convertir l'une en l'autre. Voir [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides).
@@ -57,6 +85,9 @@ Ce glossaire explique les mots qui reviennent dans Helix Flight Planner. Les ter
 **HAE**
 : Hauteur ellipsoïdale. C'est l'altitude mesurée par rapport à une surface mathématique lisse, et non par rapport à la mer. Elle s'affiche dans la barre d'état en bas de l'écran. Voir [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides).
 
+**Heatmap**
+: Carte colorée produite par le contrôle qualité : chaque couleur indique si la valeur mesurée respecte vos seuils. Voir [Contrôle qualité (QC)](/fr/flight-planner/qualite/controle-qualite).
+
 ## I
 
 **ICAO (OACI)**
@@ -64,6 +95,19 @@ Ce glossaire explique les mots qui reviennent dans Helix Flight Planner. Les ter
 
 **iAGL**
 : Mode d'altitude affiché **IAGL** dans l'onglet **VOL**. Comme l'AGL, il garde une hauteur au-dessus du sol en suivant le relief. Voir [Onglet VOL](/fr/flight-planner/parametres/onglet-vol).
+
+## J
+
+**Jeton Cesium ion**
+: Votre clé personnelle pour afficher les tuiles 3D photoréalistes. Elle se saisit dans **Réglages → Compte** et reste sur votre ordinateur. Voir [Réglages](/fr/flight-planner/reglages#compte).
+
+## L
+
+**LiDAR**
+: Capteur à laser qui mesure des distances et produit un nuage de points 3D. Il se choisit comme un capteur photo, avec le filtre **LiDAR**. Voir [Choisir le capteur](/fr/flight-planner/parametres/onglet-capteur).
+
+**Licence**
+: Droit d'utiliser l'application, lié à votre compte. Sans licence active, l'écran **Connexion** affiche « Licence non validée pour ce poste » et la planification reste fermée. Voir [Se connecter](/fr/flight-planner/demarrage/connexion#licence-nécessaire).
 
 ## M
 
@@ -88,41 +132,75 @@ Ce glossaire explique les mots qui reviennent dans Helix Flight Planner. Les ter
 
 ## P
 
+**Passes**
+: Le nombre de bandes qui couvrent chaque endroit. C'est un critère du contrôle qualité. Voir [Contrôle qualité (QC)](/fr/flight-planner/qualite/controle-qualite).
+
+**Photogrammétrie**
+: Technique qui reconstitue une carte ou un modèle 3D à partir de photos qui se recouvrent. D'où l'importance du recouvrement avant et latéral.
+
 **Pitch nacelle**
 : Inclinaison de la nacelle, c'est-à-dire du support qui porte le capteur. Voir [Onglet CAPTEUR](/fr/flight-planner/parametres/onglet-capteur).
 
 ## Q
 
 **QC (Contrôle qualité)**
-: Panneau qui vérifie le résultat du calcul : par exemple **GSD**, **Densité**, **Passes** ou **Sidelap**. Vous y choisissez le critère à contrôler et les seuils à respecter. Voir [Contrôle qualité (QC)](/fr/flight-planner/qualite/controle-qualite).
+: Panneau qui vérifie le résultat du calcul : par exemple **GSD**, **Densité**, **Passes**, **Sidelap** ou **Empreinte**. Vous y choisissez le critère à contrôler et les seuils à respecter. Voir [Contrôle qualité (QC)](/fr/flight-planner/qualite/controle-qualite).
 
 ## R
 
 **Recouvrement avant / latéral**
 : Part de chaque image qui se superpose à la suivante, dans le sens du vol (avant) et d'une bande à l'autre (latéral). Un recouvrement suffisant est nécessaire pour assembler les images. Voir [Onglet GÉOMÉTRIE](/fr/flight-planner/parametres/onglet-geometrie).
 
+**Rendu logiciel**
+: Mode d'affichage de secours, sans carte graphique, plus lent. À utiliser si la fenêtre reste blanche. Voir [Réglages](/fr/flight-planner/reglages#performance).
+
+**RTH**
+: Retour automatique de l'appareil à son point de départ, en fin de vol ou en cas de perte de liaison. L'export est bloqué si ce retour passe sous le relief. Voir [Organiser les vols](/fr/flight-planner/missions/vols).
+
+## S
+
+**Sidelap**
+: Recouvrement latéral entre deux bandes voisines. C'est un critère du contrôle qualité. Voir [Contrôle qualité (QC)](/fr/flight-planner/qualite/controle-qualite).
+
 ## T
 
 **Tâche**
 : Élément de travail d'un vol : une zone à couvrir, un corridor, un point de décollage ou un waypoint. Les tâches du vol sélectionné apparaissent dans le panneau **Tâches**. Voir [Dessiner les tâches](/fr/flight-planner/missions/taches).
 
+**Télémètre (Tm)**
+: Mode d'altitude des drones équipés d'un suivi de terrain en temps réel. Il n'est proposé que si l'appareil le permet. Voir [Onglet VOL](/fr/flight-planner/parametres/onglet-vol).
+
+**Transit**
+: Déplacement de l'appareil entre deux tâches, ou entre le décollage et la première tâche. Si un transit traverse le terrain, l'application vous propose d'ajouter un waypoint.
+
 ## V
 
+**VLOS**
+: Vol à vue : le pilote garde l'appareil en vue directe. Dans la découpe multi-vol, **Alerte VLOS** prévient si un vol sort d'un rayon donné. Voir [Découper une zone](/fr/flight-planner/missions/decoupe).
+
 **Vol**
-: Une partie de la mission, avec ses propres réglages d'altitude, de capteur et de géométrie. Une mission peut contenir plusieurs vols, affichés sous forme d'onglets en haut de l'écran. Voir [Organiser les vols](/fr/flight-planner/missions/vols).
+: Une partie de la mission, avec ses propres réglages d'altitude, de capteur et de géométrie. Une mission peut contenir plusieurs vols, affichés sous forme de pastilles en haut de l'écran. Voir [Organiser les vols](/fr/flight-planner/missions/vols).
 
 ## W
 
 **Waypoint**
 : Point de passage précis sur le tracé du vol, posé avec l'outil **Poser un waypoint**. Voir [Dessiner les tâches](/fr/flight-planner/missions/taches).
 
-**WPML / KMZ**
-: Format de plan de vol utilisé par les drones DJI. L'export **Plan de vol** propose le format **KMZ WPML**, lisible par DJI Pilot. Voir [Exporter le plan de vol](/fr/flight-planner/import-export/exporter).
+**Wayline**
+: Plan de vol au format de DJI, tel que DJI Pilot le range dans sa bibliothèque. Le bouton **Wayline DJI** de la barre du haut les ouvre. Voir [Travailler avec DJI](/fr/flight-planner/import-export/dji).
+
+**WPML**
+: Format de plan de vol utilisé par les drones DJI. L'export **Plan de vol** propose le format **WPML (DJI Pilot)**, lisible par DJI Pilot. Voir [Exporter le plan de vol](/fr/flight-planner/import-export/exporter).
 
 ## Y
 
 **Yaw (lacet)**
 : Rotation de l'appareil autour de son axe vertical, c'est-à-dire la direction vers laquelle il pointe. Le réglage **Drone yaw** dans l'onglet **VOL** permet de choisir l'orientation du drone : **Nord**, **Trajectoire** ou **Angle yaw**. Voir [Onglet VOL](/fr/flight-planner/parametres/onglet-vol).
+
+## Z
+
+**Zone offline**
+: Zone de la carte téléchargée à l'avance pour être affichée sans internet. Elle se crée dans le panneau **Carte / Sources**. Voir [Fonds de carte et couches](/fr/flight-planner/carte/fonds-et-couches).
 
 ## Voir aussi
 

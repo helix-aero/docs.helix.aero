@@ -1,131 +1,203 @@
 ---
 title: "Glossary"
-description: "Short definitions of the terms used in Helix Flight Planner: altitudes, strips, sensors, quality control, DJI and weather."
+description: "Short definitions of the terms used in Helix Flight Planner: altitudes, strips, sensors, quality control, DJI, weather and settings."
 icon: "book"
 ---
 
-This glossary explains the words that come up often in Helix Flight Planner. Terms are listed in alphabetical order and written as they appear on screen.
+This glossary explains the words you meet in Helix Flight Planner. The terms are in alphabetical order and written as they appear on screen.
 
 ## A
 
 **AGL**
-: Height above ground. The flight follows the terrain, so the altitude stays constant relative to the ground. See [Terrain and geoids](/flight-planner/carte/terrain-et-geoides).
+: Height above ground. The flight follows the terrain, so the height stays constant relative to the ground. This mode is reserved for drones. See [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides).
 
 **AMSL**
-: Altitude above mean sea level. The flight keeps the same altitude relative to the sea, whatever the terrain. See [Terrain and geoids](/flight-planner/carte/terrain-et-geoides).
+: Altitude above sea level. The flight keeps the same altitude relative to the sea, whatever the terrain. See [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides).
+
+**Anti-aliasing**
+: A display setting that smooths the edges of shapes on screen. See [Settings](/flight-planner/reglages#performance).
 
 **AOI**
-: Area of interest, that is, the surface you actually want to cover. The **AOI buffer** field adds a margin around this area so that its edges are photographed properly. See [GEOMETRY tab](/flight-planner/parametres/onglet-geometrie).
+: Area of interest, that is, the surface you really want to cover. The **AOI buffer** field adds a margin around this area so the edges are well photographed. See [GEOMETRY tab](/flight-planner/parametres/onglet-geometrie).
 
 **AOI buffer**
 : Margin added around the area of interest (AOI) to cover its edges. See [GEOMETRY tab](/flight-planner/parametres/onglet-geometrie).
 
+## B
+
+**Backend**
+: The technology the app uses to display the 3D map (**DirectX 12**, **Vulkan**…). Changed in **Settings → Performance**. See [Settings](/flight-planner/reglages#performance).
+
 ## C
 
+**Cache**
+: Space on your disk where the app keeps the terrain and basemaps already loaded, to display them faster. See [Settings](/flight-planner/reglages#terrain-cache).
+
+**Cesium ion token**
+: Your personal key to show the photorealistic 3D tiles. It is entered in **Settings → Account** and stays on your computer. See [Settings](/flight-planner/reglages#account).
+
 **Corridor**
-: A path of a set width along a line, for example a road or a power line. It is drawn like a task, with the **Draw corridor** tool. See [Draw tasks](/flight-planner/missions/taches).
+: A path of a given width along a line, for example a road or a power line. It is drawn like a task, with the **Draw corridor** tool. See [Draw tasks](/flight-planner/missions/taches).
 
 ## D
 
-**DEM / DTM**
-: Digital terrain model: a map of the relief that gives the ground height at each point. Helix uses it to follow the terrain in AGL or IAGL mode. See [Terrain and geoids](/flight-planner/carte/terrain-et-geoides).
+**DEM**
+: Digital elevation model: a map of the relief that gives the ground altitude at every point. Helix uses it to follow the terrain in AGL or iAGL mode. See [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides).
 
 ## F
 
-**Front / side overlap**
-: Share of each image that overlaps the next one, along the flight direction (front overlap) and from one strip to the next (side overlap). Enough overlap is needed to stitch the images together. See [GEOMETRY tab](/flight-planner/parametres/onglet-geometrie).
+**FGL**
+: Altitude mode offered to airplanes, in place of AGL. It is set in the **FLIGHT** tab. See [FLIGHT tab](/flight-planner/parametres/onglet-vol).
+
+**Flight**
+: One part of the mission, with its own altitude, sensor and geometry settings. A mission can contain several flights, shown as pills at the top of the screen. See [Organize flights](/flight-planner/missions/vols).
+
+**FMS**
+: The pilot's tablet app, which receives the flight plan in .helix format (drone missions). See [Export the flight plan](/flight-planner/import-export/exporter).
+
+**Footprint**
+: The area on the ground seen by the sensor at each shot. It is a quality control criterion. See [Quality control (QC)](/flight-planner/qualite/controle-qualite).
+
+**FPS**
+: Frames per second. **Viewer frame rate cap** limits this number to reduce the load on the computer. See [Settings](/flight-planner/reglages#performance).
 
 ## G
 
 **GCP**
-: Ground control points: markers on the ground with precise coordinates. They are used to align the photos after the flight. Import them from the **Import** menu. See [Import data](/flight-planner/import-export/importer).
+: Ground control points, located by their precise coordinates. They are used to adjust the photos after the flight. They are imported from the **Import** menu in the top bar. See [Import data](/flight-planner/import-export/importer).
 
 **Geoid**
-: Surface that follows mean sea level. GPS measures altitude relative to another surface, and the geoid lets you convert one into the other. See [Terrain and geoids](/flight-planner/carte/terrain-et-geoides).
+: A surface that follows the mean sea level. GPS measures an altitude relative to another surface, and the geoid lets you convert one into the other. See [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides).
+
+**Gimbal pitch**
+: Tilt of the gimbal, that is, of the mount that carries the sensor. See [SENSOR tab](/flight-planner/parametres/onglet-capteur).
 
 **GSD**
-: Ground size of one pixel of the image, often expressed in centimeters. The smaller the GSD, the more detailed the image. Set it in the **FLIGHT** tab. See [FLIGHT tab](/flight-planner/parametres/onglet-vol).
+: The size of one image pixel on the ground, often given in centimeters. The smaller the GSD, the more detailed the image. It is set in the **FLIGHT** tab. See [FLIGHT tab](/flight-planner/parametres/onglet-vol).
 
 ## H
 
 **HAE**
-: Ellipsoidal height. It is the altitude measured from a smooth mathematical surface, not from sea level. It appears in the status bar at the bottom of the screen. See [Terrain and geoids](/flight-planner/carte/terrain-et-geoides).
+: Height above the ellipsoid. This is the altitude measured relative to a smooth mathematical surface, not relative to the sea. It is shown in the status bar at the bottom of the screen. See [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides).
+
+**Heatmap**
+: A colored map produced by quality control: each color shows whether the measured value meets your thresholds. See [Quality control (QC)](/flight-planner/qualite/controle-qualite).
 
 ## I
 
-**IAGL**
-: Altitude mode shown as **IAGL** in the **FLIGHT** tab. Like AGL, it keeps a height above ground by following the terrain. See [FLIGHT tab](/flight-planner/parametres/onglet-vol).
-
 **ICAO**
-: Four-letter code that identifies an airport, for example LFKC for Calvi. The **Weather** screen lets you look up bulletins from this code. See [Weather](/flight-planner/carte/meteo).
+: A four-letter code that identifies an airport, for example LFKC for Calvi. The **Weather** screen lets you search for reports from this code. See [Weather](/flight-planner/carte/meteo).
+
+**iAGL**
+: Altitude mode shown as **IAGL** in the **FLIGHT** tab. Like AGL, it keeps a height above the ground by following the terrain. See [FLIGHT tab](/flight-planner/parametres/onglet-vol).
+
+## L
+
+**License**
+: The right to use the app, tied to your account. Without an active license, the sign-in screen shows "License not validated for this machine" and planning stays closed. See [Sign in](/flight-planner/demarrage/connexion#license-required).
+
+**LiDAR**
+: A laser sensor that measures distances and produces a 3D point cloud. It is chosen like a photo sensor, with the **LiDAR** filter. See [Choose the sensor](/flight-planner/parametres/onglet-capteur).
 
 ## M
 
 **METAR / TAF**
-: Airport weather bulletins. The METAR describes the weather observed, and the TAF the forecast. They appear on the **Weather** screen, from an ICAO code. See [Weather](/flight-planner/carte/meteo).
+: Airport weather reports. The METAR describes the observed weather, the TAF the forecast. They are shown in the **Weather** screen, from an ICAO code. See [Weather](/flight-planner/carte/meteo).
 
 **Mission**
-: A complete capture project, for example a job site or an area to map. A mission contains one or more flights. See [Create a mission](/flight-planner/missions/creer-une-mission).
+: A complete survey project, for example a construction site or an area to map. A mission contains one or more flights. See [Create a mission](/flight-planner/missions/creer-une-mission).
+
+**Multi-flight split**
+: Cuts a large area into several flights, for example to respect the aircraft's endurance. See [Split an area](/flight-planner/missions/decoupe).
 
 ## N
 
 **Nadir**
-: Vertical shot, with the camera pointing straight down at the ground. It is the view most used for mapping.
+: A vertical shot, with the sensor looking straight down at the ground. It is the most used view for mapping.
 
 ## O
 
 **Obstruction**
-: An obstacle to avoid during the flight, such as a pylon, an antenna or a tall building. Draw it with the **Draw obstruction** tool. It appears on the map in the **Obstructions** layer. See [Basemap and layers](/flight-planner/carte/fonds-et-couches).
+: An obstacle to avoid during the flight, such as a pylon, an antenna or a tall building. It is drawn with the **Draw obstruction** tool and shown on the map in the **Obstructions** layer. See [Basemap and layers](/flight-planner/carte/fonds-et-couches).
+
+**Offline area**
+: An area of the map downloaded in advance to be displayed without internet. It is created in the **Map / Sources** panel. See [Basemap and layers](/flight-planner/carte/fonds-et-couches).
+
+**Overlap (front / side)**
+: The part of each image that overlaps the next one, along the flight direction (front) and from one strip to the next (side). Enough overlap is needed to stitch the images together. See [GEOMETRY tab](/flight-planner/parametres/onglet-geometrie).
 
 **Overshoot**
 : Extra distance flown at the start and end of each strip, beyond the area. It gives the aircraft time to stabilize its path before and after the shots. See [GEOMETRY tab](/flight-planner/parametres/onglet-geometrie).
 
 ## P
 
-**Gimbal pitch**
-: Tilt of the gimbal, that is, the mount that holds the sensor. See [SENSOR tab](/flight-planner/parametres/onglet-capteur).
+**Passes**
+: The number of strips that cover each spot. It is a quality control criterion. See [Quality control (QC)](/flight-planner/qualite/controle-qualite).
+
+**Photogrammetry**
+: A technique that rebuilds a map or a 3D model from overlapping photos. This is why front and side overlap matter.
 
 ## Q
 
 **QC (Quality control)**
-: Panel that checks the result of the calculation, for example **GSD**, **Density**, **Passes** or **Sidelap**. You choose the criterion to check and the thresholds to respect. See [Quality control (QC)](/flight-planner/qualite/controle-qualite).
+: A panel that checks the result of the calculation: for example **GSD**, **Density**, **Passes**, **Sidelap** or **Footprint**. You choose the criterion to check and the thresholds to meet there. See [Quality control (QC)](/flight-planner/qualite/controle-qualite).
+
+## R
+
+**Rangefinder (Tm)**
+: Altitude mode of drones equipped with real-time terrain following. It is offered only if the aircraft supports it. See [FLIGHT tab](/flight-planner/parametres/onglet-vol).
+
+**RTH**
+: Automatic return of the aircraft to its starting point, at the end of the flight or if the link is lost. The export is blocked if this return goes below the terrain. See [Organize flights](/flight-planner/missions/vols).
 
 ## S
 
 **Sensor**
-: The camera or LiDAR that collects the data. The sensor you choose sets the resolution and the ground coverage. See [Choose a sensor](/flight-planner/parametres/onglet-capteur).
+: The camera or LiDAR that collects the data. The choice of sensor determines the resolution and the footprint on the ground. See [Choose the sensor](/flight-planner/parametres/onglet-capteur).
+
+**Sidelap**
+: The side overlap between two neighboring strips. It is a quality control criterion. See [Quality control (QC)](/flight-planner/qualite/controle-qualite).
+
+**Software rendering**
+: A fallback display mode, with no graphics card, slower. Use it if the window stays white. See [Settings](/flight-planner/reglages#performance).
 
 **Strip**
-: A flight line flown from one end to the other without turning. Strips calculated by Helix appear on the area, and in the **STRIPS** list of the left panel. See [Flight strips](/flight-planner/parametres/bandes).
+: A flight line flown from one end to the other without turning. The strips calculated by Helix appear on the area, in the **STRIPS** list of the left panel. See [Flight strips](/flight-planner/parametres/bandes).
 
 ## T
 
 **Task**
-: A work item of a flight: an area to cover, a corridor, a takeoff point or a waypoint. The tasks of the selected flight appear in the **Tasks** panel. See [Draw tasks](/flight-planner/missions/taches).
+: A unit of work in a flight: an area to cover, a corridor, a takeoff point or a waypoint. The tasks of the selected flight appear in the **Tasks** panel. See [Draw tasks](/flight-planner/missions/taches).
+
+**Transit**
+: The movement of the aircraft between two tasks, or between takeoff and the first task. If a transit crosses the terrain, the app suggests adding a waypoint.
 
 **Trigger**
-: Setting that controls when the sensor takes its photos during the flight. It is in the **SENSOR** tab. See [SENSOR tab](/flight-planner/parametres/onglet-capteur).
+: A setting that determines when the sensor takes its photos during the flight. It is in the **SENSOR** tab. See [SENSOR tab](/flight-planner/parametres/onglet-capteur).
 
 ## V
 
-**Flight**
-: A part of the mission, with its own altitude, sensor and geometry settings. A mission can contain several flights, shown as tabs at the top of the screen. See [Organize flights](/flight-planner/missions/vols).
+**VLOS**
+: Visual line of sight: the pilot keeps the aircraft in direct view. In the multi-flight split, **VLOS alert** warns if a flight goes outside a given radius. See [Split an area](/flight-planner/missions/decoupe).
 
 ## W
 
 **Waypoint**
-: A precise point along the flight path, placed with the **Place a waypoint** tool. See [Draw tasks](/flight-planner/missions/taches).
+: A precise point on the flight path, placed with the **Place a waypoint** tool. See [Draw tasks](/flight-planner/missions/taches).
 
-**WPML / KMZ**
-: Flight plan format used by DJI drones. The **Flight plan** export offers the **WPML (DJI Pilot)** format, which DJI Pilot can read. See [Export the flight plan](/flight-planner/import-export/exporter).
+**Wayline**
+: A flight plan in DJI's format, as DJI Pilot stores it in its library. The **DJI wayline** button in the top bar opens them. See [Working with DJI](/flight-planner/import-export/dji).
+
+**WPML**
+: The flight plan format used by DJI drones. The **Flight plan** export offers the **WPML (DJI Pilot)** format, readable by DJI Pilot. See [Export the flight plan](/flight-planner/import-export/exporter).
 
 ## Y
 
 **Yaw**
-: Rotation of the aircraft around its vertical axis, that is, the direction it points toward. The **Drone yaw** setting in the **FLIGHT** tab lets you choose the drone's orientation: **From north**, **From track** or **Yaw angle**. See [FLIGHT tab](/flight-planner/parametres/onglet-vol).
+: Rotation of the aircraft around its vertical axis, that is, the direction it points to. The **Drone yaw** setting in the **FLIGHT** tab lets you choose the drone's orientation: **From north**, **From track** or **Yaw angle**. See [FLIGHT tab](/flight-planner/parametres/onglet-vol).
 
 ## See also
 
 - [Frequently asked questions and troubleshooting](/flight-planner/aide/faq)
-- [Explore the interface](/flight-planner/demarrage/interface)
+- [A tour of the interface](/flight-planner/demarrage/interface)
 - [Altitude, GSD and speed (FLIGHT tab)](/flight-planner/parametres/onglet-vol)

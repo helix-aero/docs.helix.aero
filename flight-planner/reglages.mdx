@@ -1,137 +1,216 @@
 ---
 title: "Settings"
-description: "Browse the Flight Planner settings: account, license, preferences, appearance, geoids, terrain cache, performance, updates and diagnostics."
+description: "All the Flight Planner settings: account, license, language and units, appearance, geoids, terrain cache, server, performance, updates and diagnostics, with their default values."
 icon: "gear"
 ---
 
-The **Settings** window groups the application's settings: your account, your license, the language and units, the display, the terrain data cache and diagnostics. You rarely need it, except to change the language, the units or the cache folder.
+The **Settings** window groups the app's parameters. You rarely need it, except to change the language, the units, the cache folder or to check your license.
 
 ## Open the settings
 
-1. Find the **gear** icon in the top right of the window, to the left of the connection status.
-2. Click it. The **Settings** window opens.
-3. Choose a section in the left column. Its content appears on the right.
+<Steps>
+  <Step title="Click the gear">
+    It is at the top right of the window, next to the sync indicator, on the dashboard and inside a mission. **Settings** then fills the whole window.
+  </Step>
+  <Step title="Choose a section">
+    The sections are listed in the left column: **Account**, **License**, **Preferences**, **Appearance**, **Geoids**, **Terrain cache**, **Server**, **Performance**, **Updates** and **Diagnostics**. The content appears on the right.
+  </Step>
+  <Step title="Close the window">
+    Click the cross at the top right, or press the **Esc** key.
+  </Step>
+</Steps>
 
-To close the window, click the **×** at the top right.
+Changes are saved right away. When a section has a **Save** button, you must click it (or press **Enter**) to confirm the value you typed.
 
 ## Account
-
-This section shows the email address of the connected account and lets you sign out.
 
 <Frame caption="Settings, Account section">
   <img src="/images/flight-planner/reglages-compte.png" alt="Account section of the settings with the email, the Cesium ion token field and the Sign out button" />
 </Frame>
 
-- **Email**: the address of the account. It shows **Not signed in** if no session is open.
-- **Cesium ion token**: a masked field for your token. Click the eye icon to display it. The token stays stored only on this device.
-- **Sign out**: closes the session on this device.
+| Option | What it does | Default |
+|---|---|---|
+| **Email** | Shows the address of the signed-in account. It shows **Not signed in** if no session is open. | — |
+| **Cesium ion token** | Your personal key to show the photorealistic 3D tiles on the map. Paste it, then click **Save** (or **Enter**). The eye icon shows or hides the key. It stays only on this computer and is never sent to Helix. | Empty |
+| **Sign out** | Closes the session on this computer. | — |
 
-If the session expires, the application asks you to sign in again from **Settings → Account**. See [Sign in](/flight-planner/demarrage/connexion).
+When the token is saved, the app confirms with **Saved**. If the token is rejected, a **Cesium ion token rejected** message appears: check it.
 
 ## License
-
-This section shows the license status of this computer and its type.
 
 <Frame caption="Settings, License section">
   <img src="/images/flight-planner/reglages-licence.png" alt="License section with the status, the license type, the organization and the Deactivate button" />
 </Frame>
 
+This section shows the license status of this computer.
+
 - **Status**: **Active** or **Inactive**.
-- **License type** and **Organization**: the details of your license.
-- **Deactivate this machine?**: the **Deactivate** button removes the license activation from this computer.
+- **License type**: shows **Online** or **Offline** depending on how the license was validated, or a dash if it is not valid.
+- **Organization**: the domain of your email address.
+- **Deactivate this machine?**: click **Deactivate**, then **Confirm** (or **Cancel**). You are then signed out of this computer.
+
+<Info>
+To free a seat of your license from another computer, use the Helix portal or contact your administrator.
+</Info>
 
 ## Preferences
-
-This section sets the language and the units shown.
 
 <Frame caption="Settings, Preferences section">
   <img src="/images/flight-planner/reglages-preferences.png" alt="Preferences section with the language, the distance unit and the speed units" />
 </Frame>
 
-- **Language**: a drop-down list. The choices are **Français** and **English**.
-- **Distance unit**: **Meters** or **Feet**.
-- **Speed unit — drone**: **M/S**, **KM/H** or **KT**.
-- **Speed unit — airplane / helicopter**: **KT**, **KM/H** or **M/S**.
+| Option | What it does | Default |
+|---|---|---|
+| **Language** | Language of the interface: **Français** or **English**. | **Français** |
+| **Distance unit** | Shows distances and altitudes in **METERS** or **FEET**. | Meters |
+| **Speed unit — drone** | Unit of speeds for drones: **M/S**, **KM/H** or **KT** (knots). | M/S |
+| **Speed unit — airplane / helicopter** | Unit of speeds for airplanes and helicopters: **KT**, **KM/H** or **M/S**. | KT |
 
-The two speed units are independent. You can, for example, show drones in meters per second and airplanes in knots.
+The two speed units are independent: you can show drones in meters per second and airplanes in knots. Changing a unit converts the displayed values; nothing is changed in your missions.
 
 ## Appearance
 
 <Frame caption="Settings, Appearance section">
-  <img src="/images/flight-planner/reglages-apparence.png" alt="Appearance section with the Theme drop-down set to Dark" />
+  <img src="/images/flight-planner/reglages-apparence.png" alt="Appearance section with the Theme drop-down list and the panel glass sliders" />
 </Frame>
 
-The **Theme** drop-down offers three choices:
+| Option | What it does | Default |
+|---|---|---|
+| **Theme** | **System** follows the theme of your computer. **Light** and **Dark** force a light or dark background. | **Dark** |
+| **Blur intensity** | Sets the blur of the background behind the panels. From 100% to 200%. Raising this setting does not slow the app down. | 100% |
+| **Blur darkening** | Adds a dark tint over the blur to make reading easier. From 0% to 140%. No effect on smoothness. | 100% |
+| **Restore the original values** | Puts both sliders back to 100%. Grayed out until you change something. | — |
 
-- **System**: follows the theme of your computer.
-- **Light**: always a light background.
-- **Dark**: always a dark background.
+The sliders act live as you move them; the value is saved when you release.
 
 ## Geoids
 
-Geoids are used to convert altitudes. They are needed for heights to be accurate. The details are in [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides).
+A geoid converts the altitudes measured by GPS into altitudes above sea level. It is needed for the heights to be accurate. The details are in [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides).
 
 <Frame caption="Settings, Geoids section">
-  <img src="/images/flight-planner/reglages-geoides.png" alt="Geoids section with the Vertical transformation grids row and the MANAGE button" />
+  <img src="/images/flight-planner/reglages-geoides.png" alt="Geoids section with the Vertical transformation grids line and the Manage button" />
 </Frame>
 
-Click **Manage** to open the **Geoid grids** window.
+Click **Manage** to open the **Geoid grids** window. The number of grids already on the computer is shown under the button (for example "2 local").
+
+In the window:
+
+1. Type in **Search (RAF20, Corsica, EGM…)** to filter the list.
+2. Click the download icon of a grid to install it, or the trash can to remove it.
+3. **Refresh** reloads the list of available grids. **Close** closes the window.
+
+If the online list is unavailable, the window says so ("offline fallback").
 
 ## Terrain cache
 
-The cache keeps the terrain data and basemaps you have already downloaded on your disk. As a result, they display faster the next time.
+The cache keeps the terrain data and basemaps you have already loaded on your disk. They then appear faster each time you return to an area you have visited, and stay visible offline.
 
 <Frame caption="Settings, Terrain cache section">
   <img src="/images/flight-planner/reglages-cache-terrain.png" alt="Terrain cache section with the current usage, the cache folder and the maximum size" />
 </Frame>
 
-- **Current usage**: the space used by the cache, for example **617 KB / 5.0 GB**. The **Purge cache** button empties it. The application asks for confirmation. The folder and the maximum size do not change.
-- **Cache folder**: the current folder is shown. Click **Browse** to choose another one, then **Save** to apply it.
-- **Max cache size**: enter the size in GB, then click **Save**. The minimum value is **2 GB**. When the limit is reached, the oldest tiles are deleted automatically.
+| Option | What it does | Default |
+|---|---|---|
+| **Current usage** | Space taken by the cache, with a fill bar. It switches to the alert color near 100%. | — |
+| **Purge cache** | Empties the cache. Click once, then **Confirm purge**. The folder and the maximum size do not change. Grayed out if the cache is already empty. | — |
+| **Cache folder** | Folder where the cache is stored. Type the path, then click **Save**. A fast disk (SSD) speeds up terrain display. | A folder of the app |
+| **Browse** | Opens a folder picker (available on macOS; on Windows, type the path by hand). | — |
+| **Max cache size** | Maximum size in GB, then **Save**. Minimum **2 GB**. When the limit is reached, the oldest tiles are deleted automatically. | 5 GB |
+
+After each action, the app confirms: **Folder applied**, **Folder unchanged**, **Saved**, **Cache cleared (… freed)** or **Cache already empty**. If a value is too low, it says **Minimum 2 GB**.
+
+## Server
+
+This section sets two services that run only on your computer.
+
+<Frame caption="Settings, Server section">
+  <img src="/images/flight-planner/reglages-serveur.png" alt="Server section with the local DJI Pilot server password and the MCP server card" />
+</Frame>
+
+### Local DJI Pilot server
+
+The bridge that lets you send a flight plan directly to DJI Pilot on the same remote controller. See [Working with DJI](/flight-planner/import-export/dji).
+
+| Option | What it does | Default |
+|---|---|---|
+| **Password** | 6-digit code that you then enter in DJI Pilot. The eye icon shows or hides it. Click **Save** to record it. If the bridge is running, it restarts: "Saved — server restarted." | Empty |
+
+### MCP server (AI agent)
+
+This card appears when the feature is available on your computer. It lets you connect an AI assistant or scripts to the running app, locally only.
+
+- **Status**: **Active** (followed by the local address of the server), **Stopped**, **Error**, or **MCP or CLI add-on required** if your license does not include it. The **Stop** / **Start** and **Restart** buttons control it. It starts with the app, locally only.
+- **Access**: one line per access, marked **Included** or **Not included** depending on your license.
+  - **AI assistants (MCP)**: the **Copy AI config** button copies the configuration to paste into your assistant (it shows **Copied ✓** for 2 seconds).
+  - **Scripts (CLI)**: on macOS, the **Install** button makes the command-line tool available; it shows **Installed** once done. On other systems, the **Docs ↗** button opens the tool's documentation.
+  - If the access is not included, **See plans ↗** opens the plans page.
 
 ## Performance
 
-This section sets the display of the 3D viewer. The default settings suit most computers. Change them only if the display is slow or jerky.
+This section sets how the 3D viewer is displayed. The default settings suit most computers. Change them only if the display is slow, jerky or empty.
 
 <Frame caption="Settings, Performance section">
-  <img src="/images/flight-planner/reglages-performance.png" alt="Performance section with the backend, the GPU adapter, the anti-aliasing, the frame rate cap and the vertical sync" />
+  <img src="/images/flight-planner/reglages-performance.png" alt="Performance section with the GPU adapter, the backend, the maximum frame rate and the vertical sync" />
 </Frame>
 
-- **Backend**: the graphics engine used by the application. **Software rendering** is a fallback mode for a computer without a suitable graphics card. It is slower. This choice is not available on macOS.
-- **GPU adapter**: the graphics card to use. If your computer has several, the list shows all of them. The word **integrated** indicates a graphics chip built into the processor.
-- **Anti-aliasing**: smooths the edges of shapes on screen. **FXAA (default)** is recommended. **Off (unsmoothed edges)** makes the image slightly faster, with jagged edges.
-- **Viewer frame rate cap**: limits the number of frames per second. **Display refresh (auto)** follows the screen. **Unlimited** sets no limit. **Custom** lets you set a value. A lower limit reduces the load on the computer.
-- **Vertical sync**: prevents the image from tearing during fast movements. The choices are **On (default)**, **Off** and **Non-blocking**.
-- **GPU**: a read-only information block. It shows the graphics card in use and its vendor.
+| Option | What it does | Default |
+|---|---|---|
+| **GPU adapter** | Chooses the graphics card used by the app. The list shows for each one whether it is a **dedicated GPU** or **integrated**. If you do not choose, the app takes the dedicated card if there is one, otherwise the best one available. | Automatic choice |
+| **Backend** | Chooses the display technology: **Automatic**, **DirectX 12** (Windows), **Vulkan** or **Software rendering**. In automatic mode, the technology used is shown in brackets, for example **Automatic (Vulkan)**. **Software rendering** is a fallback mode: use it if the window stays white or if the app crashes at startup. It is slower, and unavailable on macOS. | **Automatic** |
+| **Viewer frame rate cap** | Limits the number of frames per second. **Display refresh** follows your screen (its rate is shown in brackets, for example "Display refresh (60 Hz)", or "(auto)" if unknown). The other choices are **30 FPS**, **60 FPS**, **120 FPS**, **Custom** and **Unlimited**. A low limit reduces the load on the computer. | **Display refresh** |
+| **Vertical sync** | Prevents the image from tearing during movement. **On (default)** suits almost everyone. **Off** and **Non-blocking** are offered only if your screen supports them. | **On (default)** |
+| **GPU** | Read-only information: the graphics card in use. | — |
 
-If a change requires a restart, a **Restart** button appears. The change takes effect after this restart.
+Under these options, an information block shows the **Backend** in use, the card's **Vendor**, the **Max workgroup** and the **RT cores (BVH HW)** line (**Available** or **Unavailable**). These lines are mostly useful for support.
+
+For **Custom**, a field appears: enter a value between 15 and 360 frames per second (60 to start with), then click **FPS** or press **Enter**.
+
+### Change the graphics card or the backend
+
+1. Choose the **GPU adapter** or the **Backend** you want.
+2. A banner appears: "Change recorded — restart the app for it to take effect."
+3. Click **Restart**.
+
+<Warning>
+If you choose an integrated card while a dedicated card is available, the app follows your choice. If the window turns completely white, go back to the dedicated card or to **Automatic**.
+</Warning>
 
 ## Updates
-
-This section shows the installed version and lets you check whether a new version is available.
 
 <Frame caption="Settings, Updates section">
   <img src="/images/flight-planner/reglages-mises-a-jour.png" alt="Updates section with the current version, the status and the Check button" />
 </Frame>
 
-- **Current version**: the number of the installed version.
-- **Status**: shows whether a check is possible. The message **An active license is required for updates.** appears when the license is not active. See the [License](#license) section.
-- **Action**: the **Check** button starts the search for a new version.
+| Line | What it does |
+|---|---|
+| **Current version** | The number of the installed version. |
+| **Third-party licences** | The **Show** button opens the list of licenses of the components used by the app. |
+| **Status** | **Check for available updates.**, **Checking…**, **The app is up to date.**, **Update available.** or **Check failed.** Without an active license: **An active license is required for updates.** |
+| **Action** | **Check** starts the search for a new version. When a version is available, the **Install** button appears. |
+
+The check also starts by itself when you open this section with an active license. See also [Sign in](/flight-planner/demarrage/connexion#update-the-app).
 
 ## Diagnostics
 
-This section manages sending error reports to Helix. It is useful if support asks you for information about an incident.
-
 <Frame caption="Settings, Diagnostics section">
-  <img src="/images/flight-planner/reglages-diagnostics.png" alt="Diagnostics section with the Enable diagnostics toggle and the Export button" />
+  <img src="/images/flight-planner/reglages-diagnostics.png" alt="Diagnostics section with the switches and the Export button" />
 </Frame>
 
-- **Enable diagnostics**: a toggle. Once enabled, the application sends crash and error reports to Helix. These reports contain no flight data. Local reports are deleted after 30 days.
-- **Export diagnostics**: click **Export** to copy the local reports into a folder. Attach this folder to your support request.
+This section manages the sending of error reports and the usage measurement. It is useful if support asks you for information about an incident.
+
+| Option | What it does | Default |
+|---|---|---|
+| **Enable diagnostics** | Sends crash and error reports to Helix, with no flight data. Native crashes are turned on at the next start. Local reports are deleted after 30 days. | On |
+| **Anonymous usage measurement** | Counts the features used, with no identifier. Turning it off deletes the counters not yet sent. | On |
+| **Detailed sharing with my organization** | Links usage to your organization, if it has agreed. | Off |
+| **Export diagnostics** | The **Export** button asks where to save a folder (named "helix-diagnostics" by default) and copies the local reports into it. Attach its content to your support request. | — |
+
+After the export, the app shows **Diagnostics exported**. If it fails, the message starts with **Export failed**.
 
 ## See also
 
 - [Sign in](/flight-planner/demarrage/connexion)
 - [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides)
+- [Working with DJI](/flight-planner/import-export/dji)
 - [Frequently asked questions and troubleshooting](/flight-planner/aide/faq)
 - [Glossary](/flight-planner/aide/glossaire)

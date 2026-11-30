@@ -1,22 +1,24 @@
 ---
 title: "Exporter le plan de vol"
-description: "Enregistrer le plan de vol en fichier .helix, KML ou KMZ WPML, ou l'envoyer directement vers DJI Pilot."
+description: "Enregistrer le plan de vol en .helix, KML ou KMZ WPML (DJI), ou l'envoyer directement vers DJI Pilot."
 icon: "download"
 ---
 
-Une fois les bandes calculées, le bouton **EXPORT** transforme votre mission en fichiers utilisables sur le terrain ou dans d'autres logiciels. Tout se choisit dans la fenêtre **Exporter le plan de vol**.
+Une fois les vols calculés, le bouton **EXPORT** transforme votre mission en fichiers utilisables sur le terrain ou dans d'autres logiciels. Tout se choisit dans la fenêtre **Exporter le plan de vol**.
 
 ## Ouvrir l'export
 
 <Steps>
-<Step title="Vérifier le calcul">
-Les bandes de vol doivent être calculées sur votre zone. Sinon, l'application affiche « Calculez la mission avant d'exporter. ».
+<Step title="Calculer la mission">
+Au moins un vol doit être calculé. Tant que ce n'est pas le cas, le bouton **EXPORT** reste grisé, et l'application affiche « Calculez la mission avant d'exporter. ».
 </Step>
 <Step title="Cliquer sur EXPORT">
 Le bouton **EXPORT** se trouve en haut à droite, dans la barre de la mission.
 </Step>
 <Step title="Choisir une destination">
-La fenêtre propose deux options : **Plan de vol** (fichier à enregistrer) et **Envoyer vers DJI Pilot**.
+La fenêtre propose deux entrées :
+- **Plan de vol** (« .helix, KML (line/waypoint), KMZ WPML ») : enregistre un fichier ;
+- **Envoyer vers DJI Pilot** (« Choisir le référentiel d'altitude puis Local ou Cloud ») : envoie le plan au drone sans fichier à transporter. Voir [Travailler avec DJI](/fr/flight-planner/import-export/dji).
 </Step>
 </Steps>
 
@@ -24,56 +26,129 @@ La fenêtre propose deux options : **Plan de vol** (fichier à enregistrer) et *
   <img src="/images/flight-planner/export.png" alt="Fenêtre Exporter le plan de vol avec les options Plan de vol et Envoyer vers DJI Pilot" />
 </Frame>
 
-Cliquez sur **Annuler** pour fermer la fenêtre sans rien exporter.
+**Annuler** ferme la fenêtre sans rien exporter. Dans les écrans suivants, **Retour** revient à l'écran précédent.
 
 ## Plan de vol : les formats
 
-L'option **Plan de vol** enregistre un fichier. La fenêtre **Format du plan de vol** s'ouvre. Choisissez le format selon ce que vous voulez en faire :
+Cliquez sur **Plan de vol**. La fenêtre **Format du plan de vol** s'ouvre :
 
-| Format | Ce que c'est | À quoi il sert sur le terrain |
+| Format | Ce que c'est | À quoi il sert |
 |---|---|---|
-| **.helix (Helix Archive)** | **Projet Flight Planner** complet | Sauvegarder la mission et la partager. Réimportable dans le Flight Planner : vous retrouvez exactement les options et les bandes des zones verrouillées. |
-| **KML** | Trajet affiché sur une carte. Le **Mode KML** propose **LineString** (une ligne) ou **Placemark** (des points). | Visualiser le trajet dans un logiciel de cartographie, par exemple Google Earth, pour le relire ou le présenter. |
-| **WPML (DJI Pilot)** | Plan de vol au format DJI (fichier KMZ) | Préparer la mission d'un drone DJI dans DJI Pilot. |
+| **.helix (Helix Archive)** | Le **projet Flight Planner** complet. | Sauvegarder ou partager la mission. Réimportable : vous retrouvez exactement les options et les bandes des zones verrouillées. |
+| **KML** | Le trajet, lisible par les logiciels de cartographie. | Relire ou présenter le trajet, par exemple dans Google Earth. |
+| **WPML (DJI Pilot)** | Le plan au format DJI (fichier .kmz). | Charger la mission dans DJI Pilot, FlightHub 2 ou, pour les drones grand public, DJI Fly. |
 
-<Note>
-Le format **WPML (DJI Pilot)** est réservé aux drones DJI. Sans appareil choisi, l'application affiche « Sélectionnez un drone DJI pour activer cet export. ».
-</Note>
+<Frame caption="La fenêtre Format du plan de vol">
+  <img src="/images/flight-planner/export-format.png" alt="Fenêtre Format du plan de vol avec les choix .helix, KML et WPML (DJI Pilot)" />
+</Frame>
 
-{/* CAPTURE À FAIRE : fenêtre qui s'ouvre après le choix d'un format Plan de vol, montrant l'emplacement d'enregistrement du fichier */}
-
-## Envoyer vers DJI Pilot
-
-Cette option envoie la mission directement vers l'application **DJI Pilot**, sans passer par un fichier à transporter.
+### Exporter en .helix
 
 <Steps>
-<Step title="Cliquer sur Envoyer vers DJI Pilot">
-La ligne affiche : « Choisir le référentiel d'altitude puis Local ou Cloud ».
+<Step title="Choisir .helix (Helix Archive)">
+Une fenêtre d'enregistrement de votre ordinateur s'ouvre.
+</Step>
+<Step title="Choisir l'emplacement">
+Nommez le fichier et enregistrez.
+</Step>
+</Steps>
+
+<Note>
+Chaque vol doit avoir un appareil, et chaque tâche un capteur. Sinon, Helix indique ce qui manque, par exemple « mission sans aéronef : choisissez l'aéronef du vol avant d'exporter en .helix ».
+</Note>
+
+### Exporter en KML
+
+<Steps>
+<Step title="Choisir KML">
+La fenêtre **Exporter KML** s'ouvre (titre **Sélectionner les vols à exporter (n)** si la mission a plusieurs vols).
+</Step>
+<Step title="Choisir le Mode KML">
+
+| Option | Ce qu'elle fait | Par défaut |
+|---|---|---|
+| **LineString** | Le trajet est une ligne continue. | Oui |
+| **Placemark** | Chaque point du trajet est un repère. | — |
+
+</Step>
+<Step title="Cocher les vols">
+Si la mission a plusieurs vols, cochez-les sous **Vols à exporter**. Un vol non calculé est grisé avec sa raison (**Non calculé**, **Vol invalide**).
+</Step>
+<Step title="Exporter">
+Cliquez sur **Exporter** (ou **Exporter 3 vols** si vous en avez coché plusieurs), puis choisissez l'emplacement.
+</Step>
+</Steps>
+
+### Exporter en WPML (DJI Pilot)
+
+<Steps>
+<Step title="Choisir WPML (DJI Pilot)">
+La fenêtre **Export DJI WPML** s'ouvre.
 </Step>
 <Step title="Choisir le référentiel d'altitude">
-Sélectionnez **AMSL absolu** ou **Relatif au décollage**. Le choix doit correspondre à la façon dont vous voulez que les altitudes soient lues dans DJI Pilot.
+Sous **Référentiel d'altitude (DJI WPML)** :
+
+| Option | Ce qu'elle fait | Par défaut |
+|---|---|---|
+| **AMSL absolu** | Altitudes au-dessus du niveau de la mer. La mission ne dépend pas du lieu exact de décollage. | Oui |
+| **Relatif au décollage** | Hauteurs au-dessus du point de décollage. Décollez bien du point prévu. | — |
+
+Si un vol utilise le décollage sécurisé, Helix l'envoie toujours en altitude absolue et l'indique : en relatif, le drone redescendrait au sol.
 </Step>
-<Step title="Choisir Local ou Cloud">
+<Step title="Cocher les plans">
+Avec un seul vol, son nom est simplement rappelé (« Vol : Vol 1 »). Avec plusieurs vols, cochez-les sous **Plans à exporter**. Un vol est grisé s'il n'est pas calculé, sans appareil (**Aucun appareil**) ou avec un appareil non DJI (**Appareil non DJI**).
+</Step>
+<Step title="Exporter">
+Cliquez sur **Exporter**. Avec plusieurs plans, choisissez un dossier de destination : un fichier .kmz est créé par vol.
+</Step>
+</Steps>
 
-| Option | Ce qu'elle fait |
-|---|---|
-| **Local** | Envoie la mission à DJI Pilot sur la radiocommande, par le réseau local. |
-| **Cloud** | Publie la mission sur le portail Helix. DJI Pilot la récupère ensuite en ligne. |
+<Note>
+**WPML (DJI Pilot)** est réservé aux drones DJI. Sans appareil, Helix affiche « Sélectionnez un drone DJI pour activer cet export. » ; avec un autre appareil, « Export réservé aux drones DJI (Mavic, Matrice, Phantom, …). »
+</Note>
 
+Après l'export, des notifications peuvent signaler des ajustements, par exemple **Rayon de virage réduit** ou **KMZ DJI générique** (appareil sans identifiant DJI : attribuez l'appareil et la charge utile à l'import dans DJI Pilot ou FlightHub 2).
+
+### Cas des drones DJI Fly
+
+Pour un drone piloté avec l'application **DJI Fly**, la fenêtre WPML change : il n'y a pas de choix d'altitude (DJI Fly ne lit que la hauteur au-dessus du décollage), et une option **Photos (DJI Fly)** apparaît :
+
+| Option | Ce qu'elle fait | Par défaut |
+|---|---|---|
+| **Prise à intervalle** | Le fichier ne déclenche aucune photo. Avant le départ, réglez l'appareil photo en prise à intervalle : Helix vous donne l'intervalle à utiliser. | Oui |
+| **À chaque point** | Une photo à chaque point du trajet. DJI Fly limite le nombre de points par vol. | — |
+
+<Steps>
+<Step title="Exporter le KMZ">
+Exportez le fichier comme ci-dessus.
+</Step>
+<Step title="Préparer un vol factice dans DJI Fly">
+DJI Fly n'importe pas de KMZ : créez un vol par points factice dans DJI Fly.
+</Step>
+<Step title="Remplacer le fichier">
+Remplacez le fichier .kmz de ce vol factice par celui d'Helix, en gardant le même nom.
+</Step>
+<Step title="Décoller du point prévu">
+Les hauteurs sont mesurées depuis le décollage : décollez du point de décollage planifié.
 </Step>
 </Steps>
 
 <Warning>
-Cette option n'est disponible que pour un drone DJI. Avec un autre appareil, elle est désactivée et affiche « Appareil non-DJI — réservé aux drones DJI ».
+DJI Fly ne reçoit pas de plan à distance : pour ces drones, **Local** et **Cloud** sont désactivés. Certains réglages sont aussi retirés du fichier (calibrations en vol, réglages de charge, suivi de terrain au télémètre…) et la vitesse peut être réduite au maximum de DJI Fly : Helix le signale par une notification.
 </Warning>
 
 ## Si un problème est détecté sur le vol
 
-Avant l'export, l'application peut afficher « Des problèmes majeurs sur votre vol sont détectés. », par exemple **Collision terrain détectée !**. Corrigez le vol de préférence. Pour exporter quand même, cochez « Je comprends les risques et souhaite exporter malgré tout. » puis cliquez sur **Continuer malgré tout**.
+Si le contrôle du relief trouve qu'un vol passe sous le terrain (plus la marge de l'appareil), ce vol ne peut pas être exporté : tant qu'aucun autre vol n'est exportable, le bouton **EXPORT** reste grisé. Remontez l'altitude ou corrigez le tracé, puis recalculez.
+
+Dans d'autres cas, l'application peut afficher « Des problèmes majeurs sur votre vol sont détectés. », par exemple **Collision terrain détectée !**. Corrigez le vol de préférence. Pour exporter quand même, cochez « Je comprends les risques et souhaite exporter malgré tout. » puis cliquez sur **Continuer malgré tout**.
+
+Des avertissements moins graves s'affichent en bandeau en haut de la fenêtre (**Attention** ou **Informations sur le vol**) sans bloquer l'export.
+
 
 ## Voir aussi
 
-- [Importer des données](/fr/flight-planner/import-export/importer)
 - [Travailler avec DJI (Pilot et Cloud)](/fr/flight-planner/import-export/dji)
+- [Importer des données](/fr/flight-planner/import-export/importer)
 - [Contrôle qualité (QC)](/fr/flight-planner/qualite/controle-qualite)
 - [Altitude, GSD et vitesse](/fr/flight-planner/parametres/onglet-vol)

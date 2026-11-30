@@ -1,0 +1,87 @@
+---
+title: "Navigate the 3D map"
+description: "Move, zoom and tilt the view, understand the automatic switch to top view (orthographic), use the compass and read the status bar."
+icon: "compass"
+---
+
+The map is a 3D globe. You move it with a mouse or a trackpad. Helix recognizes by itself whether you use a mouse or a trackpad, with no setting to change.
+
+## Move with a mouse
+
+| Gesture | What happens |
+|---|---|
+| **Drag with the left button** | Pans the map: the point you grab follows the cursor. |
+| **Wheel** | Zoom. The zoom goes toward the pointed spot. |
+| **Drag with the right button** | Left to right: rotates the view (the heading) around the target point. Up and down: zooms. |
+| **Drag with the middle button** | Tilts the view: from top view to perspective view. |
+
+If you release the mouse in the middle of a gesture, the map keeps gliding for a moment before it stops.
+
+## Move with a trackpad
+
+| Gesture | What happens |
+|---|---|
+| **Drag with two fingers** | Pans the map. |
+| **Pinch** (spread fingers / bring them together) | Zooms in / out. |
+
+To rotate or tilt the view with a trackpad, the simplest way is to click the [compass](#the-compass) to go back to top view, or to use a mouse.
+
+<Tip>
+To go quickly to a precise place, use the [place search](/flight-planner/carte/mesures) instead: type a name or coordinates and the camera goes there.
+</Tip>
+
+## Top view and orthographic view
+
+When you look almost straight down (a view tilt of about 81° or more from the horizon), Helix switches by itself to **orthographic view**. This is the view of a paper map: no perspective distortion, and the same scale everywhere on screen. It is ideal for measuring and for drawing an area.
+
+- As soon as you tilt the view by about 10° or more, perspective comes back.
+- The switch does not happen when the camera is very high (above 4,000 km altitude).
+- At the moment of the switch, the image does not jump: the visible width stays the same.
+
+There is no button to switch: the tilt of the view decides. To go back to top view in one click, use the compass.
+
+## The compass
+
+The compass is at the bottom right of the map. The red **N** points north.
+
+<Steps>
+  <Step title="Read the heading">
+    The rose turns with the view. The red **N** shows where north is.
+  </Step>
+  <Step title="Put north back at the top">
+    Click the compass. The view goes back to **north up** and straightens to vertical (top view).
+  </Step>
+</Steps>
+
+When a flight plan is computed, a small **Duration** and **Distance** card appears next to the compass. Click the **Duration** line to change its display format, and the **Distance** line to switch between km and m. You can also move the card by dragging it.
+
+<Frame caption="The compass at the bottom right, with the Duration and Distance card of a computed plan">
+  <img src="/images/flight-planner/boussole.png" alt="Compass with the red N and the Duration and Distance card" />
+</Frame>
+
+## The status bar
+
+The bar at the bottom of the screen always gives you reference points. If the window is narrow, some fields are hidden so that everything stays readable.
+
+| Field | What it shows | Visible |
+|---|---|---|
+| **Zoom** | The zoom level of the map. | Wide window |
+| **View** | The camera altitude. | Wide window |
+| **UTM** | The UTM zone of the map and its EPSG code, for example "32N (EPSG:32632)". | Wide window |
+| **Lat** / **Lon** | The coordinates of the point under the cursor. | Medium or wide window |
+| **AMSL** | The ground altitude above sea level, under the cursor. | Always |
+| **HAE** | The ground height above the GPS ellipsoid, under the cursor. | Always |
+| **Area** | The area of the selected zone. | Always, if there is one |
+| **Duration** / **Distance** | The duration and distance of the computed flight. They are added after the first time you open the **Elevation profile**. They always stay readable next to the compass. | Always, if they exist |
+
+A "—" means the value is not known. **AMSL** stays empty when the geoid grid of the area is not installed: see [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides).
+
+<Frame caption="The status bar at the bottom of the screen">
+  <img src="/images/flight-planner/mission-vue-generale.png" alt="Open mission with the status bar at the bottom of the screen" />
+</Frame>
+
+## See also
+
+- [Measure on the map](/flight-planner/carte/mesures)
+- [Basemaps and layers](/flight-planner/carte/fonds-et-couches)
+- [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides)

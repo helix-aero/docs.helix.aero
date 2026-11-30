@@ -4,39 +4,77 @@ description: "Lire les bandes de vol calculées sur la carte, la liste BANDES et
 icon: map
 ---
 
-Les **bandes** sont les lignes de vol que l'appareil suivra pour couvrir la zone d'une tâche. Elles apparaissent sur la carte dès que le calcul est fait, avec la durée et la distance totales du vol.
+Les **bandes** sont les lignes droites que l'appareil suit pour couvrir la zone d'une tâche, en aller-retour. Elles apparaissent sur la carte dès que le calcul est fait, avec la durée et la distance du vol.
 
 ## Le résultat sur la carte
 
-Une fois le calcul terminé, la zone est recouverte de **bandes vertes**. Chaque bande porte des **flèches de sens** qui indiquent le sens de parcours de l'appareil.
+Une fois le calcul terminé, la zone est recouverte de **bandes vertes** (pour le vol actif ; les autres vols gardent leur couleur). Des **flèches** sur chaque bande indiquent le sens de parcours de l'appareil. La bande sélectionnée est tracée en **jaune**.
 
 <Frame caption="Bandes calculées sur la zone, avec l'encart Durée / Distance en bas à droite">
-  <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Carte avec une zone couverte de bandes vertes fléchées, la liste BANDES repliée dans le panneau Tâches et l'encart Durée et Distance en bas à droite" />
+  <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Carte avec une zone couverte de bandes vertes fléchées, la ligne BANDES dans le panneau Tâches et l'encart Durée et Distance en bas à droite" />
 </Frame>
 
-Les bandes se recalculent automatiquement quand vous modifiez un paramètre de la tâche ou la forme de la zone. Vous n'avez rien à relancer.
+Les bandes se recalculent automatiquement quand vous changez un réglage de la tâche ou la forme de la zone. Vous n'avez rien à relancer.
+
+Ce qui fixe les bandes :
+
+| Pour changer… | Réglez… | Onglet |
+|---|---|---|
+| L'écart entre les bandes | **Recouvrement latéral**, **Altitude** ou **GSD** | **GÉOMÉTRIE**, **VOL** |
+| L'orientation des bandes | **Direction** (ou **AUTO**) | **GÉOMÉTRIE** |
+| La longueur des bandes | **Buffer AOI**, **Overshoot** | **GÉOMÉTRIE** |
+| Une seconde série croisée | **Double grille** | **GÉOMÉTRIE** |
+| La façon de passer d'une bande à l'autre | **Virage** (drone) ou **Leading lines** (avion) | **VOL** |
 
 ## La liste BANDES
 
-Le panneau **Tâches** affiche, sous la tâche sélectionnée, une ligne **BANDES** avec le nombre de bandes calculées. Cliquez sur la flèche à gauche de **BANDES** pour déplier la liste.
+Sous la tâche sélectionnée, le panneau **Tâches** affiche une ligne **BANDES** suivie du nombre de bandes calculées.
 
-Chaque ligne correspond à une bande, identifiée par une lettre et un numéro (**A1**, **A2**, **A3**…). Elle indique :
+<Steps>
+  <Step title="Déplier la liste">
+    Cliquez sur **BANDES** (ou sur la flèche à sa gauche). La liste s'ouvre ; elle défile s'il y a beaucoup de bandes.
+  </Step>
+  <Step title="Lire une bande">
+    Chaque ligne indique le nom de la bande (**A1**, **A2**, **A3**…), sa hauteur au-dessus du sol au début et à la fin (par exemple `100→100 m`) et sa longueur à droite (par exemple `864 m` ou `1.1 km`).
+  </Step>
+  <Step title="Voir le détail">
+    Passez la souris sur une ligne : une bulle affiche le nom de la bande, son altitude **AMSL** (au-dessus du niveau de la mer), son altitude **HAE** (au-dessus de l'ellipsoïde, la référence des GPS) et sa longueur.
+  </Step>
+  <Step title="Repérer une bande">
+    Cliquez sur une ligne : elle est surlignée dans la liste et la bande passe en **jaune** sur la carte. Cliquez sur **BANDES** pour replier la liste.
+  </Step>
+</Steps>
 
-- la **plage d'altitude** de la bande, par exemple `120→120 m` ;
-- la **longueur** de la bande, à droite, par exemple `864 m` ou `1.1 km`.
-
-<Frame caption="Liste BANDES dépliée : chaque bande affiche son altitude et sa longueur">
-  <img src="/images/flight-planner/liste-bandes.png" alt="Liste BANDES dépliée avec les bandes A1 à A8, chacune avec sa plage d'altitude et sa longueur" />
+<Frame caption="Liste BANDES dépliée : chaque bande affiche sa hauteur au début et à la fin, et sa longueur">
+  <img src="/images/flight-planner/liste-bandes.png" alt="Liste BANDES dépliée avec les bandes A1 à A8, bulle AMSL / HAE au survol de A4, et la bande sélectionnée en jaune sur la carte" />
 </Frame>
+
+<Note>
+En mode **AGL** ou **IAGL**, la hauteur au début et à la fin d'une bande peut différer : l'appareil suit le relief.
+</Note>
+
+<Note>
+Avec la **Double grille**, la liste ne montre que la première série de bandes : les bandes croisées sont tracées sur la carte mais ne sont pas listées, et le nombre affiché à côté de **BANDES** ne change pas.
+</Note>
 
 ## Durée et Distance
 
-L'encart en bas à droite de la carte donne le total du vol calculé :
+L'encart en bas à droite de la carte, à côté de la boussole, donne le total du **vol actif**, toutes tâches comprises (zone, corridor…), et non celui de la seule tâche sélectionnée :
 
-- **Durée** : le temps de vol estimé, par exemple `30 min 42 s` ;
+- **Durée** : le temps de vol estimé, par exemple `30 min 42 s`.
 - **Distance** : la distance totale à parcourir, par exemple `20 km`.
 
-Ces deux valeurs changent à chaque recalcul.
+Cliquez sur **Durée** pour passer de `33 min 38 s` à `00:33:38`, et sur **Distance** pour passer des kilomètres (`10 km`) aux mètres (`9987 m`). Les deux valeurs changent à chaque recalcul et quand vous changez de vol.
+
+## Quand les bandes n'apparaissent pas
+
+| Message | Ce qu'il faut faire |
+|---|---|
+| **Choisissez un capteur pour calculer les bandes.** | Choisissez un capteur dans l'onglet **CAPTEUR** (ou dans **Paramètres du vol** pour un avion). |
+| **zone insuffisante pour le calcul** | La zone est trop petite ou mal formée : redessinez-la. |
+| **MNT indisponible** | Le terrain n'est pas chargé sur la zone. Zoomez sur la zone, puis recalculez. |
+| **Altitude trop basse** | En **AMSL**, l'altitude passe sous le relief. Augmentez l'**Altitude**. |
+| **Non connecté : connectez-vous pour calculer un vol.** | Connectez-vous à votre compte. |
 
 ## Voir aussi
 

@@ -1,0 +1,126 @@
+---
+title: "Batch import"
+description: "Import several files of areas, corridors and points at once, set the batch only once and create the flights automatically."
+icon: "layer-group"
+---
+
+Batch import creates all the flights of a series of files at once: you choose the aircraft, the common settings and the way tasks are spread across the flights. A **task** is an item to fly: an area, a corridor or a waypoint.
+
+<Info>
+The **BATCH** tab is reserved for the Pro plan. Without it, it shows **BATCH · PRO** with a padlock. A click opens the **Batch import** window ("Pro plan only.") with **Later** and **Upgrade your plan**. A 3-day Pro trial is available from the portal.
+</Info>
+
+## The 5-step path
+
+The path goes through the steps **Files**, **Aircraft**, **Settings**, **Mode** and **Result**, shown under the window title. Move between them with **Next** and **Back**.
+
+<Steps>
+  <Step title="Open the Batch tab">
+    In the mission, click **Import**, then **Import plans**. In the **Import a flight plan** window, click the **BATCH** tab.
+  </Step>
+  <Step title="Files: add the files">
+    Click **Drop your files or click to browse** and select several files (KML, KMZ, GeoJSON, GPX, Shapefile). To add more: "Drop more files here, or click to add some."
+
+    The **Files (n) · sorted by creation date** list shows the content of each file (for example "1 zone · 1 line · 1 point"). The cross on a line removes the file. Under the list, choose what each type of geometry becomes (as for a simple import: **Area (coverage)**, **Corridor**, **Waypoints (each vertex)**, **Waypoint** or **Do not import**). The **Total** line gives the number of items and files.
+  </Step>
+  <Step title="Aircraft: choose the aircraft and the sensor">
+    Choose the **Aircraft** then the **Sensor** in the two menus. They are prefilled with those of the active flight. All the flights created will use this pair.
+  </Step>
+  <Step title="Settings: set the batch only once">
+    Enter the common values (see the table below). A field left empty (greyed "default" tag) keeps the default setting. **Back to default** clears a field.
+  </Step>
+  <Step title="Mode: choose how to create the flights">
+    Under **How should the flights be created?**, choose a mode (see below). Each card shows the number of flights that will be created.
+  </Step>
+  <Step title="Result: check, then create">
+    The **FLIGHTS TO CREATE** list shows each flight (**Flight 1**, **Flight 2**…), its number of tasks and its estimated duration ("1 task(s) · ~19 min"), with a summary "n flight(s) · n warning(s) · n error(s)". A colored dot before the name signals an alert: hover over the line to see its cause. Drag a flight by its handle to change the order. Click **Create flights**.
+  </Step>
+</Steps>
+
+<Frame caption="Batch import: Files step with several files loaded">
+  <img src="/images/flight-planner/import-batch-fichiers.png" alt="Import a flight plan window, Batch tab, list of files sorted by creation date and choice by type" />
+</Frame>
+
+<Warning>
+A batch import accepts **750 tasks** at most, and **10 MB** of files in total. Beyond that, remove files or set types to **Do not import**.
+</Warning>
+
+## Settings step
+
+### Configuration
+
+The **Configuration** block lets you reuse settings:
+
+- **Import a configuration**: loads a configuration file (JSON). Types that are not in the import are ignored, and Helix tells you.
+- **Export the configuration**: saves the settings you entered in a JSON file.
+- The **Remove the configuration (resets the settings)** button (visible on hover) removes the loaded file. With no configuration, the line shows **No configuration loaded**.
+
+### Task settings
+
+"A value applies to the task types that have this setting. Empty = default left unchanged." The blocks appear only for the types present in the import.
+
+| Block | Setting | Unit | Range |
+|---|---|---|---|
+| **Zone, corridor & waypoint** | **Altitude reference** | **AGL** or **AMSL** | — |
+| | **Altitude** | m | 0 to 10,000 |
+| | **Speed** | km/h | 1 to 200 |
+| **Zone & corridor** | **Front overlap** | % | 0 to 95 |
+| | **Side overlap** | % | 10 to 95 |
+| | **GSD** | cm | 0.1 to 100 |
+| **Zone** | **Line direction** | ° | 0 to 359 |
+| | **Zone buffer** | m | 0 to 500 |
+| | **Double grid** | **Yes** / **No** | — |
+| **Corridor** | **Corridor: left width** | m | 0 to 2000 |
+| | **Corridor: right width** | m | 0 to 2000 |
+
+- **AGL**: height above the ground. **AMSL**: altitude above sea level.
+- **GSD**: size of one photo pixel on the ground. The smaller it is, the more detailed the image.
+- **Overlap**: the part of each photo that overlaps the next one (front) or the neighboring strip (side).
+
+By default, all these fields are empty: each task keeps its usual settings. If a configuration file gives different values depending on the type, the field shows **mixed**.
+
+### Takeoff and VLOS
+
+These settings are grouped under **TAKEOFF**. **Yes** / **No** with no choice lit means "unchanged".
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Startup speed** (km/h) | Transit speed of the drone between takeoff and the first point of the mission. | empty (unchanged) |
+| **Safe takeoff height** (m) | For a safe takeoff: the height the drone first climbs vertically before heading to the first point. | empty (unchanged) |
+| **Ground clearance (takeoff → first point)** (m) | Minimum height above the ground on the way to the first point. | empty (unchanged) |
+| **Return to home (RTH)** | Return to the starting point at the end of the flight. | empty (unchanged) |
+| **Continue on signal loss** | The drone continues the mission if it loses the remote controller. | empty (unchanged) |
+| **VLOS alert** | Flags items that are too far from takeoff. VLOS: visual line of sight, the pilot must see the drone. | **Yes** |
+| **VLOS: maximum radius** (m) | Maximum distance from takeoff, from 50 to 5000 m. | **500** |
+
+## Mode step
+
+| Mode | What it does | When to use it |
+|---|---|---|
+| **Group the tasks** → **One flight per file** *(default)* | One flight per file. Each item keeps its settings. | One file = one site. |
+| **Group the tasks** → **One flight** | All tasks in a single flight. | Small series, one battery. |
+| **One flight per element** | Each area and each corridor becomes a flight. The waypoints of a file are grouped in a single flight. | Items that are far apart or long. |
+| **Auto-assign** | Groups nearby areas and corridors in one flight while the battery lasts. The number of flights is known after the computation. | Many small areas close together. Not available without an area or corridor. |
+
+<Frame caption="Batch import: Mode step">
+  <img src="/images/flight-planner/import-batch-mode.png" alt="Mode step of the batch import with the Group the tasks, One flight per element and Auto-assign cards" />
+</Frame>
+
+## Result step: the alerts
+
+| Alert | What it means |
+|---|---|
+| "No takeoff point: add one to the flight." | The flight has no takeoff. |
+| "Estimated … min for … min of endurance: small margin." | The flight fits in the battery, but only just. |
+| "Estimated … min, endurance … min." | The flight goes over the endurance: too many tasks for this flight. Change the mode or the aircraft. |
+| "… m from takeoff, VLOS limit … m." | An item is farther than the VLOS radius you set. |
+
+<Frame caption="Batch import: Result step with the list of flights and their alerts">
+  <img src="/images/flight-planner/import-batch-resultat.png" alt="Result step of the batch import: Flights to create list with durations, number of tasks and alerts" />
+</Frame>
+
+## See also
+
+- [Import data](/flight-planner/import-export/importer)
+- [Organize flights](/flight-planner/missions/vols)
+- [Tasks](/flight-planner/missions/taches)

@@ -1,86 +1,104 @@
 ---
 title: "Créer une mission"
-description: "Créer une mission en deux étapes, nommer la mission, pré-centrer la carte sur un lieu, ou importer une mission existante."
+description: "Créer une mission en deux étapes (nom, puis lieu facultatif), ou importer une mission existante depuis un fichier .helix."
 icon: "plus"
 ---
 
-Une mission regroupe les vols, les tâches et les réglages d'un même chantier. Vous la créez depuis le tableau de bord, en deux étapes : le nom, puis le lieu (facultatif).
+Une mission regroupe les vols, les tâches et les réglages d'un même chantier. Vous la créez depuis le tableau de bord, en deux étapes : le nom, puis le lieu (facultatif). La mission s'ouvre dès sa création.
 
 ## Créer une mission
 
 <Steps>
-  <Step title="Ouvrir le tableau de bord">
-    Dans l'onglet **MISSIONS**, cliquez sur **+ NOUVELLE MISSION**, en haut à droite.
+  <Step title="Ouvrir la fenêtre de création">
+    Sur le tableau de bord, onglet **MISSIONS**, cliquez sur **+ NOUVELLE MISSION**, en haut à droite.
 
     <Frame caption="Le tableau de bord, onglet MISSIONS">
       <img src="/images/flight-planner/dashboard.png" alt="Tableau de bord, onglet MISSIONS, avec les boutons DJI CLOUD, IMPORTER UNE MISSION et + NOUVELLE MISSION" />
     </Frame>
   </Step>
 
-  <Step title="Étape 01 : Informations">
-    La fenêtre de création s'ouvre à l'étape **01 Informations**, avec le sous-titre « Nommez votre mission. ».
+  <Step title="Étape Informations : le nom">
+    La fenêtre s'ouvre sur l'étape **Informations**. Saisissez le nom dans le champ **NOM DE LA MISSION** (exemple affiché : « ex: Corse-du-Sud — côte est »).
 
-    Saisissez le nom dans le champ **NOM DE LA MISSION**. Tant que le champ est vide, le bouton **SUIVANT** reste grisé.
+    Tant que le champ est vide, le bouton **SUIVANT** reste grisé.
 
-    <Frame caption="Étape 01 Informations, champ vide">
-      <img src="/images/flight-planner/nouvelle-mission.png" alt="Fenêtre Nouvelle mission à l'étape 01 Informations, champ NOM DE LA MISSION vide" />
+    <Frame caption="Étape Informations, champ vide">
+      <img src="/images/flight-planner/nouvelle-mission.png" alt="Fenêtre de création à l'étape Informations, champ NOM DE LA MISSION vide, bouton SUIVANT grisé" />
     </Frame>
 
-    <Frame caption="Étape 01 Informations, nom saisi">
-      <img src="/images/flight-planner/nouvelle-mission-nom.png" alt="Champ NOM DE LA MISSION rempli avec Corse - Haute-Corse lot 3, bouton SUIVANT actif" />
+    <Frame caption="Étape Informations, nom saisi">
+      <img src="/images/flight-planner/nouvelle-mission-nom.png" alt="Champ NOM DE LA MISSION rempli, bouton SUIVANT actif" />
     </Frame>
 
-    Cliquez sur **SUIVANT**.
+    Cliquez sur **SUIVANT**, ou appuyez sur **Entrée**.
   </Step>
 
-  <Step title="Étape 02 : Lieu (facultatif)">
-    L'étape **02 Lieu** sert à pré-centrer la carte sur la zone de travail. Le champ **LIEU — optionnel** accepte une ville ou des coordonnées (par exemple `41.92 8.74`).
+  <Step title="Étape Lieu : centrer la carte (facultatif)">
+    L'étape **Lieu** sert à centrer la carte sur votre zone de travail à l'ouverture de la mission. Le champ **LIEU — optionnel** (exemple affiché : « Ajaccio, Chamonix, 41.92 8.74… ») accepte une ville ou des coordonnées en degrés décimaux, latitude puis longitude (par exemple `41.92 8.74`). Les noms de lieux viennent du service GeoNames.
 
-    <Frame caption="Étape 02 Lieu, champ vide">
-      <img src="/images/flight-planner/nouvelle-mission-lieu.png" alt="Étape 02 Lieu avec le champ LIEU optionnel vide, boutons PRÉCÉDENT et CRÉER LA MISSION" />
+    <Frame caption="Étape Lieu, champ vide, avec les lieux récents">
+      <img src="/images/flight-planner/nouvelle-mission-lieu.png" alt="Étape Lieu avec le champ LIEU optionnel vide, la liste RÉCENTS et les boutons PRÉCÉDENT et CRÉER LA MISSION" />
     </Frame>
 
-    Tapez le début du nom du lieu. Une liste de suggestions apparaît sous le champ, avec le pays ou la région de chaque résultat.
+    Tapez le début du nom du lieu. Une liste de suggestions (cinq au plus) apparaît sous le champ, avec la région et le pays de chaque résultat (par exemple « Corte Corsica, France »).
 
     <Frame caption="Recherche « Corte » et suggestions">
-      <img src="/images/flight-planner/nouvelle-mission-lieu-saisi.png" alt="Champ LIEU avec la saisie Corte et la liste des suggestions : Corte Corsica France, Corte Veneto Italy, etc." />
+      <img src="/images/flight-planner/nouvelle-mission-lieu-saisi.png" alt="Champ LIEU avec la saisie Corte et la liste des suggestions" />
     </Frame>
 
-    Cliquez sur la suggestion voulue. Le champ affiche alors le lieu retenu.
+    Cliquez sur la suggestion voulue. Le champ affiche le lieu retenu.
 
     <Frame caption="Lieu choisi">
       <img src="/images/flight-planner/nouvelle-mission-lieu-choisi.png" alt="Champ LIEU contenant Corte, Corsica, France" />
     </Frame>
 
     <Tip>
-      Le lieu est facultatif. Pour créer la mission sans lieu, cliquez sur **CRÉER LA MISSION** sans rien saisir dans le champ.
+      Les lieux déjà utilisés s'affichent sous **RÉCENTS** tant que le champ est vide. Cliquer sur un lieu récent crée la mission tout de suite, centrée sur ce lieu.
     </Tip>
   </Step>
 
   <Step title="Créer la mission">
-    Cliquez sur **CRÉER LA MISSION** pour valider. Pour annuler à n'importe quelle étape, cliquez sur **ANNULER**.
+    Cliquez sur **CRÉER LA MISSION**, ou appuyez sur **Entrée**. Le bouton affiche **Création…** pendant l'opération. La mission s'ouvre, centrée sur le lieu choisi.
   </Step>
 </Steps>
+
+<Note>
+Si vous tapez un lieu sans choisir de suggestion, la mission est centrée sur les coordonnées saisies, ou à défaut sur la première suggestion. Laissez le champ vide pour créer la mission sans lieu.
+</Note>
 
 ## Boutons de la fenêtre
 
 | Bouton | Étape | Effet |
 |---|---|---|
-| **ANNULER** | 01 et 02 | Ferme la fenêtre sans créer de mission. |
-| **SUIVANT** | 01 | Passe à l'étape 02 Lieu. Grisé tant que le nom est vide. |
-| **PRÉCÉDENT** | 02 | Revient à l'étape 01 Informations. |
-| **CRÉER LA MISSION** | 02 | Crée la mission avec le nom et, si renseigné, le lieu. |
+| **ANNULER** | Informations et Lieu | Ferme la fenêtre sans créer de mission. |
+| **SUIVANT** | Informations | Passe à l'étape **Lieu**. Grisé tant que le nom est vide. |
+| **PRÉCÉDENT** | Lieu | Revient à l'étape **Informations**. |
+| **CRÉER LA MISSION** | Lieu | Crée la mission avec le nom et, si renseigné, le lieu. |
 
-Vous pouvez fermer la fenêtre à tout moment avec le bouton **×**, en haut à droite. Dans ce cas, rien n'est créé.
+Vous pouvez aussi fermer la fenêtre avec le bouton **×** ou la touche **Échap**. Rien n'est créé.
+
+## Après la création : premier vol
+
+Une mission neuve ne contient encore aucun vol. Le panneau **Tâches** affiche **Aucun vol** : cliquez sur **+ VOL**, dans la barre du haut, pour créer le premier vol et choisir son appareil. Voir [Organiser les vols](/fr/flight-planner/missions/vols).
 
 ## Importer une mission existante
 
-Pour reprendre une mission déjà préparée, cliquez sur **IMPORTER UNE MISSION**, à côté de **+ NOUVELLE MISSION**, sur le tableau de bord.
+Pour reprendre une mission préparée ailleurs (fichier `.helix`) :
 
-{/* CAPTURE À FAIRE : fenêtre d'import de mission, après clic sur IMPORTER UNE MISSION (champs et formats acceptés) */}
+<Steps>
+  <Step title="Ouvrir l'import">
+    Sur le tableau de bord, cliquez sur **IMPORTER UNE MISSION**, à côté de **+ NOUVELLE MISSION**.
+  </Step>
+  <Step title="Choisir le fichier">
+    Dans la fenêtre de votre système, choisissez un fichier `.helix`.
+  </Step>
+  <Step title="Ouvrir la mission">
+    Une nouvelle mission est créée avec le nom contenu dans le fichier, puis s'ouvre. Si un capteur ou un appareil du fichier manque à votre catalogue, une notification le signale.
+  </Step>
+</Steps>
 
 <Note>
-  L'import d'une mission n'est pas décrit ici en détail. Pour importer des données dans une mission ouverte (zones, plans de vol, points d'appui), voir [Importer des données](/fr/flight-planner/import-export/importer).
+Pour ajouter des données à une mission déjà ouverte (zones, plans de vol, points d'appui, obstructions), voir [Importer des données](/fr/flight-planner/import-export/importer).
 </Note>
 
 ## Voir aussi

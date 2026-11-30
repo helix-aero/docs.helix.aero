@@ -1,86 +1,159 @@
 ---
 title: "Fonds de carte et couches"
-description: "Le panneau Fond de carte : choisir Satellite, Plan ou Topo, afficher ou masquer chaque couche avec son curseur d'opacité, et ajouter votre propre orthophoto ou un flux WMS / WMTS."
+description: "Choisir le fond de carte (Satellite, Plan, Topo), afficher ou masquer chaque couche avec son opacité, ajouter votre orthophoto ou un flux WMS / WMTS, et gérer les listes de GCP et d'obstructions."
 icon: "map"
 ---
 
-Le panneau **Fond de carte** règle ce que la carte affiche en dessous de vos vols : le fond lui-même (**Satellite**, **Plan** ou **Topo**), et les couches superposées (bandes de vol, obstructions, aéroports, points d'appui GCP, aéronautique). Vous pouvez aussi y ajouter une source de données de votre choix.
+Le panneau **Carte / Sources** règle ce que la carte affiche sous vos vols. Il regroupe quatre sections : le **Fond de carte**, le **Terrain**, les **Couches** et les **Zone offline**. Cette page décrit **Fond de carte** et **Couches**. Le relief est expliqué dans [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides), et la carte hors ligne dans [Zones offline](/fr/flight-planner/carte/zones-offline).
 
-## Ouvrir le panneau Fond de carte
+## Ouvrir le panneau
 
 <Steps>
-  <Step title="Ouvrir la carte">
-    Dans la barre verticale à droite de l'écran, cliquez sur l'icône de carte. Son infobulle affiche **Carte / Sources**.
+  <Step title="Cliquer sur l'icône de carte">
+    Dans la barre verticale à droite de l'écran, cliquez sur la première icône. Son infobulle indique **Carte / Sources**.
   </Step>
-  <Step title="Lire le panneau">
-    Le panneau **Fond de carte** s'ouvre à droite. Il comporte trois zones : le choix du fond, la liste **Couches**, et le bouton **Ajouter une source** en bas.
+  <Step title="Choisir une section">
+    Le panneau s'ouvre. À gauche, une colonne d'icônes permet de passer d'une section à l'autre : **Fond de carte**, **Terrain**, **Couches** et **Zone offline**. Le nom de la section affichée est écrit en haut du panneau.
+  </Step>
+  <Step title="Refermer">
+    Cliquez sur la flèche en haut à droite du panneau, ou sur l'icône de la barre verticale.
   </Step>
 </Steps>
 
-<Frame caption="Le panneau Fond de carte, avec le fond Satellite et la liste des couches">
-  <img src="/images/flight-planner/panneau-couches.png" alt="Panneau Fond de carte : fonds Satellite, Plan et Topo, liste des couches avec curseurs d'opacité, bouton Ajouter une source" />
+<Frame caption="Le panneau Fond de carte : les trois fonds, la liste Couches et le bouton Ajouter une source">
+  <img src="/images/flight-planner/panneau-couches.png" alt="Panneau Fond de carte avec les fonds Satellite, Plan et Topo, la liste des couches et le bouton Ajouter une source" />
 </Frame>
+
+Vos choix (fond, couches visibles, opacités) sont mémorisés d'une session à l'autre.
 
 ## Choisir le fond de carte
 
-Trois fonds sont proposés en haut du panneau. Cliquez sur une vignette pour l'activer. Le fond sélectionné est mis en évidence en vert.
+Section **Fond de carte**. Trois vignettes sont proposées en haut. Cliquez sur l'une d'elles pour l'activer : elle est entourée de vert.
 
-| Fond | Usage |
-|---|---|
-| **Satellite** | Image aérienne. Pour repérer le terrain réel, les bâtiments et la végétation. |
-| **Plan** | Carte routière. Pour situer les routes et les noms de lieux. |
-| **Topo** | Carte topographique. Pour lire le relief. |
+| Fond | À quoi il sert | Par défaut |
+|---|---|---|
+| **Satellite** | Image aérienne. Pour repérer le terrain réel, les bâtiments, la végétation. | Oui |
+| **Plan** | Carte routière. Pour situer les routes et les noms de lieux. | Non |
+| **Topo** | Carte topographique. Pour lire le relief. | Non |
 
-Le choix du fond ne modifie pas vos vols ni vos tâches : il change seulement l'image de référence.
+Changer de fond ne modifie ni vos vols ni vos tâches : seule l'image de référence change.
 
 ## Afficher et régler les couches
 
-La liste **Couches** contient cinq couches. Chacune a la même commande :
+Sous les vignettes, la liste **Couches** contient cinq lignes. Chaque ligne a les mêmes commandes :
 
-- **L'œil** à gauche du nom : cliquez dessus pour afficher ou masquer la couche. Un œil barré signifie que la couche est masquée.
-- **Le curseur** sous le nom : il règle l'opacité de la couche, de 0 % (invisible) à **100%** (opaque).
+- **L'œil** à gauche du nom : cliquez pour afficher ou masquer la couche. Un œil barré veut dire « masquée ».
+- **Le curseur** sous le nom : cliquez ou glissez pour régler l'opacité. La valeur s'affiche à droite, de **0%** (invisible) à **100%** (opaque).
 
-| Couche | Ce qu'elle affiche |
-|---|---|
-| **Bandes de vol** | Les lignes de vol calculées pour vos tâches. |
-| **Obstructions** | Les obstacles que vous avez dessinés ou importés. |
-| **Aéroports** | Les aéroports présents sur la carte. |
-| **GCP** | Les points d'appui au sol (GCP). |
-| **Aéronautique** | Le fond aéronautique. |
+| Couche | Ce qu'elle affiche | Visible par défaut | Opacité par défaut |
+|---|---|---|---|
+| **Bandes de vol** | Les lignes de vol calculées pour vos tâches. | Oui | 100 % |
+| **Obstructions** | Les obstacles que vous avez dessinés. | Oui | 100 % |
+| **Aéroports** | Les aéroports présents sur la carte. | Non | 100 % |
+| **GCP** | Les points d'appui au sol (GCP). | Oui | 100 % |
+| **Aéronautique** | La carte aéronautique, posée par-dessus le fond choisi. Elle apparaît quand vous zoomez sur une région. | Non | 100 % |
 
 <Tip>
-Réduisez l'opacité d'une couche pour mieux voir le fond en dessous. Masquez **Bandes de vol** pour voir le fond sans les lignes.
+Baissez l'opacité d'une couche pour mieux voir le fond dessous. Masquez **Bandes de vol** pour voir la carte sans les lignes.
 </Tip>
 
-{/* CAPTURE À FAIRE : liste Couches avec une couche masquée (œil barré, par exemple Aéroports) et un curseur d'opacité réduit */}
+<Note>
+Quand **Aéroports** est affiché, la mention de la source des données (openAIP) apparaît en bas de la carte.
+</Note>
+
+{/* CAPTURE : liste Couches avec Aéroports activé et un curseur d'opacité réduit */}
 
 ## Ajouter une source
 
-Le bouton **Ajouter une source** permet de superposer vos propres données au fond de carte. Deux types de source sont acceptés :
-
-- une **orthophoto GeoTIFF** : une image aérienne géoréférencée que vous possédez déjà ;
-- un **flux WMS / WMTS** : un service de cartes en ligne.
+Une **source** est une image que vous superposez au fond de carte : votre propre orthophoto (une photo aérienne géoréférencée) ou un service de cartes en ligne (WMS ou WMTS). Elle apparaît dans une liste **Sources** sous les couches.
 
 <Steps>
   <Step title="Ouvrir la fenêtre">
-    Dans le panneau **Fond de carte**, cliquez sur **Ajouter une source**.
+    En bas du panneau **Fond de carte**, cliquez sur **Ajouter une source**. La fenêtre **Ajouter une source** s'ouvre.
   </Step>
-  <Step title="Choisir le fichier">
-    La fenêtre **Ajouter une source** s'ouvre, avec le texte **Orthophoto GeoTIFF ou flux WMS / WMTS, superposé au fond de carte.** Cliquez sur **Choisir le fichier…** et sélectionnez votre orthophoto.
+  <Step title="Choisir le type">
+    Dans **Type de source**, choisissez **Orthophoto (TIFF / GeoTIFF)** (choix par défaut) ou **WMS / WMTS**.
+  </Step>
+  <Step title="Suivre la suite selon le type">
+    Voir les deux cas ci-dessous.
   </Step>
 </Steps>
 
 <Frame caption="La fenêtre Ajouter une source">
-  <img src="/images/flight-planner/ajouter-source-carte.png" alt="Fenêtre Ajouter une source avec les boutons Annuler et Choisir le fichier" />
+  <img src="/images/flight-planner/ajouter-source-carte.png" alt="Fenêtre Ajouter une source avec le choix du type de source et les boutons Annuler et Choisir le fichier" />
 </Frame>
 
-Pour annuler sans rien ajouter, cliquez sur **Annuler**.
+### Orthophoto (TIFF / GeoTIFF)
 
-{/* CAPTURE À FAIRE : après ajout, la source superposée au fond de carte et sa couche dans la liste Couches */}
+Le fichier reste là où il est sur votre disque : Helix ne le copie pas. L'emplacement géographique et la projection sont lus dans le fichier.
+
+<Steps>
+  <Step title="Choisir le fichier">
+    Cliquez sur **Choisir le fichier…** et sélectionnez un fichier `.tif`, `.tiff` ou `.geotiff`.
+  </Step>
+  <Step title="Vérifier le nom et la projection">
+    Une fenêtre **Orthophoto** s'ouvre. Helix analyse le fichier et affiche un résumé (emprise, etc.). Vérifiez le nom de la source et le **SCR** (système de coordonnées). Si le fichier ne le déclare pas, cherchez-le dans le champ (par exemple « 2154 » ou « Lambert-93 »).
+  </Step>
+  <Step title="Importer">
+    Cliquez sur **Importer**. La source apparaît en tête de la liste **Sources**, visible et à 100 %.
+  </Step>
+</Steps>
+
+### Flux WMS / WMTS
+
+<Steps>
+  <Step title="Coller l'adresse du service">
+    Dans **Adresse du service**, collez l'adresse du service (elle doit commencer par `http://` ou `https://`, par exemple `https://exemple.fr/wms`). Helix cherche les couches automatiquement, sans bouton à valider.
+  </Step>
+  <Step title="Choisir la couche">
+    Le résumé indique le type (WMS ou WMTS) et le nombre de couches trouvées. Cliquez sur la couche voulue dans la liste. Si le service en propose huit ou plus, un champ **Filtrer les couches…** apparaît. Une couche affichée en rouge ne peut pas être utilisée (le motif est écrit dessous, par exemple une projection non gérée) : elle n'est pas sélectionnable. S'il n'y a qu'une seule couche utilisable, elle est choisie pour vous.
+  </Step>
+  <Step title="Ajouter">
+    Cliquez sur **Ajouter**. Le bouton reste grisé tant qu'aucune couche utilisable n'est choisie.
+  </Step>
+</Steps>
+
+Pour sortir sans rien ajouter, cliquez sur **Annuler**.
+
+<Note>
+Si le service ne répond pas, ou si l'adresse ne commence pas par `http://` ou `https://`, un message d'erreur s'affiche sous le champ d'adresse.
+</Note>
+
+{/* CAPTURE : fenêtre Ajouter une source en mode WMS / WMTS avec une liste de couches trouvées */}
+
+## Gérer les sources ajoutées
+
+Chaque source a sa ligne dans la liste **Sources** :
+
+| Commande | Ce qu'elle fait |
+|---|---|
+| **Œil** | Affiche ou masque la source. Une source nouvelle est visible. |
+| Pastille **Ortho**, **WMS** ou **WMTS** | Indique le type de la source. |
+| **Curseur** | Règle l'opacité (100 % par défaut). |
+| **↑** et **↓** | Change l'ordre. La source du haut de la liste est dessinée au-dessus des autres. |
+| **×** | Retire la source de la liste. Votre fichier n'est pas effacé. |
+
+<Frame caption="Une source ajoutée, avec son œil, sa pastille de type, ses flèches d'ordre et son curseur d'opacité">
+  <img src="/images/flight-planner/carte-source-ajoutee.png" alt="Liste Sources avec une orthophoto ajoutée" />
+</Frame>
+
+## La section Couches : GCP et obstructions
+
+La section **Couches** (troisième icône de la colonne de gauche) liste les éléments de la mission ouverte. Elle sert à les retrouver, les modifier ou les supprimer. Elle contient deux blocs repliables, avec le nombre d'éléments :
+
+- **GCP** : les points d'appui au sol. S'il n'y en a pas, la liste indique **Aucun GCP importé.** Chaque ligne montre le nom et les coordonnées du point. **Double-cliquez** sur une ligne pour que la carte s'y rende. L'icône de corbeille supprime le point (une confirmation est demandée).
+- **Obstructions** : les obstacles dessinés. S'il n'y en a pas, la liste indique **Aucune obstruction.** Chaque ligne montre le nom et, s'il y en a une, la marge de sécurité. Le crayon ouvre l'obstruction pour la modifier, la corbeille la supprime (confirmation demandée).
+
+Cliquez sur le titre d'un bloc pour le replier ou le déplier.
+
+<Frame caption="La section Couches avec les listes GCP et Obstructions">
+  <img src="/images/flight-planner/carte-section-couches.png" alt="Section Couches avec les blocs GCP et Obstructions dépliés" />
+</Frame>
 
 ## Voir aussi
 
+- [Naviguer sur la carte 3D](/fr/flight-planner/carte/navigation-3d)
 - [Mesurer sur la carte](/fr/flight-planner/carte/mesures)
 - [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides)
+- [Zones offline](/fr/flight-planner/carte/zones-offline)
 - [Météo](/fr/flight-planner/carte/meteo)
-- [Contrôle qualité (QC)](/fr/flight-planner/qualite/controle-qualite)

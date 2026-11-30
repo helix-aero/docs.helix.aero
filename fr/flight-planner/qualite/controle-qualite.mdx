@@ -1,89 +1,129 @@
 ---
 title: "Contrôle qualité (QC)"
-description: "Vérifier, sur la carte, la résolution et le recouvrement prévus par le plan de vol grâce au panneau Contrôle qualité."
+description: "Vérifier sur la carte la résolution, le recouvrement, les passes, la densité LiDAR et l'empreinte prévus par le plan de vol."
 icon: "gauge-high"
 ---
 
-Le panneau **QC** (bouton **Contrôle qualité** dans la barre de droite de la carte) colore la zone selon la qualité de prise de vue attendue. Il sert à repérer, avant le vol, les secteurs où la résolution est trop grossière ou où les clichés se recouvrent mal.
+Le panneau **QC** colore la zone selon la qualité de prise de vue attendue. Il sert à repérer, **avant le vol**, les secteurs où la résolution est trop grossière ou où les clichés se recouvrent mal. Cette carte colorée s'appelle une **heatmap**.
 
 <Frame caption="Panneau QC avant calcul">
-  <img src="/images/flight-planner/panneau-qc.png" alt="Panneau QC avant calcul, avec les onglets Vol et Tâche, le critère, les seuils et l'opacité" />
+  <img src="/images/flight-planner/panneau-qc.png" alt="Panneau QC avec les onglets Vol et Tâche, les critères, la résolution, les seuils et l'opacité" />
 </Frame>
 
 ## Comment faire
 
 <Steps>
   <Step title="Ouvrir le panneau QC">
-    Cliquez sur le bouton **Contrôle qualité** (icône de cube, à droite de la carte). Le panneau **QC** s'affiche à droite.
+    Cliquez sur le bouton **Contrôle qualité** dans la barre d'outils à droite de la carte. Le panneau **QC** s'affiche.
   </Step>
   <Step title="Choisir la portée">
-    En haut du panneau, choisissez **Vol** pour analyser tout le vol, ou **Tâche** pour analyser une seule tâche.
+    En haut du panneau, choisissez **Vol** pour analyser tout le vol, ou **Tâche** pour une seule tâche (sélectionnez-la d'abord sur la carte).
   </Step>
   <Step title="Choisir le critère">
-    Sous **CRITÈRE**, sélectionnez **GSD**, **Passes** ou **Empreinte**. Le critère choisi détermine la couleur affichée sur la carte.
+    Sous **CRITÈRE**, cliquez sur une tuile : **GSD**, **Sidelap**, **Passes**, **Empreinte** ou, pour un LiDAR, **Densité**.
   </Step>
-  <Step title="Régler les seuils">
-    Sous **SEUILS (cm)**, ajustez les curseurs ou cliquez sur **Préréglages** pour appliquer un jeu de valeurs prêt à l'emploi.
+  <Step title="Régler la résolution et les seuils">
+    Choisissez la **Résolution** de la carte, puis ajustez les classes sous **SEUILS** (voir plus bas).
   </Step>
   <Step title="Lancer le calcul">
-    Cliquez sur **Calculer**, le bouton vert qui apparaît en haut de la carte. Le pourcentage d'avancement s'affiche pendant le calcul, puis les couleurs apparaissent sur la zone.
+    Cliquez sur **Calculer**, en haut du panneau. Pendant le calcul, le bouton affiche « Calcul… 42 % » ; la croix l'annule. Les couleurs apparaissent ensuite sur la zone.
   </Step>
   <Step title="Lire la carte">
-    Lisez la carte de couleurs en comparant chaque zone aux seuils (voir plus bas).
+    Comparez les couleurs aux classes et lisez la part de surface de chaque classe.
   </Step>
 </Steps>
 
-<Frame caption="Carte de couleurs GSD après calcul, avec l'histogramme des seuils">
-  <img src="/images/flight-planner/qc-carte-gsd.png" alt="Panneau QC après calcul, critère GSD sélectionné, carte colorée et histogramme des seuils" />
+<Frame caption="Carte GSD après calcul, avec l'histogramme et les classes">
+  <img src="/images/flight-planner/qc-carte-gsd.png" alt="Panneau QC après calcul, critère GSD, carte colorée, histogramme et liste des classes avec leurs pourcentages" />
 </Frame>
 
-## Le panneau en détail
+La case à cocher à côté de **Calculer** affiche ou masque la carte QC. Quand le plan change (altitude, capteur, recouvrement, tâche), la carte n'est plus à jour : le bouton **Calculer** passe à l'orange. Cliquez dessus pour recalculer.
 
-### Portée et critère
+## Les critères
 
-- **Vol** / **Tâche** : la portée de l'analyse. Le panneau affiche le vol ou la tâche sélectionné.
-- **CRITÈRE** :
-  - **GSD** : la taille au sol d'un pixel de photo, en centimètres. Plus le chiffre est petit, plus le détail est fin.
-  - **Passes** : le nombre de bandes qui couvrent chaque zone.
-  - **Empreinte** : la surface au sol couverte par les photos du capteur.
+Les tuiles proposées dépendent du capteur : **Densité** n'apparaît qu'avec un LiDAR, **GSD** qu'avec un appareil photo. Une tuile ou un bouton grisé indique sa raison au survol (par exemple « Calcule d'abord la carte QC »).
 
-### GSD multi-clichés
+| Critère | Ce qu'il mesure | Unité | Bon quand… |
+|---|---|---|---|
+| **GSD** | Taille au sol d'un pixel de photo. Plus elle est petite, plus le détail est fin. | cm | la valeur est **petite** |
+| **Sidelap** | Recouvrement latéral : part d'une photo qui chevauche la bande voisine. | % | la valeur est **grande** |
+| **Passes** | Nombre de bandes qui voient chaque point du sol. | — | la valeur est **grande** |
+| **Empreinte** | Surface au sol vue par le capteur : couvert ou non couvert. | — | tout est **couvert** |
+| **Densité** | Nombre de points LiDAR par mètre carré. | pt/m² | la valeur est **grande** |
 
-Quand le GSD est le critère, **GSD MULTI-CLICHÉS** détermine quelle valeur est retenue lorsqu'une même zone est photographiée plusieurs fois :
+Avec **Empreinte**, le panneau affiche aussi la **COUVERTURE** : la part de la zone couverte, en %.
 
-- **Max** : la valeur la plus grossière est affichée. C'est la vérification la plus sévère.
-- **Moyen** : la moyenne des valeurs est affichée.
-- **Min** : la valeur la plus fine est affichée.
+### Agrégation : plusieurs clichés au même endroit
 
-### Géométrie GSD
+Un même point du sol est souvent vu plusieurs fois. Ce réglage choisit la valeur retenue :
 
-Sous **GÉOMÉTRIE GSD**, choisissez :
+| Critère | Réglage | Choix | Par défaut |
+|---|---|---|---|
+| **GSD** | **GSD multi-clichés** | **Max** (la plus grossière, vérification la plus sévère), **Moyen**, **Min** | **Max** |
+| **GSD** | **Géométrie GSD** | **Standard** (prise de vue verticale), **Oblique** (prise de vue inclinée) | **Standard** |
+| **Sidelap** | **Agrégation du sidelap** | **Max**, **Moyen**, **Min** | **Min** |
+| **Densité** | **Densité en overlap** | **Min**, **Max**, **Somme** (total des passes) | **Min** |
 
-- **Standard** : la géométrie habituelle de prise de vue.
-- **Oblique** : la géométrie de prise de vue inclinée.
+## Résolution de la carte
 
-### Seuils (cm)
+**Résolution** fixe la taille d'une maille de la carte QC : plus elle est fine, plus la carte est précise, mais plus le calcul est long.
 
-- La barre **SEUILS (cm)** va du rouge (valeurs élevées, à gauche) au vert (valeurs faibles, à droite). Les repères chiffrés indiquent les valeurs en centimètres (par exemple 5, 7,5 et 10 cm).
-- **Préréglages** ouvre la fenêtre **Préréglages de seuils**, avec des jeux de valeurs prêts à l'emploi.
-- Une fois le calcul fait, un petit histogramme s'affiche sous **Préréglages**. Il montre la répartition des valeurs sur la zone.
+| Option | Par défaut |
+|---|---|
+| **1 m**, **10 m**, **30 m**, **100 m**, ou **Autre…** (saisissez une valeur de 1 à 2500 m, puis **Appliquer**) | **10 m** |
 
-### Opacité
+Sous le menu, **Effective** indique la résolution réellement utilisée : elle ne peut pas être plus fine que le terrain disponible sur la zone (par exemple « 1 m (HD) · 30 m (GLO30) »).
 
-Le curseur **OPACITÉ** règle la transparence de la couleur posée sur la carte (la valeur par défaut affichée est 75 %).
+## Seuils et classes
 
-### Comparer
+Sous **SEUILS** (avec l'unité, par exemple **SEUILS (cm)**), la carte est découpée en **classes** de couleur.
 
-Le bouton **Comparer**, en bas du panneau, ouvre la fenêtre **Comparer les hypothèses**. Il reste grisé tant que la carte QC n'est pas calculée.
+- L'**histogramme** montre la répartition des valeurs sur la zone. Avant calcul : « Aucune mesure : lancez le calcul pour voir la répartition. » Glissez un repère de seuil pour le déplacer.
+- La liste **CLASSES** donne, pour chaque classe, sa couleur, sa légende (par exemple « < 5 cm » ou « 5 - 10 cm ») et la **part de la surface** qu'elle occupe.
+- **+** ajoute un seuil en coupant la classe sélectionnée ; **−** supprime la classe sélectionnée. 8 classes au maximum.
+- Double-cliquez sur une classe, ou sur son crayon, pour ouvrir **Modifier la classe** : **MIN**, **MAX**, **COULEUR** et **LÉGENDE** (ou **Légende automatique**), puis **Appliquer**.
 
-{/* CAPTURE À FAIRE : fenêtre « Comparer les hypothèses » après calcul de deux hypothèses */}
+Sous la liste :
 
-## Lire la carte de couleurs
+| Bouton | Ce qu'il fait |
+|---|---|
+| **Par défaut** | Rétablit les seuils par défaut du critère. |
+| **Enregistrer** | Enregistre les seuils actuels comme préréglage. |
+| **Charger** | Ouvre **Préréglages de seuils** : **Défaut (mission)**, les palettes **Vert · ambre · rouge**, **Spectral**, **Océan**, et vos préréglages. Recherchez-en un, nommez-en un nouveau (**Nom du préréglage**, **Ajouter**). La mention **Local** ou **Portail** indique où il est rangé. |
 
-- **Vert** : la valeur respecte le seuil. La zone est bonne.
-- **Orange** à **rouge** : la valeur dépasse le seuil. La zone est à revoir : ajustez par exemple l'altitude ou le recouvrement, puis recalculez.
+### Seuils par défaut
 
-Après une modification du plan (altitude, capteur, recouvrement, tâche), cliquez à nouveau sur **Calculer** pour mettre la carte à jour. Le bouton passe à l'orange quand la carte n'est plus à jour.
+| Critère | Classes par défaut |
+|---|---|
+| **GSD** | Vert jusqu'au GSD demandé par la mission, puis ambre, puis rouge. Sans GSD connu : vert sous 5 cm, ambre de 5 à 10 cm, rouge au-delà. |
+| **Sidelap** | Vert à partir du recouvrement latéral demandé par la mission, ambre jusqu'à la moitié de cette valeur, rouge en dessous. Sans valeur connue : rouge sous 30 %, ambre de 30 à 60 %, vert à partir de 60 %. |
+| **Passes** | Rouge pour 1 passe, ambre pour 2, vert à partir de 3. |
+| **Empreinte** | Rouge : non couvert ; bleu : couvert. |
+| **Densité** | Rouge sous 50 pt/m², ambre de 50 à 100, vert à partir de 100 (ajusté selon la densité prévue par le capteur LiDAR). |
+
+<Note>
+En GSD, Helix peut signaler « … % au-delà de … m, incidence rasante » : une partie de la zone est vue de très loin ou de biais. La valeur y est peu fiable.
+</Note>
+
+## Opacité
+
+Le curseur **OPACITÉ** règle la transparence des couleurs posées sur la carte. Par défaut : **75 %**.
+
+## Résultats et comparaison
+
+Chaque calcul est gardé sous **RÉSULTATS** (« Heatmap 1 », « Heatmap 2 »…), avec son âge (« il y a 5 min ») et la mention **Périmé** si le plan a changé depuis. Cliquez sur un résultat pour l'afficher. Sans calcul : « Aucune heatmap gardée. Lancez un calcul : son résultat se range ici. »
+
+Le bouton **Comparer** ouvre **Comparer les hypothèses**. Il reste grisé tant qu'il n'y a pas au moins deux heatmaps gardées pour la sélection. Le tableau met côte à côte, pour chaque heatmap : couverture, GSD moyen ou densité moyenne, nombre de bandes, durée, altitude, mode, vitesse, direction, recouvrements, double grille, buffer, overshoot et photo en virage.
+
+<Frame caption="Fenêtre Comparer les hypothèses">
+  <img src="/images/flight-planner/qc-comparer.png" alt="Fenêtre Comparer les hypothèses avec deux heatmaps côte à côte et leurs indicateurs" />
+</Frame>
+
+## Outils de la portée Tâche et Vol
+
+- **SIMULER** (portée **Tâche**, sous les critères) : rejoue le vol de la tâche sur la carte. Un lecteur apparaît en bas de la carte (lecture, vitesses **x1**, **x2**, **x5**, curseur de temps, croix de fermeture) et la carte QC se remplit au fil du passage du drone. Il faut d'abord calculer le vol et la carte QC (sinon : « Calcule d'abord la carte QC »). Pendant la simulation, certains critères (**Sidelap**, **Passes**) sont grisés, la résolution est figée (« Résolution figée pendant la simulation. ») et les outils de mesure sont indisponibles. **ARRÊTER LA SIMULATION** y met fin.
+- **LiDAR** / **Photo** (portée **Tâche**) : pour une tâche qui a les deux capteurs, choisissez celui à analyser.
+- **Détail** (portée **Vol**, avec au moins deux vols sélectionnés) : ouvre **Détail QC**, un tableau des vols sélectionnés (tâches, bandes, GSD, densité, passes).
 
 ## Voir aussi
 

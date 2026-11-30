@@ -1,76 +1,156 @@
 ---
 title: "Choisir le capteur (onglet CAPTEUR)"
-description: "Choisir le capteur de la tâche, régler le pitch de la nacelle, le déclenchement et l'intervalle des photos dans l'onglet CAPTEUR."
+description: "Choisir le capteur de la tâche, régler la nacelle, le déclenchement des photos et les options des charges LiDAR dans l'onglet CAPTEUR."
 icon: "camera"
 ---
 
-L'onglet **CAPTEUR** du panneau **Tâches** définit l'appareil de prise de vue utilisé pour une tâche : quel capteur, comment la caméra déclenche, et à quel intervalle. C'est à partir de ces réglages que les bandes de vol sont calculées.
+L'onglet **CAPTEUR** du panneau **Tâches** définit l'appareil de prise de vue d'une tâche : quel capteur, comment la caméra est orientée et comment elle déclenche. Les bandes de vol sont calculées à partir de ces réglages.
+
+<Note>
+L'onglet **CAPTEUR** n'existe que pour un drone. Pour un avion, le capteur se choisit dans la fenêtre **Paramètres du vol**.
+</Note>
 
 ## Ouvrir l'onglet
 
-1. Ouvrez une mission, puis le vol concerné.
-2. Sélectionnez la tâche sur la carte ou dans la liste **Tâches**.
-3. Dans le panneau **Tâches**, cliquez sur l'onglet **CAPTEUR**.
+<Steps>
+  <Step title="Sélectionner la tâche">
+    Ouvrez la mission, choisissez le vol dans la barre du haut, puis cliquez sur la tâche sur la carte ou dans la liste **Tâches**.
+  </Step>
+  <Step title="Afficher l'onglet CAPTEUR">
+    En haut du panneau, cliquez sur **CAPTEUR**, entre **VOL** et **GÉOMÉTRIE**.
+  </Step>
+</Steps>
 
 <Frame caption="L'onglet CAPTEUR du panneau Tâches">
-  <img src="/images/flight-planner/onglet-capteur.png" alt="Onglet CAPTEUR du panneau Tâches avec les champs Capteur, Pitch nacelle, Déclenchement et Capture en virage" />
+  <img src="/images/flight-planner/onglet-capteur.png" alt="Onglet CAPTEUR du panneau Tâches pour un DJI Matrice 4E : Capteur (Wide), Prise de vue, Pitch nacelle -90, Déclenchement Distance, Intervalle min 2 s avec Plage 0.5–2 s, Capture en virage" />
 </Frame>
+
+## Valeurs par défaut
+
+| Champ | Ce qu'il fait | Par défaut |
+|---|---|---|
+| **Capteur** | Capteur utilisé pour la tâche | Celui de la tâche sélectionnée avant, sinon celui du vol |
+| **Pitch nacelle** | Inclinaison de la caméra | **-90°** (caméra à la verticale, vers le sol) |
+| **Déclenchement** | Ce qui déclenche les photos | **Distance** |
+| **Intervalle min (s)** | Temps minimal entre deux photos | La valeur la plus lente de la plage de la caméra |
+| **Capture en virage** | Prendre des photos pendant les virages | Désactivé |
 
 ## Choisir le capteur
 
-1. Cliquez sur le champ **Capteur** (il affiche **Choisir un capteur…** tant qu'il est vide).
-2. La fenêtre **Choisir un capteur** s'ouvre.
-3. Cliquez sur le capteur voulu : il s'affiche dans le champ **Capteur**.
+<Steps>
+  <Step title="Ouvrir la liste">
+    Cliquez sur le champ **Capteur**. Il affiche **Choisir un capteur…** tant qu'aucun capteur n'est choisi. La fenêtre **Choisir un capteur** s'ouvre.
+  </Step>
+  <Step title="Trouver le capteur">
+    Tapez une partie du nom dans **Rechercher un capteur…**, ou cliquez sur un filtre : **Tous**, **Photo**, **LiDAR** ou **Thermique**. Le nombre à côté de chaque filtre indique combien de capteurs il contient. Un filtre sans capteur n'est pas proposé.
+  </Step>
+  <Step title="Cliquer sur le capteur">
+    Le capteur s'affiche dans le champ **Capteur** et les bandes se calculent.
+  </Step>
+</Steps>
 
 <Frame caption="La fenêtre Choisir un capteur, avec les filtres et les favoris">
-  <img src="/images/flight-planner/choix-capteur.png" alt="Fenêtre Choisir un capteur avec le champ de recherche, les filtres Tous, Photo et LiDAR, et les étoiles de favoris" />
+  <img src="/images/flight-planner/choix-capteur.png" alt="Fenêtre Choisir un capteur avec le champ de recherche, les filtres Tous, Photo, LiDAR et Thermique, et les étoiles de favoris" />
 </Frame>
 
 Dans cette fenêtre :
 
-- **Rechercher** : tapez une partie du nom du capteur dans le champ **Rechercher un capteur…**. La liste se réduit en direct.
-
-<Frame caption="Recherche d'un capteur par son nom">
-  <img src="/images/flight-planner/choix-capteur-recherche.png" alt="Fenêtre Choisir un capteur avec la recherche Matrice 4E et trois résultats" />
-</Frame>
-
-- **Filtres** : **Tous**, **Photo** ou **LiDAR**. Chaque filtre affiche le nombre de capteurs qu'il contient.
-- **Favoris** : cliquez sur l'étoile à droite d'un capteur pour le marquer comme favori.
+- **Favoris** : cliquez sur l'étoile d'un capteur pour le marquer en favori.
+- **Afficher les capteurs non compatibles** : si l'appareil du vol déclare ses capteurs compatibles, seuls ceux-là sont listés. Cochez cette case pour voir tous les autres. Si la liste est vide, le message **Aucun capteur compatible — cochez « Afficher les capteurs non compatibles ».** s'affiche.
+- **Objectifs interchangeables** : pour un boîtier qui accepte plusieurs objectifs, la fenêtre demande « Ce boîtier accepte plusieurs objectifs. Choisissez la focale utilisée. » Cliquez sur une focale, ou saisissez-la dans **Autre focale (mm)**.
 - **Annuler** : ferme la fenêtre sans changer le capteur.
 
-## Régler les paramètres de prise de vue
-
-| Champ | Ce qu'il fait |
-|---|---|
-| **Pitch nacelle** | Angle de la caméra en degrés. La valeur affichée dans l'exemple est **-90** (caméra à la verticale). |
-| **Déclenchement** | Mode de déclenchement des photos : **Distance** ou **Temps**. |
-| **Intervalle min (s)** | Intervalle minimal entre deux photos, en secondes. Le champ apparaît une fois le capteur choisi. |
-| **Capture en virage** | Interrupteur : active ou désactive la prise de vue pendant les virages. |
-
-### Déclenchement
-
-- **Distance** : une photo est déclenchée à intervalle régulier le long du tracé (une toutes les X m).
-- **Temps** : une photo est déclenchée à intervalle régulier de temps (une toutes les X s).
-
-### Intervalle min
-
-Le champ **Intervalle min (s)** affiche sous lui la **plage** autorisée pour le capteur choisi, par exemple **Plage 0.5–2 s**. Saisissez une valeur dans cette plage.
-
-### Capture en virage
-
-L'interrupteur **Capture en virage** s'active ou se désactive d'un clic.
+<Frame caption="Recherche d'un capteur par son nom">
+  <img src="/images/flight-planner/choix-capteur-recherche.png" alt="Fenêtre Choisir un capteur avec la recherche Sony A7R et un seul résultat" />
+</Frame>
 
 <Warning>
-Sans capteur, il n'y a pas de calcul de bandes. Le message **« Choisissez un capteur pour calculer les bandes. »** reste affiché tant que le champ **Capteur** est vide.
+Sans capteur, aucune bande n'est calculée. Le message **Choisissez un capteur pour calculer les bandes.** s'affiche tant que le champ **Capteur** est vide.
 </Warning>
+
+### Charges à plusieurs objectifs
+
+Certaines charges ont plusieurs caméras (par exemple une caméra grand-angle, un téléobjectif et une caméra thermique). Une ligne **Objectifs** apparaît alors sous **Capteur** : choisissez la ou les caméras utilisées. Pour un drone à caméra intégrée, le choix de l'objectif se fait directement dans le champ **Capteur**.
+
+## Format et Résolution
+
+Pour les caméras qui proposent plusieurs modes de prise de vue, deux menus apparaissent sous **Capteur** :
+
+- **Format** : **JPEG**, **RAW**, **JPEG + RAW** ou **TIFF** (selon ce que propose la caméra).
+- **Résolution** : les résolutions disponibles pour ce format.
+
+Sous **Résolution**, la ligne **Intervalle min : X s** rappelle le temps minimal entre deux photos pour ce couple format et résolution. Changer de format remet la résolution par défaut de ce format.
+
+La case **Lier les paramètres entre les tâches** est toujours cochée et grisée : une caméra garde le même format et la même résolution pendant tout le vol. Le choix fait sur une tâche s'applique aux autres tâches du vol.
+
+## Pitch nacelle
+
+**Pitch nacelle** règle l'inclinaison de la caméra, en degrés (**°**), de **-90** à **90**.
+
+- **-90** : caméra à la verticale, vers le sol (prise de vue « nadir »). Par défaut.
+- **0** : caméra à l'horizontale, vers l'avant.
+
+## Déclenchement
+
+Le menu **Déclenchement** choisit ce qui déclenche les photos :
+
+| Choix | Ce qu'il fait |
+|---|---|
+| **Distance** | Une photo à chaque fois que l'appareil a parcouru une certaine distance. Par défaut. |
+| **Temps** | Une photo à intervalle de temps régulier. |
+
+L'espacement des photos est calculé à partir du **Recouvrement avant** de l'onglet **GÉOMÉTRIE**.
+
+## Intervalle min (s)
+
+Le champ **Intervalle min (s)** donne le temps minimal entre deux photos pris en compte pour le calcul. Sous le champ, la ligne **Plage X–Y s** indique les valeurs que la caméra accepte. Saisissez une valeur dans cette plage.
+
+- Par défaut, l'intervalle est la valeur la plus lente de la plage.
+- Un intervalle plus court permet de voler plus vite sans perdre de recouvrement.
+- Ce champ n'apparaît pas pour les caméras qui ont des menus **Format** et **Résolution** : l'intervalle est alors fixé par le couple choisi.
+
+## Capture en virage
+
+L'interrupteur **Capture en virage** active la prise de photos pendant les virages entre les bandes. Par défaut : désactivé (pas de photos dans les virages).
+
+## Prise de vue : Nadir ou Oblique
+
+Pour une zone survolée par certains drones DJI (par exemple le DJI Matrice 4E), le menu **Prise de vue** apparaît entre **Capteur** et **Pitch nacelle**. Il propose :
+
+- **Nadir** : caméra vers le sol. Par défaut.
+- **Oblique** : le drone ajoute des passes avec la caméra inclinée. Une ligne **GSD oblique** apparaît alors dans l'onglet **VOL**.
+
+## Options des charges LiDAR et de calibration
+
+Pour certaines charges DJI (notamment LiDAR), d'autres réglages apparaissent en bas de l'onglet :
+
+| Réglage | Ce qu'il fait | Par défaut |
+|---|---|---|
+| **Calibration IMU** | Ajoute des manœuvres de calibration de la centrale inertielle pendant le vol. | Selon la charge |
+| **Intervalle** | Temps entre deux calibrations, en secondes. **AUTO** laisse l'application le choisir ; cliquez sur **AUTO** pour saisir votre valeur. | **AUTO** |
+| **Colorisation** | Colorise le nuage de points avec les photos prises pendant le vol. | Selon la charge |
+| **Réglages avancés** | Affiche les réglages du scanner ci-dessous. Tant qu'il est désactivé, le drone utilise ses réglages habituels. | Désactivé |
+| **Échantillonnage** | Fréquence de mesure du scanner. | — |
+| **Nombre de retours** | Nombre d'échos enregistrés par impulsion laser (1, 2, 3…). | — |
+| **Balayage** | Motif de balayage : **Linéaire**, **Non répétitif** ou **En forme d'étoile** (selon la charge). | — |
+
+Les choix proposés dépendent de la charge. Avec un LiDAR, le recouvrement de l'onglet **GÉOMÉTRIE** devient **Recouvrement latéral (LiDAR)**.
+
+<Note>
+Pour un drone grand public piloté avec DJI Fly, les réglages **Calibration IMU**, **Réglages avancés** (LiDAR) et **Prise de vue** ne sont pas proposés : ce type de drone ne sait pas les exécuter.
+</Note>
 
 ## Une fois le capteur choisi
 
-Quand le capteur et les paramètres sont renseignés, les bandes de vol apparaissent sur la zone de la tâche. Le bloc **Durée / Distance** en bas à droite de la carte donne une estimation du temps de vol et de la longueur du tracé.
+Quand le capteur est choisi, les bandes de vol apparaissent sur la zone. L'encart **Durée** / **Distance** de la carte donne le temps de vol estimé et la longueur du tracé de tout le vol actif.
 
 <Frame caption="Bandes calculées sur la zone, avec la durée et la distance du vol">
-  <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Bandes de vol calculées sur la zone, champ Capteur rempli avec DJI Matrice 4E Wide, bloc Durée et Distance" />
+  <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Bandes de vol calculées sur la zone, champ Capteur rempli, encart Durée et Distance" />
 </Frame>
+
+## Régler plusieurs tâches à la fois
+
+Quand plusieurs zones sont sélectionnées, l'onglet **CAPTEUR** ne propose que **Déclenchement** et **Capture en virage**. Une valeur différente selon les tâches s'affiche **Mixte**.
 
 ## Voir aussi
 

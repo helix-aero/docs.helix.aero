@@ -1,65 +1,180 @@
 ---
 title: "Altitude, GSD and speed (FLIGHT tab)"
-description: "Set the altitude mode, altitude, GSD, speed, turn and drone heading in the FLIGHT tab of the Tasks panel."
+description: "Set the altitude mode, altitude, GSD, speed, turn and heading in the FLIGHT tab of the Tasks panel."
 icon: plane
 ---
 
-The **FLIGHT** tab of the **Tasks** panel controls how the aircraft follows the terrain, how high it flies, how fast it goes and how it turns. These settings apply to the selected task, in the current flight.
+The **FLIGHT** tab of the **Tasks** panel sets how the aircraft follows the terrain, how high it flies, how fast it goes and how it turns. The settings apply to the selected task.
 
-<Frame caption="FLIGHT tab of the Tasks panel, AGL mode">
-  <img src="/images/flight-planner/mission-vue-generale.png" alt="Tasks panel, FLIGHT tab, with the Mode, Altitude, GSD, AGL tolerance, Speed, Turn, Drone yaw and Yaw angle fields" />
+<Frame caption="FLIGHT tab of the Tasks panel, for an area flown by a drone">
+  <img src="/images/flight-planner/onglet-vol.png" alt="Tasks panel, FLIGHT tab for a DJI Matrice 4E area: Mode AGL, Altitude 100 m, GSD 2.7 cm, AGL tolerance 5 m, Speed 5 m/s, Turn Stop & turn, Drone yaw From track, Yaw angle 0" />
 </Frame>
+
+## Open the tab
+
+<Steps>
+  <Step title="Select the task">
+    Open the mission and choose the flight in the top bar. Click the task, on the map or in the **Tasks** list.
+  </Step>
+  <Step title="Show the FLIGHT tab">
+    At the top of the panel, click **FLIGHT** (to the left of **SENSOR** and **GEOMETRY**). The app remembers the tab you chose when you move from one task to another.
+  </Step>
+  <Step title="Enter a value">
+    Click in a field, type the value, then press **Enter** or click elsewhere. The strips are recomputed on their own.
+  </Step>
+</Steps>
+
+<Tip>
+A new task takes the settings of the task that is selected when you draw it. Set a first task, then draw the next ones: they get the same values.
+</Tip>
+
+## Default values
+
+These values apply to the first task of a flight.
+
+| Field | What it does | Default |
+|---|---|---|
+| **Mode** | Reference of the altitude (see below) | **AGL** |
+| **Altitude** | Requested flight height | **100 m** (drone), **3000 m** (airplane) |
+| **GSD** | Size of one image pixel on the ground | **4.0 cm** (recomputed from the sensor and the altitude) |
+| **AGL tolerance** | Height difference allowed to simplify the path | **5 m** |
+| **Speed** | Flight speed on the task | **5 m/s** (drone) |
+| **Turn** | How to turn at the end of a strip (drone) | **Stop & turn** |
+| **Leading lines** | How to approach each strip (airplane) | **Approach line**, **Length** 150 m |
+| **Drone yaw** | Reference of the drone heading | **From track** |
+| **Yaw angle** | Heading angle from this reference | **0°** |
 
 ## Altitude mode
 
-The **Mode** field sets the reference for the flight altitude. There are three choices:
+The **Mode** field says what the altitude is measured from. Click the button of the mode you want.
 
-| Mode | What it means |
-|---|---|
-| **AMSL** | The altitude is measured above sea level. The aircraft keeps the same absolute altitude, even if the ground rises or falls. |
-| **AGL** | The altitude is a fixed height above the ground. The aircraft keeps the same distance to the ground. |
-| **IAGL** | The aircraft follows the terrain at all times, at the height you set. |
+### For a drone: AMSL, AGL, IAGL
 
-<Tip>
-For flat terrain, **AMSL** or **AGL** is enough. For steep terrain, choose **IAGL**: the aircraft stays at a constant height above the ground, including in valleys and on ridges.
-</Tip>
+| Mode | What it means | When to use it |
+|---|---|---|
+| **AMSL** | Altitude above sea level. The aircraft keeps the same absolute altitude, even if the ground rises or falls. | Flat terrain, or when an absolute altitude is required. |
+| **AGL** | Height above the ground. Each point of the path is placed exactly at the requested height above the terrain. | Moderate relief, when you want exact terrain following. |
+| **IAGL** | "Smart" terrain following. The aircraft stays at the requested distance from the nearest terrain (including slopes and ridges beside it), with a smoothed profile and climbs and descents limited to what the aircraft can do. | Strong relief: valleys, cliffs, ridges. |
 
-The **AGL** mode is only available for drones. For an airplane, use **IAGL** (terrain following) or **AMSL** (constant altitude).
+<Warning>
+In **AMSL**, check that the altitude stays above the terrain. Otherwise the message **Altitude too low** appears: "The AMSL target is below the terrain in this area. Raise the altitude."
+</Warning>
+
+### For an airplane: AMSL, FGL, IAGL
+
+For an airplane, the **AGL** mode does not exist. The **Mode** field offers **AMSL**, **FGL** and **IAGL**.
+
+- **FGL**: the altitude you enter is a height above a reference terrain level of the area. Two settings appear:
+  - **Reference**: **MIN** (lowest point of the area), **MEAN** (average level) or **MAX** (highest point). Default: **MEAN**.
+  - **Link strips**: when ticked, all strips fly at the same altitude. When not ticked, each strip computes its own altitude from the terrain it flies over. Default: ticked.
+- **IAGL**: the airplane follows the terrain. The **Terrain follow** setting appears:
+  - **SMOOTH**: a gentler profile, with a margin on climb and descent capabilities. Default.
+  - **REACTIVE**: the airplane uses its full climb and descent capability to stay closer to the terrain.
+
+<Note>
+Depending on your subscription, the **IAGL** button of an airplane may show a padlock (tooltip **Experimental, locked**). Click it to see how to unlock the feature.
+</Note>
+
+### Rangefinder flight
+
+If **Rangefinder** is on in the **Flight parameters** window, it applies to the whole flight: the **Mode** field shows only **Rangefinder** for each task. To go back to the other modes, turn it off in **Flight parameters**.
 
 ## Altitude and GSD
 
-The **Altitude** field (in meters) and the **GSD** field (in centimeters) are linked: changing one updates the other automatically.
+The **GSD** (*Ground Sample Distance*) is the size of one photo pixel on the ground. A GSD of **4.0 cm** means one pixel covers 4 cm of terrain. The smaller the GSD, the more detailed the image, and the lower the aircraft must fly.
 
-- **Altitude**: the flight height you ask for, in the selected mode.
-- **GSD**: the GSD (*Ground Sample Distance*) is the size on the ground of one pixel of the image. For example, a GSD of **4.0 cm** means one pixel of the photo covers 4 cm of terrain. The smaller the GSD, the more detailed the image, and the lower the aircraft has to fly.
+The **Altitude** and **GSD** fields are linked (a line joins them in the panel): each depends on the other through the chosen sensor.
 
-To get a specific GSD, enter it in **GSD**: **Altitude** is recalculated. To fly at a specific height, enter it in **Altitude**: the **GSD** is recalculated.
+<Steps>
+  <Step title="Choose what you impose">
+    Do you aim for an image quality? Enter the **GSD**. Do you have to respect a height? Enter the **Altitude**.
+  </Step>
+  <Step title="Confirm">
+    Press **Enter**. In **AGL** and **IAGL**, the other field is recomputed from the sensor (for example, a GSD of 3.0 cm changes the altitude from 100 to 112 m with the wide camera of the DJI Matrice 4E).
+  </Step>
+  <Step title="Check">
+    Look at the result on the map and in the **Duration** / **Distance** box.
+  </Step>
+</Steps>
 
-The GSD also depends on the sensor you choose. If the GSD looks wrong, check the **SENSOR** tab.
+- In **AMSL**, entering a **GSD** does not change the altitude: set the **Altitude** directly. The displayed GSD is recomputed when you change the altitude.
+- The GSD depends on the sensor. Without a sensor, it cannot be recomputed: first choose the sensor in the **SENSOR** tab.
+- With a LiDAR sensor, the **GSD** field does not appear.
+
+| Field | Possible units | Limits |
+|---|---|---|
+| **Altitude** | **m** or **ft** | 0 to 10,000 m |
+| **GSD** | **cm** or **m** | 0.1 to 50 cm |
+
+To change the unit, click the unit on the right of the field and choose another one. The **m** / **ft** choice for altitude applies to all tasks.
+
+### Extra GSD lines
+
+Depending on the sensor, other GSD lines appear under **GSD**:
+
+- **GSD (IR)** and **GSD (photo)**: for a payload that records both a thermal camera and a visible camera. You can enter the **GSD (photo)**: the altitude is recomputed.
+- **Oblique GSD**: when the **Oblique** collection is chosen in the **SENSOR** tab. This is the GSD at the center of an oblique image.
 
 ## AGL tolerance
 
-The **AGL tolerance** field (in meters) sets how far the height may vary around the requested altitude. It appears in **AGL** and **IAGL** mode. A small tolerance keeps the aircraft very close to the requested height; a larger tolerance gives the aircraft more freedom over uneven terrain.
+The **AGL tolerance** field appears only in **AGL** and **IAGL** modes. It sets the height difference accepted to simplify the path.
+
+- **Low** (for example 1 to 2 m): the aircraft stays very close to the requested height, but the plan contains many waypoints.
+- **Higher**: fewer waypoints, but the real height varies more around the setpoint.
+
+Default: **5 m**. Limits: 0 to 30 m.
 
 ## Speed
 
-The **Speed** field (in m/s) sets the flight speed for the task. A speed that is too high can reduce image sharpness. If the speed you enter is above what the aircraft allows, it is reduced to its limit and a **Speed capped** notification appears.
+The **Speed** field sets the flight speed on the task. Units: **km/h**, **m/s** or **kt** (click the unit to change it). By default, a drone speed is shown in **m/s** and an airplane speed in **kt**.
 
-## Turn
+Default: **5 m/s** for the first task of a drone. The minimum speed is 1 m/s.
 
-For a drone, the **Turn** menu offers two types:
+<Info>
+If the speed is too high, the app brings it down to a possible value and shows the notification **Speed capped**. There are two possible reasons: the **aircraft maximum speed**, or the **front overlap and trigger interval** pair (the camera cannot take the photos fast enough).
+</Info>
 
-- **Smooth**: the drone turns without stopping at the ends of the strips.
-- **Stop & turn**: the drone stops at each end, then turns.
+## Turn (drone)
 
-For an airplane, this menu is replaced by the **Approach (airplane)** field.
+The **Turn** menu chooses how the drone moves from one strip to the next:
 
-## Drone yaw and Yaw angle
+| Choice | What it does |
+|---|---|
+| **Stop & turn** | The drone stops at the end of the strip, turns, then sets off again. Default. |
+| **Smooth** | The drone links the strips without stopping, in a curve. For a DJI drone, this choice is called **Adaptive**. |
 
-These two fields set the drone's heading during the flight. They only appear for a drone.
+## Leading lines (airplane)
 
-- **Drone yaw**: chooses the heading reference. **From track**: the heading is counted from the flight direction. **From north**: the heading is counted from north.
-- **Yaw angle**: the heading angle, in degrees (°), counted from this reference. With **From track** and an angle of **0**, the drone faces the flight direction.
+For an airplane, the **Turn** menu is replaced by **Leading lines**, which sets how the airplane arrives on each strip:
+
+| Choice | What it does | Related setting |
+|---|---|---|
+| **Approach line** | The airplane lines up on a straight line before the start of the strip. Default. | **Length**: 150 m by default (10 to 2000 m) |
+| **Turn** | The airplane joins the strip with a turn. | **Turn radius**: 80 m by default |
+| **None** | No approach segment. | — |
+
+## Drone yaw and Yaw angle (drone)
+
+These two fields set the drone heading, that is, the direction it faces during the flight.
+
+- **Drone yaw**: the heading reference.
+  - **From track**: the heading is measured from the flight direction. Default.
+  - **From north**: the heading is measured from north.
+- **Yaw angle**: the angle, in degrees (**°**), from this reference. Default: **0°**. With **From track** and **0°**, the drone looks in the flight direction.
+
+## Depending on the task type
+
+The **FLIGHT** tab changes with what you selected:
+
+| Task | Fields in the FLIGHT tab |
+|---|---|
+| Area (**AOI**), corridor (**Corr.**), segment (**Seg.**) | All the fields described on this page |
+| Waypoint (**WP**) | **Mode** (**AGL** or **AMSL**), **Altitude**, **Speed**, **Turn** |
+| Wayline (**WL**) of a drone | **Turn** only |
+
+## Set several tasks at once
+
+In the **Tasks** list, click a task, then click others while holding **Ctrl** (or **Shift** to take a whole range). The panel shows **N tasks** as the title and offers only the common fields: **Mode**, **Altitude**, **AGL tolerance**, **Speed** and **Turn**. A value you enter applies to all the selected tasks. When tasks do not share the same value, the field shows **Mixed**.
 
 ## See also
 

@@ -1,89 +1,172 @@
 ---
-title: "Manage flights"
-description: "Add, rename, hide, duplicate and delete the flights of a mission, and set the parameters of each flight."
+title: "Organize flights"
+description: "Add a flight and choose its aircraft, rename, hide, reorder, duplicate and delete the flights of a mission, and set the parameters of each flight."
 icon: plane
 ---
 
-A mission groups one or more **flights**. Each flight has its own tasks (areas, corridors, points) and its own aircraft parameters. This page explains how to manage flights from the top bar of the mission.
+A mission groups one or more **flights**. A flight is one outing of the aircraft: it has its own aircraft, its takeoff point and its tasks (areas, corridors, waypoints). This page explains how to manage flights from the top bar.
 
-<Frame caption="An open mission: the flight tab, the + VOL button and the Tasks panel">
-  <img src="/images/flight-planner/mission-vue-generale.png" alt="Open mission with the corte-lot3 flight tab, the + VOL button and the Tasks panel" />
+<Frame caption="An open mission: the flight tabs, the + FLIGHT button and the Tasks panel">
+  <img src="/images/flight-planner/mission-vue-generale.png" alt="Open mission with a flight tab, the + FLIGHT button and the Tasks panel" />
 </Frame>
 
-## Flight tabs
+## The flight tabs
 
-Flights appear as tabs in the top bar, below the **HELIX** logo. Each tab has a number and a color, and shows the flight name. The active flight is the one whose tab is selected: the **Tasks** panel and the tasks drawn on the map apply to it.
+Flights appear as tabs in the top bar, to the right of the mission name. Each tab shows an aircraft icon, the flight name, an eye and a numbered colored badge at the top left. On the map, the active flight is drawn in green and the other flights take their own color (blue, purple…).
 
-To switch the active flight, click its tab.
+The **active flight** is the one whose tab has a green outline: the **Tasks** panel shows its tasks, and the drawing tools add new tasks to this flight.
+
+| Gesture | Effect |
+|---|---|
+| Click a tab | Makes this flight active. |
+| Double-click a tab | Makes the flight active and centers the map on it. |
+| **Ctrl + click** or **Shift + click** | Adds flights to the selection, without changing the active flight. Useful to delete or copy several flights. |
+| Drag a tab | Changes the order of the flights. |
+| Drag a task from the **Tasks** panel onto a tab | Moves the task into that flight. |
+
+When the tabs do not fit in the bar, a chevron appears on the right (tooltip **Show all flights**). It opens the list of the other flights, with a **Search a flight…** search and a sort by **ID** or **Name**.
 
 ## Add a flight
 
 <Steps>
-  <Step title="Click + VOL">
-    The **+ VOL** button sits just after the last tab. Its tooltip reads **Add a flight**.
+  <Step title="Click + FLIGHT">
+    The **+ FLIGHT** button follows the last tab (tooltip **Add a flight**). The **Configure the flight** window opens.
   </Step>
-  <Step title="Draw in the new flight">
-    The new flight becomes active. Then draw your tasks: they will be attached to this flight.
+  <Step title="Name the flight">
+    The **Flight name** field suggests "Flight 1", "Flight 2"… depending on the number of flights. Change it if needed.
+  </Step>
+  <Step title="Choose the aircraft">
+    Click **Choose an aircraft…** and select the aircraft (see [Choose the aircraft](#choose-the-aircraft)). The last aircraft used in the mission is suggested by default.
+  </Step>
+  <Step title="Complete according to the aircraft">
+    - **Drone**: nothing else to enter. The sensor is chosen later on each task.
+    - **Airplane**: also choose the **Sensor**. For an airplane, the sensor belongs to the flight, not to the task.
+    - **Airplane** and **helicopter**: check **Max climb rate** and **Max descent rate** (see [Climb and descent](#climb-and-descent-airplane-and-helicopter)).
+  </Step>
+  <Step title="Confirm">
+    Click **Confirm**. The flight is created and becomes active. While the aircraft (and the sensor, for an airplane) is missing, **Confirm** stays grayed out and a message says what must be selected.
   </Step>
 </Steps>
 
+<Frame caption="Configure the flight window">
+  <img src="/images/flight-planner/configurer-le-vol.png" alt="Configure the flight window with Flight name, Aircraft and the Cancel and Confirm buttons" />
+</Frame>
+
+<Note>
+**Cancel** closes the window without creating a flight.
+</Note>
+
 <Tip>
-In the same mission, each flight can have its own tasks and its own aircraft. To split an area into several flights, see [Split an area](/flight-planner/missions/decoupe).
+With no flight, or with no aircraft chosen for the flight, the drawing tools stay grayed out. The tooltip says so: **Create or select a flight to draw**, or **Choose an aircraft for this flight before placing elements**.
 </Tip>
 
 ## Rename a flight
 
-Double-click the tab name. The tooltip shows **Double-click to rename**. Type the new name.
+Right-click the tab, then choose **Rename**. You can also press **F2** to rename the active flight. Type the new name in the tab, then press **Enter**.
 
 ## Hide and show a flight
 
-The eye icon to the right of the tab name hides or shows the flight on the map. The flight stays in the mission; only its display on the map changes.
+The eye icon, to the right of the name, hides or shows the flight on the map (tooltips **Hide this flight** and **Show this flight**). The flight stays in the mission; only its display changes. The name of a hidden flight appears grayed out.
 
-To act on all flights at once, use the tooltips **Hide all flights** and **Show all flights**.
-
-{/* CAPTURE À FAIRE : top bar with a hidden flight (crossed-out eye) and the "Hide this flight" tooltip */}
+<Frame caption="A hidden flight: crossed-out eye and grayed-out name">
+  <img src="/images/flight-planner/vol-masque.png" alt="Top bar with a hidden flight tab, crossed-out eye, and the Show this flight tooltip" />
+</Frame>
 
 ## Flight menu
 
-Right-click a flight tab to open its menu. It offers:
+Right-click a flight tab to open its menu:
 
 | Menu entry | Effect |
 |---|---|
-| **Flight settings…** | Opens the flight parameters window (see below). |
-| **Duplicate flight** | Duplicates the flight. |
-| **Paste flight attributes…** | Copies the attributes of another flight onto this one, after confirmation. |
-| **Delete flight** | Deletes the flight and its tasks. If several flights are selected, the entry shows their number (for example **Delete 2 flights**). |
+| **Flight settings…** | Opens the **Flight parameters** window (see below). |
+| **Rename** | Turns the tab name into an input. |
+| **Duplicate flight** | Creates a copy of the flight and its tasks, named "name - Copy". |
+| **Paste flight attributes…** | Takes over settings from a copied flight (see below). Grayed out until a flight has been copied. |
+| **Delete flight** | Deletes the flight, its tasks and its path, after confirmation. If several flights are selected, the entry shows their number, for example **Delete 2 flights**. |
+
+<Frame caption="Flight menu (right click on the tab)">
+  <img src="/images/flight-planner/menu-vol.png" alt="Context menu of a flight tab: Flight settings, Rename, Duplicate flight, Paste flight attributes, Delete flight" />
+</Frame>
 
 <Warning>
-**Delete flight** removes the flight and the tasks it contains. Check the tab before deleting, and hide the flight rather than deleting it if you think you may still need it.
+The confirmation window says it: **This flight, its tasks and its path will be deleted. This cannot be undone.** Hide the flight instead if you think you may still need it.
 </Warning>
 
-{/* CAPTURE À FAIRE : right-click on a flight tab, menu open */}
+### Copy the settings of one flight to another
 
-### Paste flight attributes
+<Steps>
+  <Step title="Copy the source flight">
+    Click the tab of the source flight, then press **Ctrl + C**.
+  </Step>
+  <Step title="Open the paste">
+    Right-click the tab of the target flight, then choose **Paste flight attributes…**.
+  </Step>
+  <Step title="Choose what is copied">
+    The **Paste flight attributes** window shows "Copy the attributes of … to …". Check what you want to take over. Only the boxes that are useful for the target flight are offered:
 
-Right-click the tab of the flight to adjust, then choose **Paste flight attributes…**. The window shows a summary "Copy attributes from … to …" with the source and target flight names: check it before confirming.
-
-{/* CAPTURE À FAIRE : "Paste flight attributes" window with the source-to-target summary */}
+    - **Aircraft**
+    - **Transit settings** (takeoff)
+    - **Return to home**
+    - **Sensor** (airplane flights)
+    - **Climb / descent settings** (airplane and helicopter)
+  </Step>
+  <Step title="Confirm">
+    Click **Confirm**. If a setting cannot be pasted, a notification explains why (for example **The copied flight has no aircraft**).
+  </Step>
+</Steps>
 
 ## Flight parameters
 
-The **Flight parameters** window groups the settings specific to the flight. Open it with **Flight settings…** in the flight menu.
+The **Flight parameters** window groups the settings shared by the whole flight. Open it with **Flight settings…** in the flight menu. The fields offered depend on the aircraft.
 
-<Frame caption="Flight parameters window">
-  <img src="/images/flight-planner/parametres-du-vol.png" alt="Flight parameters window with Aircraft, Startup speed, Altitude offset, Enforce, Rangefinder and Turn anticipation" />
+<Frame caption="Flight parameters window (non-DJI drone)">
+  <img src="/images/flight-planner/parametres-du-vol.png" alt="Flight parameters window for a non-DJI drone (ArduCopter): Aircraft, Startup speed, Altitude offset, Enforce, Ground clearance, Rangefinder" />
 </Frame>
 
-| Field | What to know |
-|---|---|
-| **AIRCRAFT** (required) | Click the **Choose an aircraft…** field to open the catalog. See below. |
-| **Startup speed** | Value in m/s (3.0 by default in the screenshot). |
-| **Altitude offset** | Value in meters (0.0 in the screenshot). |
-| **Enforce** | Check box. Until it is checked, the field on the right is greyed out. The text under the box reads: "Off: the operator’s DJI remote RTH preset is kept." |
-| **Rangefinder (real-time terrain follow)** | Check box. It shows **Not available on this aircraft** if the selected aircraft does not support it. |
-| **Turn anticipation** | Value in meters (20.0 in the screenshot). |
+### All aircraft
 
-The **Cancel** and **Confirm** buttons close the window. **Confirm** is only enabled once an aircraft is set.
+| Field | What it does | Default |
+|---|---|---|
+| **Aircraft** (required) | The aircraft of the flight. Click the field to open **Choose an aircraft**. | The one chosen when the flight was created |
+| **Sensor** (airplane only, required) | The onboard sensor, shared by the whole flight. | — |
+
+### Drone and helicopter
+
+| Field | What it does | Default |
+|---|---|---|
+| **Startup speed** | Speed of the aircraft between takeoff and the first task. The unit follows your [preferences](/flight-planner/reglages). | 3 m/s |
+| **Altitude offset** | Height offset applied to the takeoff point. Not offered on a DJI drone. | 0 m |
+| **Enforce** + altitude | Return to home (RTH): check it to enforce the return altitude entered on the right. When unchecked, the text reminds you: "Off: the operator's DJI remote RTH preset is kept." Not offered on a DJI drone. | Unchecked, 70 m |
+| **Ground clearance** (drone only) | Minimum height above the terrain on the route between takeoff and the first point. Below it, a collision is reported. | 50 m |
+| **Rangefinder (real-time terrain follow)** | The aircraft follows the terrain in flight using its rangefinder, over the **whole** flight. A **Rangefinder for the whole flight?** confirmation appears: all the tasks switch to Rangefinder mode, with a bounded height. Shows **Not available on this aircraft** if the aircraft does not have one. | Unchecked |
+
+### DJI drone: extra settings
+
+For a DJI drone, the window replaces **Altitude offset** and **Enforce** with the settings taken over by the remote controller:
+
+<Frame caption="Flight parameters window (DJI drone)">
+  <img src="/images/flight-planner/parametres-du-vol-dji.png" alt="Flight parameters window for a DJI Matrice 4E: Takeoff mode, Startup speed, After completion, On signal loss, Ground clearance, Rangefinder" />
+</Frame>
+
+| Field | Options | Default |
+|---|---|---|
+| **Takeoff mode** | **Direct ascent** or **Safe takeoff**. In **Safe takeoff**, the drone first climbs to the **Safe takeoff height** before joining the mission. | **Direct ascent** |
+| **Safe takeoff height** | Initial climb height, in **Safe takeoff** mode only. | 20 m |
+| **After completion** | What the drone does after the last task: **RTH** (return to home), **Return to start point**, **Exit task**, **Land**. | **Exit task** |
+| **On signal loss** | **RTH** or **Continue** the mission. | **RTH** |
+
+### Climb and descent (airplane and helicopter)
+
+The **Vario (terrain follow)** section sets the climb and descent rates used to follow the terrain:
+
+| Field | What it does | Default |
+|---|---|---|
+| **Max climb rate** | Maximum climb rate. | Value of the aircraft in the catalog |
+| **Max descent rate** | Maximum descent rate. | Value of the aircraft in the catalog |
+
+The ▴ ▾ arrows adjust the value. Click the unit to switch from **ft/min** (default) to **m/s**.
+
+Click **Confirm** to apply, or **Cancel** to close without changing anything.
 
 ### Choose the aircraft
 
@@ -94,22 +177,23 @@ Click the **Choose an aircraft…** field to open **Choose an aircraft**.
 </Frame>
 
 - Type in **Search an aircraft…** to filter the list.
-- The filters **All**, **Airplane**, **Heli** and **Drone** restrict the list to one aircraft type, with the number of aircraft of each type.
-- Each row shows the type, the cruise speed and the flight time.
-- Click the star on the right of an aircraft to add it to your favorites.
-- **Cancel** closes the window without changing anything.
+- The **All**, **Airplane**, **Heli** and **Drone** filters narrow the list to the type of aircraft. A filter with no aircraft is not shown.
+- Each line shows the type (for example **Drone · Multicopter**), the call sign if there is one, the cruise speed and the endurance.
+- An aircraft marked **Not included in your subscription** cannot be chosen.
+- The star to the right of an aircraft adds it to your favorites.
 
-<Note>
-You can also set the aircraft from the **Aircraft** tab of the dashboard. See [The dashboard](/flight-planner/missions/tableau-de-bord).
-</Note>
+### Change the aircraft
 
-## Settings specific to the task, not the flight
+Some tasks only suit some aircraft: the **segment** is reserved for the airplane, the **waypoint** for the drone and the helicopter. If you change the aircraft of a flight that contains such tasks, the **Incompatible tasks** window lists them: "These tasks will be removed if you change aircraft." Confirm or cancel.
 
-The altitude mode, altitude, GSD, speed and turn settings are set in the **Tasks** panel, per task, not in the **Flight parameters** window. See [Altitude, GSD and speed](/flight-planner/parametres/onglet-vol).
+## Settings that belong to the task, not the flight
+
+The altitude mode, the altitude, the GSD, the speed, the overlaps and the turn are set per task, in the **Tasks** panel. See [Altitude, GSD and speed](/flight-planner/parametres/onglet-vol).
 
 ## See also
 
 - [Create a mission](/flight-planner/missions/creer-une-mission)
 - [Draw tasks](/flight-planner/missions/taches)
+- [Split an area into several flights](/flight-planner/missions/decoupe)
 - [Altitude, GSD and speed](/flight-planner/parametres/onglet-vol)
 - [Choose the sensor](/flight-planner/parametres/onglet-capteur)

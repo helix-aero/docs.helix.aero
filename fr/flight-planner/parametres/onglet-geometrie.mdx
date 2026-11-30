@@ -1,39 +1,49 @@
 ---
 title: "Recouvrement et orientation (onglet GÉOMÉTRIE)"
-description: "Régler le recouvrement des photos, la direction des bandes et les marges de la zone dans l'onglet GÉOMÉTRIE."
+description: "Régler le recouvrement des photos, la direction des bandes, les marges et la double grille dans l'onglet GÉOMÉTRIE."
 icon: "grip"
 ---
 
-L'onglet **GÉOMÉTRIE** règle la façon dont les bandes de vol recouvrent la zone : de combien les photos se chevauchent, dans quelle direction les bandes sont tracées et quelles marges sont ajoutées autour de la zone. C'est ici qu'on ajuste la densité de la mission sans toucher au capteur ni à l'altitude.
+L'onglet **GÉOMÉTRIE** règle la façon dont les bandes couvrent la zone : de combien les photos se chevauchent, dans quelle direction les bandes sont tracées et quelles marges sont ajoutées. C'est ici qu'on ajuste la densité de la mission sans toucher au capteur ni à l'altitude.
 
-## Comment l'ouvrir
+## Ouvrir l'onglet
 
 <Steps>
-  <Step title="Sélectionner une tâche">
-    Ouvrez la mission, puis le vol concerné par l'onglet de vol en haut. Cliquez sur la tâche (la zone dessinée) dans le panneau **Tâches**.
+  <Step title="Sélectionner la tâche">
+    Ouvrez la mission, choisissez le vol dans la barre du haut, puis cliquez sur la tâche sur la carte ou dans la liste **Tâches**.
   </Step>
-  <Step title="Ouvrir l'onglet GÉOMÉTRIE">
-    Dans le panneau, cliquez sur l'onglet **GÉOMÉTRIE**, à droite de **VOL** et **CAPTEUR**.
+  <Step title="Afficher l'onglet GÉOMÉTRIE">
+    En haut du panneau, cliquez sur **GÉOMÉTRIE**, à droite de **VOL** et **CAPTEUR**.
   </Step>
   <Step title="Régler les valeurs">
-    Saisissez une valeur dans le champ, ou déplacez le curseur quand il existe. Les bandes sur la carte se recalculent avec la nouvelle valeur.
+    Tapez une valeur puis appuyez sur **Entrée**, ou déplacez le curseur **Direction**. Les bandes se recalculent seules.
   </Step>
 </Steps>
 
 <Frame caption="Onglet GÉOMÉTRIE">
-  <img src="/images/flight-planner/onglet-geometrie.png" alt="Panneau Tâches, onglet GÉOMÉTRIE : Recouvrement avant 80 %, Recouvrement latéral 60 %, Direction avec le bouton AUTO, Buffer AOI, Overshoot, Double grille et Zone stricte" />
+  <img src="/images/flight-planner/onglet-geometrie.png" alt="Panneau Tâches, onglet GÉOMÉTRIE : Recouvrement avant 80 %, Recouvrement latéral 60 %, Direction avec le bouton AUTO et le curseur, Buffer AOI, Overshoot, Double grille et Zone stricte" />
 </Frame>
+
+## Valeurs par défaut
+
+| Champ | Ce qu'il fait | Par défaut | Bornes |
+|---|---|---|---|
+| **Recouvrement avant** | Chevauchement entre deux photos successives d'une même bande | **80 %** | 0 à 95 % |
+| **Recouvrement latéral** | Chevauchement entre deux bandes voisines | **60 %** | 10 à 95 % |
+| **Direction** | Orientation des bandes | **AUTO** activé | 0 à 359° |
+| **Buffer AOI** | Marge ajoutée autour de la zone | **0 m** | 0 à 500 m |
+| **Overshoot** | Prolongement de chaque bande à ses deux bouts | **0 m** | 0 à 1000 m |
+| **Double grille** | Ajoute une seconde série de bandes croisées | Désactivé | — |
+| **Zone stricte** | Interdit de sortir du contour de la zone | Désactivé | — |
 
 ## Recouvrement avant et latéral
 
-Un drone ne prend pas une seule photo : il en prend une tous les quelques mètres, et les bandes sont voisines les unes des autres. Le recouvrement indique la part de chaque image qui se retrouve dans la suivante. Plus le recouvrement est élevé, plus il y a de photos et plus la mission est longue, mais l'assemblage (la mosaïque, le modèle 3D) est plus solide.
+Le **recouvrement** est la part d'une image qui se retrouve dans l'image voisine. Un drone prend une photo tous les quelques mètres, et les bandes sont côte à côte : les images se chevauchent dans les deux sens.
 
-| Champ | Ce qu'il règle | Unité | Valeur affichée par défaut |
-|---|---|---|---|
-| **Recouvrement avant** | Chevauchement entre deux photos successives, le long d'une même bande | % | 80 % |
-| **Recouvrement latéral** | Chevauchement entre deux bandes voisines | % | 60 % |
+- **Recouvrement avant** : entre deux photos qui se suivent sur une bande.
+- **Recouvrement latéral** : entre deux bandes voisines.
 
-Vue simplifiée d'une bande :
+Plus le recouvrement est élevé, plus il y a de photos et de bandes, et plus le vol est long. En échange, l'assemblage des images (mosaïque, modèle 3D) est plus solide.
 
 ```mermaid
 flowchart LR
@@ -42,43 +52,77 @@ flowchart LR
     B1["Bande 1"] -. "recouvrement latéral" .- B2["Bande 2"]
 ```
 
-<Note>
-  Selon le type de capteur choisi dans l'onglet **CAPTEUR**, les libellés peuvent devenir **Recouvrement avant (photo)**, **Recouvrement latéral (photo)** ou **Recouvrement latéral (LiDAR)**. Le rôle reste le même.
-</Note>
+### En % ou en mètres
+
+Cliquez sur l'unité à droite du champ pour passer de **%** à **m**. En mètres, la valeur est l'écart entre deux bandes (recouvrement latéral) ou entre deux photos (recouvrement avant).
+
+### Avec un capteur LiDAR
+
+Un LiDAR mesure en continu : il n'y a pas de recouvrement avant à régler. L'onglet affiche alors **Recouvrement latéral (LiDAR)**. Si la charge porte aussi une caméra photo, deux lignes s'ajoutent : **Recouvrement avant (photo)** et **Recouvrement latéral (photo)**. Le recouvrement latéral des photos est déduit de l'écart des bandes LiDAR : il est en lecture seule.
 
 ## Direction et bouton AUTO
 
-- Le curseur **Direction** fait tourner l'orientation des bandes sur la zone. Le champ à droite affiche l'angle, en degrés (**°**).
-- Le bouton vert **AUTO**, à côté de **Direction**, laisse Helix proposer l'orientation.
-- Pour régler l'orientation vous-même, utilisez le curseur ou le champ de valeur. Comparez les résultats dans l'encart **Durée / Distance**.
+La **Direction** est l'orientation des bandes sur la carte, en degrés (**°**) à partir du nord.
+
+- **AUTO** (vert quand il est actif) : l'application choisit l'orientation qui demande le moins de bandes, c'est-à-dire celle où la zone est la plus étroite. Si plusieurs orientations se valent, elle prend celle qui part le plus près du point de décollage. Activé par défaut.
+- **Régler à la main** : déplacez le curseur ou tapez l'angle dans le champ. Le bouton **AUTO** se désactive.
+- **Revenir à l'automatique** : cliquez de nouveau sur **AUTO**.
+
+<Tip>
+Pendant que vous déplacez le curseur, la carte montre un aperçu de l'orientation. Les bandes ne sont recalculées qu'au moment où vous relâchez la souris. Comparez ensuite l'encart **Durée** / **Distance**.
+</Tip>
 
 ## Buffer AOI et Overshoot
 
-Ces deux champs s'expriment en mètres (**m**) et valent **0** par défaut, donc aucune marge n'est ajoutée :
-
-- **Buffer AOI** : marge autour de la zone dessinée.
-- **Overshoot** : distance ajoutée au-delà des extrémités des bandes.
+- **Buffer AOI** : agrandit la zone dessinée de la valeur choisie, tout autour. Utile pour être sûr de bien couvrir les bords. Par défaut : **0 m**.
+- **Overshoot** : prolonge chaque bande au-delà de la zone, à ses deux bouts. Par défaut : **0 m**.
 
 ## Double grille
 
-L'interrupteur **Double grille** active une seconde série de bandes. Sur la carte, les bandes forment alors une grille à deux familles de lignes.
+L'interrupteur **Double grille** ajoute une seconde série de bandes, tournée de 90° par rapport à la première. Les bandes forment alors un quadrillage, et la durée du vol augmente nettement : vérifiez l'encart **Durée** / **Distance**. Les bandes croisées ne figurent pas dans la liste **BANDES**. Par défaut : désactivé.
 
 ## Zone stricte
 
-L'interrupteur **Zone stricte** cadre les bandes sur le contour tracé. Vérifiez la carte après l'avoir activé ou désactivé.
+L'interrupteur **Zone stricte** oblige l'appareil à rester à l'intérieur du contour de la zone, y compris pendant les virages et les passages d'une bande à l'autre. Dans une zone aux bords rentrants, le tracé contourne alors les angles au lieu de couper au plus court. Par défaut : désactivé.
 
-## Effet visible sur les bandes
+L'interrupteur n'existe pas pour un avion.
 
-Après chaque changement, la carte se met à jour et la liste **BANDES** change :
+## Réglages d'un corridor
 
-- un recouvrement plus élevé rapproche les bandes et augmente leur nombre ;
-- une marge (**Buffer AOI**, **Overshoot**) étend la zone couverte par les bandes ;
-- **Double grille** ajoute une seconde série de bandes croisée avec la première ;
-- **Zone stricte** change le cadrage des bandes par rapport au contour.
+Pour une tâche **corridor** (tracée le long d'une ligne, comme une route ou une rivière), l'onglet propose aussi :
 
-Vérifiez le résultat dans l'encart **Durée / Distance** et dans la liste **BANDES** avant d'exporter le plan de vol.
+| Champ | Ce qu'il fait | Par défaut |
+|---|---|---|
+| **Direction** | Menu à trois choix : **Angle fixe** (un angle que vous réglez), **Parallèle au tracé**, **Perpendiculaire au tracé** | **Angle fixe** |
+| **Gauche** / **Droite** | Largeur couverte de chaque côté de la ligne, en mètres | **100 m** de chaque côté |
+| Icône de chaîne | Liée, les deux largeurs restent égales. Cliquez dessus pour les régler séparément. | Liée |
 
-{/* CAPTURE À FAIRE : onglet GÉOMÉTRIE avec Double grille activée et bandes croisées visibles sur la carte */}
+## Réglages d'un segment
+
+Pour une tâche **segment** (une ligne simple), deux champs s'ajoutent : **Nombre à gauche** et **Nombre à droite**. Ils fixent combien de lignes parallèles sont ajoutées de chaque côté de la ligne tracée (de 0 à 99). Par défaut : **1** de chaque côté.
+
+## Wayline
+
+Pour une wayline (trajectoire déjà figée), l'onglet affiche le recouvrement en lecture seule, à titre d'information.
+
+## Régler plusieurs tâches à la fois
+
+Quand plusieurs tâches sont sélectionnées, l'onglet ne propose que le recouvrement, les largeurs de corridor et **Zone stricte**. Une valeur différente selon les tâches s'affiche **Mixte**.
+
+## Vérifier l'effet sur les bandes
+
+Après chaque changement, la carte et la liste **BANDES** se mettent à jour (les bandes croisées de la double grille n'apparaissent que sur la carte) :
+
+- un recouvrement latéral plus élevé rapproche les bandes et augmente leur nombre ;
+- **Buffer AOI** et **Overshoot** allongent ou élargissent la surface couverte ;
+- **Double grille** ajoute sur la carte une seconde série de bandes croisée avec la première ;
+- **Zone stricte** peut allonger les trajets entre les bandes.
+
+Contrôlez le résultat dans l'encart **Durée** / **Distance** avant d'exporter le plan de vol.
+
+<Frame caption="Double grille activée : deux séries de bandes croisées">
+  <img src="/images/flight-planner/double-grille.png" alt="Zone couverte par deux séries de bandes perpendiculaires, onglet GÉOMÉTRIE avec Double grille activée" />
+</Frame>
 
 ## Voir aussi
 

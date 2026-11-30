@@ -1,108 +1,249 @@
 ---
 title: "Draw tasks"
-description: "Draw the tasks of a flight on the map: area, corridor, obstruction, waypoint and takeoff point."
+description: "Draw the tasks of a flight on the map (area, corridor, segment, waypoint, takeoff point) and the obstructions, then edit, group and organize them."
 icon: "draw-polygon"
 ---
 
-A flight contains **tasks**: the area to cover, a corridor, an obstruction to avoid, a waypoint or the takeoff point. You draw them directly on the map with the vertical toolbar, on the left side of the map. The flight line calculation then starts from these tasks.
+A flight contains **tasks**: what the aircraft must do during that flight. You draw them directly on the map with the vertical toolbar on the left. The flight plan is then calculated by itself from these tasks (see [Calculate the flight plan](/flight-planner/missions/calcul-du-plan)).
+
+## Task types
+
+| Type | Default name | What it is | Aircraft |
+|---|---|---|---|
+| **Area** | AOI | A polygon to cover with parallel flight strips. AOI means "area of interest". | All |
+| **Corridor** | Corr. | A line (road, river, power line) to cover over a given width. | All |
+| **Segment** | Seg. | A simple flight line, flown in one or more passes. | Airplane |
+| **Waypoint** | WP | A single waypoint. | Drone, helicopter |
+| **Takeoff point** | Takeoff | The starting point of the flight. Only one per flight. | All |
+| **Wayline** | WL | A frozen path, obtained by converting an area, a corridor or a segment that is already calculated (see below). | All |
+
+**Obstructions** are not tasks: they are zones that the path must avoid (see [Draw an obstruction](#draw-an-obstruction)).
 
 ## Before you draw
 
-Select or create a flight from the top bar (**+ FLIGHT**). Without a selected flight, the drawing tools do not respond and the interface shows the message "Create or select a flight to draw".
+You need an **active flight with an aircraft**. With no flight, or no aircraft, the tools are grayed out and the **Tasks** panel shows **No flights** or **No active flight**. Create a flight with **+ FLIGHT** in the top bar (see [Organize flights](/flight-planner/missions/vols)).
 
-<Frame caption="Vertical drawing toolbar, with the Draw area tooltip">
+<Frame caption="Vertical toolbar, with the “Draw area” tooltip">
   <img src="/images/flight-planner/barre-outils-dessin.png" alt="Vertical drawing toolbar, Draw area tooltip" />
 </Frame>
 
-## The tools in the vertical toolbar
+## The tools of the vertical bar
 
-From top to bottom, the toolbar contains:
+From top to bottom, the bar contains:
 
-| Tool | What it does |
+| Tool (tooltip) | What it does | Shortcut |
+|---|---|---|
+| **Hand: move around without drawing (Esc)** | No tool: you move the map without drawing anything. Active tool by default. | **Esc** |
+| **Takeoff point** | Drone and helicopter: places the takeoff point. Airplane: opens the airport choice. | — |
+| **Place a waypoint** | Places waypoints (drone and helicopter only). | **W** |
+| **Draw area** | Draws a polygon to cover. | — |
+| **Draw corridor** | Draws a line that becomes a corridor. | — |
+| **Segment / flight line** | Draws a flight line (airplane only, in place of the waypoint). | — |
+| **Draw obstruction** | Draws a zone to avoid. | **O** |
+| **Manual multi-flight split** | Cuts an area into several pieces. See [Split an area](/flight-planner/missions/decoupe). | **S** |
+
+Choosing a tool abandons the drawing in progress of the previous tool. During the flight simulation, the tools are unavailable.
+
+## Draw a shape: the gestures
+
+These gestures apply to the area, the corridor, the segment and the obstruction.
+
+| Gesture | Effect |
 |---|---|
-| **Takeoff point** | Places the takeoff point of the aircraft. |
-| **Place a waypoint** | Places a waypoint on the map. |
-| **Draw area** | Draws a polygon: the area to cover with the flight lines. |
-| **Draw corridor** | Draws a line that becomes a corridor to fly over. |
-| **Draw obstruction** | Draws an area to avoid (building, terrain, restricted airspace). |
-| **Manual multi-flight split** | Splits the area between several flights. See [Split an area](/flight-planner/missions/decoupe). |
+| Click | Places a vertex. |
+| Drag | Moves the map, without placing a vertex. |
+| Double-click | Finishes the shape. |
+| Click the first or last vertex | Finishes the shape. |
+| **Enter** | Finishes the shape. |
+| **Backspace** or right click | Removes the last vertex. A right click with no vertex placed leaves the tool. |
+| **Shift** held while clicking | Snaps the vertex onto the outline of another area or of an obstruction. |
+| **Esc** | Abandons the drawing and goes back to the Hand tool. |
+
+An area and an obstruction need at least **3 vertices**; a corridor and a segment at least **2**.
 
 ## Draw an area
 
 <Steps>
   <Step title="Choose the tool">
-    Click **Draw area** in the vertical toolbar.
+    Click **Draw area** in the vertical bar.
   </Step>
   <Step title="Place the vertices">
-    Click on the map, one click per vertex. An area needs at least three vertices.
+    Click the map, one click per vertex.
   </Step>
   <Step title="Close the shape">
-    To finish, double-click. The outline closes and the task appears in the **Tasks** list.
+    Double-click, click the first vertex or press **Enter**. The area appears in the **Tasks** panel as a numbered icon (its default name is **AOI**), and the tool turns off.
   </Step>
 </Steps>
 
 <Note>
-The outline must not cross itself. If it does, the interface shows a "bow-tie polygon" warning: move or remove a vertex.
+The outline must not cross itself. Otherwise, closing is refused with the message "The outline crosses itself (bow-tie polygon). Move or remove a vertex."
 </Note>
 
-Once the area is drawn, the flight lines are calculated and shown on the map.
+Once the area is drawn, and if a sensor is chosen, the flight strips are calculated and shown on the map.
 
 <Frame caption="An area drawn on the map, with the Tasks panel on the left">
-  <img src="/images/flight-planner/mission-vue-generale.png" alt="Area drawn on the map, Tasks panel, FLIGHT tab" />
+  <img src="/images/flight-planner/mission-vue-generale.png" alt="Area covered with green strips on the map, Tasks panel open on the FLIGHT tab" />
 </Frame>
+
+<Tip>
+A new task takes over the settings of the active task (altitude, speed, sensor…). First select the task whose settings you want to reuse.
+</Tip>
 
 ## Draw a corridor
 
-Click **Draw corridor**, then trace the line on the map. The task appears in the **Tasks** list with the corridor icon. A flight can contain several tasks, for example an area and a corridor.
+<Steps>
+  <Step title="Choose the tool">
+    Click **Draw corridor**.
+  </Step>
+  <Step title="Draw the axis">
+    Click to place the points of the corridor axis, in order.
+  </Step>
+  <Step title="Finish">
+    Double-click, click the last point or press **Enter**. The corridor appears in the **Tasks** panel, after the area (its default name is **Corr.**).
+  </Step>
+</Steps>
+
+A new corridor is **200 m** wide (100 m on each side of the axis). Adjust the width in the **GEOMETRY** tab (see [Overlap and orientation](/flight-planner/parametres/onglet-geometrie)).
 
 <Frame caption="A flight with two tasks: an area and a corridor">
-  <img src="/images/flight-planner/dessin-corridor.png" alt="Flight with an area and a corridor in the Tasks list" />
+  <img src="/images/flight-planner/dessin-corridor.png" alt="Flight with an area and a corridor calculated on the map, and their two numbered icons in the Tasks panel" />
 </Frame>
+
+## Draw a segment (airplane)
+
+In an airplane flight, the **Segment / flight line** tool replaces **Place a waypoint**. Draw the line like a corridor (at least 2 points), then finish with a double-click or **Enter**. The segment appears under the name **Seg.**
+
+## Place waypoints
+
+Click **Place a waypoint** (or press **W**), then click the map at each point you want. The tool stays active: each click adds a waypoint (**WP**). Press **Esc** to stop.
+
+## Place the takeoff point
+
+**Drone and helicopter**: click **Takeoff point**, then the map. The point is called **Takeoff**, and its altitude is read from the terrain. A flight has only one takeoff point: placing a new one replaces the old one.
+
+**Airplane**: the tool opens the **Takeoff / landing airports** window. The strips align on the takeoff → landing heading.
+
+<Steps>
+  <Step title="Choose the takeoff airport">
+    In **Takeoff airport**, type an ICAO code or a name (for example "LFKB, Bastia…"), then choose the airport.
+  </Step>
+  <Step title="Choose the landing airport">
+    Check **Landing same as takeoff** for a round trip (unchecked by default). Otherwise, choose the **Landing airport**.
+  </Step>
+  <Step title="Confirm">
+    Click **Confirm**.
+  </Step>
+</Steps>
 
 ## Draw an obstruction
 
-Click **Draw obstruction**, then trace the area to avoid. A **New obstruction** window opens:
+An obstruction is a zone that the path must avoid: a building, a pylon, a restricted area.
 
-- **Name** (required): the name of the obstruction.
-- **Margin (m)**: the safety distance around the obstruction. The default value is 1.
-- **Height (m)**: the height of the obstruction. Leave the field empty to mark an **area not to fly over**.
+<Steps>
+  <Step title="Draw the outline">
+    Click **Draw obstruction** (or press **O**), then draw the outline like an area (at least 3 vertices).
+  </Step>
+  <Step title="Fill in the obstruction">
+    When you close the shape, the **New obstruction** window opens. Fill in the fields (see the table).
+  </Step>
+  <Step title="Confirm">
+    Click **Confirm** to create the obstruction, or **Cancel** to abandon it.
+  </Step>
+</Steps>
 
-Click **Confirm** to create the obstruction, or **Cancel** to discard it.
+| Field | What it does | Default |
+|---|---|---|
+| **Name** (required) | The name of the obstruction. | "Obstruction 1", "Obstruction 2"… |
+| **Margin (m)** | Safety distance added around the outline. | 1 m |
+| **Height (m) — empty: no-fly zone** | Height of the obstacle, in whole meters from 1 to 1000. Empty or 0: the zone must not be overflown at all. | Empty |
 
 <Frame caption="New obstruction window">
   <img src="/images/flight-planner/nouvelle-obstruction.png" alt="New obstruction window with Name, Margin and Height" />
 </Frame>
 
-## Place a waypoint and the takeoff point
-
-- **Place a waypoint**: click the tool, then click the map where you want the waypoint.
-- **Takeoff point**: click the tool, then click the map where the aircraft takes off.
-
-## Finish, cancel, edit
-
-- **Finish** an area: double-click on the map.
-- **Cancel** a drawing in progress: right-click on the map.
-- **Change the shape**: a finished area is edited by moving its yellow vertices. The small grey points in the middle of each side add a vertex on that side.
-
-{/* CAPTURE À FAIRE : area selected with its vertices and midpoints, close-up */}
-
-## Select a task
-
-The tasks of a flight appear in the **Tasks** panel, at the top left of the map. Each task has a number and an icon. Click a task in the list to select it. Its settings then appear in the **FLIGHT**, **SENSOR** and **GEOMETRY** tabs.
-
-## Task context menu
-
-A right-click on a task opens a menu. The entries you can see include **Copy**, **Cut**, **Paste**, **Group**, **Ungroup**, **Enable**, **Disable** and **Delete**. Some entries only appear for certain task types, for example **Restore corridor** or **Restore area**.
-
-{/* CAPTURE À FAIRE : context menu (right-click) open on a task in the list */}
+To edit or delete an obstruction, right-click it on the map: **Edit** reopens the window (title **Edit obstruction**), **Delete obstruction** removes it after confirmation.
 
 <Warning>
-Deleting a task is permanent, and the flight path that depends on it is deleted with it. Check the selection before you confirm.
+If a path crosses an obstruction, or if the takeoff point is inside one, the export of the flight is refused and a message names the obstruction concerned.
 </Warning>
+
+## Edit a shape
+
+Select the task, then act on the map:
+
+| Gesture | Effect |
+|---|---|
+| Drag a vertex | Moves that vertex. |
+| Drag the point in the middle of a side | Adds a vertex on that side. |
+| **Alt** + drag | Moves the whole shape. |
+| Right-click a vertex | **Delete vertex** (not possible below 3 vertices for an area, 2 for a line). |
+| Right-click the takeoff point | **Delete takeoff**. |
+| Right-click a waypoint | **Delete waypoint**. |
+
+<Frame caption="Selected area: vertices and mid-side points">
+  <img src="/images/flight-planner/zone-edition-sommets.png" alt="Close-up of a selected area, with its vertices and the points in the middle of each side" />
+</Frame>
+
+## The Tasks panel
+
+The tasks of the active flight appear at the top of the **Tasks** panel, from left to right, as icons (polygon for an area, path for a corridor…) topped with their order number. The task name is not written there. The takeoff point is always first. With no task, the line shows **No task**.
+
+| Gesture | Effect |
+|---|---|
+| Click | Selects the task. Its settings appear in the **FLIGHT**, **SENSOR** and **GEOMETRY** tabs. |
+| Double-click | Selects the task and centers the map on it. |
+| **Ctrl + click** / **Shift + click** | Selects several tasks. |
+| Drag | Changes the order of the tasks. Dropped on the tab of another flight, the task changes flight. |
+
+A disabled task appears grayed out.
+
+## Task menu
+
+Right-click a task in the panel, or its shape on the map:
+
+| Entry | Effect | When |
+|---|---|---|
+| **Group** / **Ungroup** | Puts the selected tasks in a group ("Group 1"…), which can be collapsed in the list. | Always |
+| **Copy** / **Cut** | Puts the task (or the selection) in the clipboard. | Always |
+| **Paste** | Pastes a copy (named "name (copy)") after the task. | After a copy |
+| **Paste attributes…** | Takes over settings of the copied task: you check what is taken over (**Coverage**, **Trajectory**…), or **Uncheck all**. | After a copy, on another task |
+| **Export the configuration** | Saves the settings of the task in a JSON file, reusable in a [bulk import](/flight-planner/import-export/import-groupe). | Area, corridor, waypoint |
+| **Convert to wayline** | Freezes the calculated path into waypoints that you can edit by hand. It is no longer recalculated. | Area, corridor or segment already calculated |
+| **Split into flights…** | Opens the automatic multi-flight split. See [Split an area](/flight-planner/missions/decoupe). | Area, corridor or segment already calculated |
+| **Restore area** / **Restore corridor** | Gives a wayline back its original shape, with its settings. The changes made on the wayline are overwritten, after confirmation. | Wayline from a conversion |
+| **Enable** / **Disable** | A disabled task stays in the list but is not exported. | Always |
+| **Delete** | Deletes the task and its path, after confirmation. | Always |
+
+On the takeoff point, the menu only offers **Delete takeoff**.
+
+<Frame caption="Context menu of a task">
+  <img src="/images/flight-planner/menu-tache.png" alt="Context menu of an area: Group, Copy, Cut, Export the configuration, Convert to wayline, Split into flights, Disable, Delete" />
+</Frame>
+
+## Keyboard shortcuts
+
+They work when no input field has the focus.
+
+| Key | Effect |
+|---|---|
+| **Delete** | Deletes the selection (tasks or flights), without confirmation. |
+| **D** | Enables or disables the selected task. |
+| **W** / **O** / **S** | Waypoint / obstruction / split tools. |
+| **Ctrl + C** / **Ctrl + X** / **Ctrl + V** | Copy / cut / paste. |
+| **Alt + V** | Paste attributes. |
+| **Ctrl + A** | Select all the tasks of the flight. |
+| **Ctrl + D** | Duplicate the selection. |
+| **Ctrl + G** | Group or ungroup. |
+| **F2** | Rename the active flight. |
+| **Ctrl + Z** | Undo the last change. |
+| **Ctrl + Shift + Z** or **Ctrl + Y** | Redo. |
+
+On a Mac, **Cmd** replaces **Ctrl**.
 
 ## See also
 
-- [Create a mission](/flight-planner/missions/creer-une-mission)
 - [Organize flights](/flight-planner/missions/vols)
+- [Calculate the flight plan](/flight-planner/missions/calcul-du-plan)
 - [Split an area](/flight-planner/missions/decoupe)
 - [Altitude, GSD and speed (FLIGHT tab)](/flight-planner/parametres/onglet-vol)
+- [Import data](/flight-planner/import-export/importer)

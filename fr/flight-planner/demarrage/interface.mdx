@@ -1,135 +1,171 @@
 ---
 title: "Découvrir l'interface"
-description: "Visite guidée de l'écran de mission du Flight Planner, zone par zone."
+description: "Visite guidée de l'écran de mission du Flight Planner : barre du haut, vols, panneau Tâches, outils de dessin, mesures, panneaux de droite, barre d'état et navigation à la souris."
 icon: "map"
 ---
 
-Une mission s'ouvre sur une carte entourée de panneaux et de barres de commande. Cette page
-parcourt l'écran de mission zone par zone, pour que vous sachiez où se trouve chaque commande
-avant de commencer.
+Une mission s'ouvre sur une carte 3D entourée de panneaux et de barres de commande. Cette page parcourt l'écran de mission zone par zone, pour que vous sachiez où se trouve chaque commande avant de commencer.
 
 <Frame caption="Écran de mission : vue générale">
-  <img src="/images/flight-planner/mission-vue-generale.png" alt="Écran de mission de la mission corte-lot3 : onglet de vol, panneau Tâches ouvert sur l'onglet VOL, zone dessinée sur la carte" />
+  <img src="/images/flight-planner/mission-vue-generale.png" alt="Écran de mission : barre du haut avec la pastille Vol 1, le bouton + VOL, Import et EXPORT, panneau Tâches sur l'onglet VOL, outils de dessin, bandes calculées sur la carte, carte Durée / Distance et barre d'état en bas" />
 </Frame>
 
-Les sections ci-dessous parcourent l'écran de haut en bas :
+Les sections ci-dessous suivent l'écran :
 
 1. La barre du haut
 2. La rangée des vols
 3. Le panneau Tâches
-4. La barre d'outils de dessin
+4. Les outils de dessin
 5. Les outils de mesure
-6. Le fond de carte et le contrôle qualité
-7. La boussole et l'encart Durée / Distance
+6. Les panneaux de droite : carte et contrôle qualité
+7. La boussole et la carte Durée / Distance
 8. La barre d'état
+9. Naviguer sur la carte
 
 ## 1. La barre du haut
 
 Tout en haut de l'écran, de gauche à droite :
 
-- **Logo et bouton maison** : revient au tableau de bord.
-- **Cloche** : affiche les notifications. Un chiffre rouge indique le nombre de notifications en attente.
-- **Indicateur de synchronisation** : affiche l'état de la synchronisation. Il indique **Erreur sync** lorsque la synchronisation a échoué.
-- **Engrenage** : ouvre les **Réglages**.
-- **En ligne** : indique que le logiciel est connecté.
+- **Bouton maison** : revient au tableau de bord (infobulle **Retour au tableau de bord**).
+- **Nom de la mission** : double-cliquez dessus pour le renommer. Validez avec **Entrée**.
+- **Cloche** : ouvre le panneau **Notifications**. Un badge rouge indique le nombre de notifications actives (**9+** au-delà de 9).
+- **Indicateur de synchronisation** : un nuage avec son état (**Synchronisé**, **Hors ligne**, **Erreur sync**…). Voir [Se connecter](/fr/flight-planner/demarrage/connexion#voir-létat-de-la-synchronisation).
+- **Roue dentée** : ouvre les **Réglages**. Voir [Réglages](/fr/flight-planner/reglages).
+
+### Les notifications
+
+Le panneau **Notifications** liste les alertes du plan de vol : plan sous le relief, tracé qui traverse une obstruction, vitesse plafonnée, etc. Cliquer sur une alerte sélectionne la tâche concernée. **Tout effacer** ferme celles qui peuvent l'être. Les alertes critiques, qui bloquent l'export, restent affichées tant que le problème n'est pas corrigé. Sans alerte, le panneau indique **Aucune notification active**.
 
 ## 2. La rangée des vols
 
-Sous la barre du haut, une mission contient un ou plusieurs vols. Chaque vol a son onglet.
+Sous la première ligne, une seconde barre regroupe les vols de la mission et les actions principales.
 
-- **Onglets numérotés** : chaque vol apparaît avec son numéro et son nom. Cliquez sur un onglet pour l'ouvrir.
-- **Œil** : à droite de l'onglet, il masque le vol sur la carte. Le vol reste dans la mission.
-- **+ VOL** : ajoute un vol à la mission. Voir [Organiser les vols](/fr/flight-planner/missions/vols).
-- **Import** : menu qui propose **Zone**, **GCP** et **Obstructions**. Voir [Importer des données](/fr/flight-planner/import-export/importer).
+- **Pastilles de vol** : chaque vol est une pastille avec son numéro et son nom. Cliquez sur une pastille pour ouvrir ce vol. Double-cliquez pour le renommer.
+- **Œil** : sur la pastille, il masque le vol sur la carte (infobulle **Masquer ce vol** / **Afficher ce vol**). Le vol reste dans la mission.
+- **Chevron de débordement** : quand il y a trop de vols pour la largeur de la fenêtre, un bouton (**Afficher tous les vols**) ouvre une grille avec une recherche (**Rechercher un vol…**) et un tri par **ID** ou **Nom**.
+- **+ VOL** : ajoute un vol. Une fenêtre **Configurer le vol** demande son nom et son appareil. Voir [Organiser les vols](/fr/flight-planner/missions/vols).
+- **Icône drone (Wayline DJI)** : ouvre les waylines DJI. Voir [Travailler avec DJI](/fr/flight-planner/import-export/dji).
+- **Icône nuage et soleil (Météo)** : ouvre l'écran météo. Voir [Météo](/fr/flight-planner/carte/meteo).
+- **Import** : ouvre un menu avec **Importer des plans**, **GCP** et **Obstructions**. Voir [Importer des données](/fr/flight-planner/import-export/importer).
 
 <Frame caption="Menu Import">
-  <img src="/images/flight-planner/menu-import.png" alt="Menu Import ouvert avec les entrées Zone, GCP et Obstructions" />
+  <img src="/images/flight-planner/menu-import.png" alt="Menu Import ouvert sous la barre du haut, avec Importer des plans, GCP et Obstructions" />
 </Frame>
 
-- **EXPORT** : bouton vert, à droite. Il ouvre l'export du plan de vol. Voir [Exporter le plan de vol](/fr/flight-planner/import-export/exporter).
+- **EXPORT** : bouton à droite. Il reste grisé tant qu'aucun vol n'a de bandes calculées sans problème bloquant. Voir [Exporter le plan de vol](/fr/flight-planner/import-export/exporter).
 
 ## 3. Le panneau Tâches
 
 Le panneau **Tâches**, à gauche de la carte, liste les tâches du vol sélectionné.
 
 - **Tâches** : la liste numérotée des tâches. Cliquez sur une tâche pour la sélectionner.
-- **Flèche de repli** (`<`) : en haut à droite du panneau, réduit le panneau pour libérer la carte.
-- **BANDES** : liste repliée des bandes de vol, avec leur nombre. Elle apparaît une fois les bandes calculées. Cliquez dessus pour la déplier et voir chaque bande, avec son altitude et sa longueur. Voir [Les bandes de vol](/fr/flight-planner/parametres/bandes).
+- **Flèche de repli** : réduit le panneau pour libérer la carte.
+- **BANDES** : liste repliée des bandes de vol, avec leur nombre. Elle apparaît une fois les bandes calculées. Cliquez dessus pour la déplier. Voir [Les bandes de vol](/fr/flight-planner/parametres/bandes).
 - **VOL**, **CAPTEUR**, **GÉOMÉTRIE** : trois onglets qui regroupent les réglages de la tâche.
   - **VOL** : mode d'altitude, altitude, GSD et vitesse. Voir [Altitude, GSD et vitesse](/fr/flight-planner/parametres/onglet-vol).
-  - **CAPTEUR** : capteur, pitch de nacelle et déclenchement. Voir [Choisir le capteur](/fr/flight-planner/parametres/onglet-capteur).
+  - **CAPTEUR** : capteur, prise de vue, pitch de nacelle, déclenchement et capture en virage. Pour un drone à caméra intégrée (DJI Mavic 3E par exemple), le champ **Capteur** est une liste des caméras du drone (**Wide**, **Zoom x7**…), déjà remplie. Voir [Choisir le capteur](/fr/flight-planner/parametres/onglet-capteur).
   - **GÉOMÉTRIE** : recouvrement et orientation. Voir [Recouvrement et orientation](/fr/flight-planner/parametres/onglet-geometrie).
 
+Quand rien n'est sélectionné, le panneau l'explique : **Aucun vol** (créez un vol depuis la barre du haut) ou **Aucun vol actif** (sélectionnez un vol). **Dessinez ou importez une zone.** s'affiche quand le vol n'a encore aucune tâche.
+
 <Frame caption="Panneau Tâches, onglet CAPTEUR">
-  <img src="/images/flight-planner/onglet-capteur.png" alt="Panneau Tâches sur l'onglet CAPTEUR avec les champs Capteur, Pitch nacelle, Déclenchement et Capture en virage" />
+  <img src="/images/flight-planner/onglet-capteur.png" alt="Panneau Tâches sur l'onglet CAPTEUR avec les champs Capteur, Prise de vue, Pitch nacelle, Déclenchement, Intervalle min et Capture en virage" />
 </Frame>
 
-## 4. La barre d'outils de dessin
+## 4. Les outils de dessin
 
 La barre verticale, sur le bord gauche de la carte, regroupe les outils de dessin. Survolez une icône pour voir son nom. De haut en bas :
 
-1. **Point de décollage**
-2. **Poser un waypoint**
-3. **Dessiner une zone**
-4. **Dessiner corridor**
-5. **Dessiner obstruction**
-6. **Découpe multi-vol manuelle**
+| Outil | À quoi il sert |
+|---|---|
+| **Main : se déplacer sans tracer (Échap)** | Désactive l'outil en cours pour naviguer sur la carte sans rien dessiner. |
+| **Point de décollage** | Pose le point de décollage. |
+| **Poser un waypoint** | Pose un point de passage (drones). |
+| **Dessiner une zone** | Dessine un polygone à couvrir. |
+| **Dessiner corridor** | Dessine une ligne avec une largeur à couvrir. |
+| **Segment / ligne de vol** | Avions et hélicoptères seulement, à la place de **Poser un waypoint** (il se place sous **Dessiner corridor**). |
+| **Dessiner obstruction** | Dessine un obstacle à éviter. |
+| **Découpe multi-vol manuelle** | Coupe une zone en plusieurs vols. |
+
+Activer un outil désactive le précédent. Les outils sont grisés tant qu'il n'y a pas de vol (**Créez ou sélectionnez un vol pour dessiner**) ou tant que le vol n'a pas d'appareil (**Choisissez un appareil pour ce vol avant de poser des éléments**). Voir [Dessiner les tâches](/fr/flight-planner/missions/taches) et [Découper une zone](/fr/flight-planner/missions/decoupe).
 
 <Frame caption="Infobulle de l'outil Dessiner une zone">
   <img src="/images/flight-planner/barre-outils-dessin.png" alt="Barre d'outils de dessin verticale avec l'infobulle Dessiner une zone" />
 </Frame>
 
-Activer un outil désactive le précédent. Voir [Dessiner les tâches](/fr/flight-planner/missions/taches) et [Découper une zone](/fr/flight-planner/missions/decoupe).
-
-{/* CAPTURE À FAIRE : fenêtre de découpe multi-vol manuelle (Vol / Élément) */}
+Plusieurs outils ont un raccourci clavier. Voir [Raccourcis clavier et souris](/fr/flight-planner/demarrage/raccourcis).
 
 ## 5. Les outils de mesure
 
-En haut à droite de la carte, quatre outils permettent de mesurer directement sur la carte : **Distance**, **Surface**, **Altitude** et **Profil altimétrique**. Survolez une icône pour afficher son nom. Voir [Mesurer sur la carte](/fr/flight-planner/carte/mesures).
+Sur le bord droit de la carte, un rail propose des outils de mesure. Survolez une icône pour afficher son nom :
 
-## 6. Le fond de carte et le contrôle qualité
+- **Rechercher un lieu** : centre la carte sur une ville ou des coordonnées.
+- **Distance** : mesure une distance.
+- **Surface** : mesure une surface.
+- **Altitude** : donne l'altitude du terrain à l'endroit visé.
+- **Profil altimétrique** : trace le profil du relief et du plan de vol.
 
-À droite de la carte, deux boutons ouvrent des panneaux :
+Ces outils sont indisponibles pendant une simulation. Voir [Mesurer sur la carte](/fr/flight-planner/carte/mesures).
 
-- **Fond de carte** : choisit le fond (**Satellite**, **Plan** ou **Topo**) et affiche ou masque les couches (**Bandes de vol**, **Obstructions**, **Aéroports**, **GCP**, **Aéronautique**). Voir [Fonds de carte et couches](/fr/flight-planner/carte/fonds-et-couches).
-- **Contrôle qualité** (QC) : ouvre le panneau de contrôle qualité. Voir [Contrôle qualité (QC)](/fr/flight-planner/qualite/controle-qualite).
+## 6. Les panneaux de droite : carte et contrôle qualité
 
-<Frame caption="Panneau Fond de carte">
-  <img src="/images/flight-planner/panneau-couches.png" alt="Panneau Fond de carte avec Satellite, Plan, Topo et la liste des couches" />
+À côté de ce rail, deux boutons ouvrent des panneaux :
+
+- **Carte / Sources** : une colonne d'icônes à gauche du panneau passe d'une section à l'autre : **Fond de carte** (**Satellite**, **Plan**, **Topo**), **Terrain**, **Couches** et **Zone offline**. Chaque couche (**Bandes de vol**, **Obstructions**, **Aéroports**, **GCP**, **Aéronautique**) a un œil pour l'afficher ou la masquer et un curseur d'opacité. **Ajouter une source** ajoute un fond de carte personnalisé. Voir [Fonds de carte et couches](/fr/flight-planner/carte/fonds-et-couches).
+- **Contrôle qualité** : ouvre le panneau **QC**. Cochez la case en haut du panneau pour activer la carte de qualité, puis cliquez sur **Calculer**. Voir [Contrôle qualité (QC)](/fr/flight-planner/qualite/controle-qualite).
+
+<Frame caption="Panneau Carte / Sources">
+  <img src="/images/flight-planner/panneau-couches.png" alt="Panneau Carte / Sources ouvert sur Fond de carte, avec Satellite, Plan, Topo, la liste des couches et le bouton Ajouter une source" />
 </Frame>
 
 <Frame caption="Panneau QC">
-  <img src="/images/flight-planner/panneau-qc.png" alt="Panneau QC avec les champs Vol/Tâche, Critère, Seuils et Opacité" />
+  <img src="/images/flight-planner/panneau-qc.png" alt="Panneau QC calculé : échelle Vol ou Tâche, critère GSD sélectionné, résolution, histogramme des seuils et classes, carte de qualité sur la zone" />
 </Frame>
 
-## 7. La boussole et l'encart Durée / Distance
+## 7. La boussole et la carte Durée / Distance
 
-- **Boussole** : en bas à droite de la carte, elle indique le nord.
-- **Durée / Distance** : encart à gauche de la boussole. Il affiche la durée et la distance du plan de vol une fois les bandes calculées.
+- **Boussole** : en bas à droite de la carte, elle indique le nord. Cliquez dessus pour remettre le nord en haut et la vue à la verticale.
+- **Durée / Distance** : carte à gauche de la boussole. Elle affiche la durée et la distance du plan de vol une fois les bandes calculées.
 
-<Frame caption="Bandes calculées et encart Durée / Distance">
-  <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Bandes calculées sur la zone, encart Durée et Distance en bas à droite, liste BANDES repliée, onglet CAPTEUR ouvert" />
+<Frame caption="Bandes calculées et carte Durée / Distance">
+  <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Bandes calculées sur la zone, carte Durée et Distance près de la boussole, liste BANDES repliée, onglet CAPTEUR ouvert" />
 </Frame>
 
 ## 8. La barre d'état
 
-La barre tout en bas de l'écran affiche en permanence :
+La barre tout en bas de l'écran affiche, selon la position de la souris sur la carte et selon la largeur de la fenêtre :
 
-- **Zoom** : niveau de zoom de la carte.
-- **Vue** : étendue visible à l'écran.
-- **UTM** : zone et système de coordonnées.
-- **Lat** et **Lon** : latitude et longitude.
-- **AMSL** et **HAE** : altitudes.
-- **Surface** : surface de la zone.
+| Valeur | Ce qu'elle indique | Affichée |
+|---|---|---|
+| **Zoom** | Niveau de zoom de la carte. | Fenêtre large |
+| **Vue** | Hauteur de la caméra au-dessus du sol. | Fenêtre large |
+| **UTM** | Zone UTM et code EPSG de l'endroit visé, par exemple « 32N (EPSG:32632) ». | Fenêtre large |
+| **Lat** et **Lon** | Latitude et longitude sous la souris. | Fenêtre moyenne ou large |
+| **AMSL** | Altitude du terrain au-dessus du niveau de la mer. | Toujours |
+| **HAE** | Altitude du terrain par rapport à l'ellipsoïde (hauteur « GPS »). | Toujours |
+| **Surface** | Surface de la zone. | Quand une zone existe |
+| **Durée** et **Distance** | Durée et longueur du plan de vol. | Quand le plan est calculé |
 
-## Naviguer sur la carte à la souris
+Une valeur inconnue s'affiche « — ». Quand la fenêtre est étroite, l'application masque d'abord **Zoom**, **Vue** et **UTM**, puis **Lat** et **Lon**.
 
-- **Molette** : zoom avant et arrière.
-- **Clic gauche maintenu et glissement** sur un fond vide : déplace la carte.
+## 9. Naviguer sur la carte
+
+À la souris :
+
+| Geste | Effet |
+|---|---|
+| **Molette** | Zoom avant et arrière. |
+| **Clic gauche maintenu et glissement** | Fait pivoter la vue autour du point visé. |
+| **Clic droit maintenu et glissement** | Déplace la carte. |
+| **Clic milieu maintenu et glissement** | Incline la vue. |
+| **Clic sur la boussole** | Remet le nord en haut, vue à la verticale. |
+
+Sur un pavé tactile d'ordinateur portable, l'application détecte le pavé : faire glisser deux doigts déplace la carte, et **Ctrl** + défilement zoome.
 
 ## Voir aussi
 
 - [Votre première mission en 10 minutes](/fr/flight-planner/demarrage/premiere-mission)
+- [Raccourcis clavier et souris](/fr/flight-planner/demarrage/raccourcis)
 - [Le tableau de bord](/fr/flight-planner/missions/tableau-de-bord)
 - [Organiser les vols](/fr/flight-planner/missions/vols)
 - [Fonds de carte et couches](/fr/flight-planner/carte/fonds-et-couches)

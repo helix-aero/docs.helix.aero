@@ -1,83 +1,125 @@
 ---
 title: "Weather"
-description: "Check sunrise and sunset times, METAR and TAF reports for an airport or the active flight, on a given date."
+description: "Check sunrise and sunset times, METARs and TAFs around your flight area or a specific airport, for a given date."
 icon: "cloud-sun"
 ---
 
-The **Weather** screen gathers the information you need before flying: daylight hours, and the latest METAR and TAF for the airport concerned. You can look at the active flight, or search for any airport by its ICAO code.
+The **Weather** screen gathers what you need to know before flying:
 
-<Frame caption="The Weather screen, for the active flight corte-lot3">
-  <img src="/images/flight-planner/meteo.png" alt="Weather screen with the daylight window, METAR and TAF reports, and the search bar" />
+- the **daylight hours** over your area;
+- **METARs**: the observed weather report published by airports, usually every 30 minutes;
+- **TAFs**: the weather forecast of an airport for the next hours.
+
+You can look at the airports near your flight, or search for any airport. The reports come from the Helix server, so you must be signed in.
+
+<Frame caption="The Weather screen: the active flight on the left, an airport on the right">
+  <img src="/images/flight-planner/meteo.png" alt="Weather screen with the search bar, the daylight window, the METARs and the TAFs" />
 </Frame>
 
-## Open the weather screen
+## Open and close the weather
 
-1. Find the row of flights at the top of the mission, above the map.
-2. Click the **cloud and sun** icon, to the left of the **Import** button. Its tooltip reads **Weather**.
-3. The **Weather** screen opens for the selected flight.
-
-To go back to the mission, click the **×** at the top right of the screen.
+<Steps>
+  <Step title="Open">
+    In the top bar of the mission, to the left of the **Import** button, click the cloud and sun icon (tooltip **Weather**).
+  </Step>
+  <Step title="Refresh">
+    Click **Refresh**, at the top right, to reload the reports. The button is greyed out while the flight has no task and no airport is chosen.
+  </Step>
+  <Step title="Close">
+    Click the cross at the top right, or press **Esc**.
+  </Step>
+</Steps>
 
 ## Read the screen
 
-**The top bar** shows the title **Weather** and the name of the flight concerned. The **Refresh** button reloads the data.
+**The top bar** shows the **Weather** title, the name of the active flight in the middle (on a green background when the flight has at least one task), then **Refresh** and the cross.
 
-**The selection bar** contains:
+**The selection bar** has four fields:
 
-- the green button with the name of the active flight;
-- the search field **ICAO (e.g. LFPG) or "lat, lon"…**;
-- the **Departure (ICAO)** field;
-- the **Arrival (ICAO)** field;
-- the **Flight date** field.
+| Field | What it is for |
+|---|---|
+| **ICAO (e.g. LFPG) or “lat, lon”…** | Search for an airport by its ICAO code, its name or its country. |
+| **Departure (ICAO)** | The departure airport. |
+| **Arrival (ICAO)** | The arrival airport. |
+| **Flight date** | The day to look at. By default, today's date. When cleared (**Live**), the screen follows the present moment. |
 
-**The daylight window** shows, for the date you chose:
+### Active flight column (left)
 
-- **Sunrise**;
-- **Sunset**;
-- **Solar noon**;
-- **Daylight duration**, in hours and minutes.
+- **The flight card**: flight name and the current UTC time. If the flight is empty, it says **No active flight** and suggests adding at least one geometry to the active flight.
+- **DAYLIGHT WINDOW**: for the center of your area, **Sunrise**, **Sunset**, **Solar noon** and **Daylight duration**. Times are in UTC. Near the poles, the screen may show **Polar day — the sun does not set.** or **Polar night — the sun does not rise.**
+- **METAR** then **TAF**: the reports of the airports near your area (up to 12, within about 25 km around the area). If nothing is available, the screen says so (for example **No METAR data for the active flight.**). While loading, it shows **Loading…**
 
-Times are given in UTC. The current UTC time appears on the right of the flight name.
+### Airport column (right)
 
-**The METAR and TAF blocks** show the latest report received for the airport. If no report is available, the screen says so, for example **No METAR data for the active flight.**
+It appears as soon as a four-letter code is entered in **Departure (ICAO)** or **Arrival (ICAO)**. It shows the airport (code, name, coordinates), then its METARs and TAFs. Two buttons, **Takeoff** and **Landing**, choose which airport is shown. One is greyed out while its field does not hold a valid code.
 
-The sources are listed at the bottom of the screen: METAR and TAF come from AVWX, and airport data comes from OpenAIP.
+## Read a report
+
+Each report is a card:
+
+- **METAR**: the airport code, a flight category badge (**VFR**, **MVFR**, **IFR** or **LIFR**, from best to worst, based on visibility and cloud height), the observation time, then the **Visibility**, the **Temperature** (with dew point), the **QNH** (the pressure) and the **Wind**. **CAVOK** means "clear sky, good visibility". **NOSIG** means "no significant change expected".
+- **TAF**: the airport code, the issue time, the validity period, then the **Initial conditions** and the expected changes (BECMG, TEMPO).
+
+The **`</> raw`** button, at the top right of a card, shows the original text of the report as the airport publishes it. **← decoded** goes back to the simple reading. If a report cannot be read, the card says **METAR could not be decoded.** or **TAF could not be decoded.**
+
+Sources are credited at the bottom of the screen: METAR and TAF from AVWX, relayed by the Helix server, and airport data from OpenAIP.
 
 ## Search for an airport
 
-1. In the **ICAO (e.g. LFPG) or "lat, lon"…** field, type the ICAO code of the airport, for example **LFKC**.
-2. Or type a position in the form "latitude, longitude".
-3. Choose the result in the list. If nothing matches, the screen shows **No results.**
-
-While the search is running, the field shows **Searching…**.
+<Steps>
+  <Step title="Type in the search">
+    In the **ICAO (e.g. LFPG) or “lat, lon”…** field, type the ICAO code (for example **LFKC**) or part of the name.
+  </Step>
+  <Step title="Choose a result">
+    Up to five suggestions appear, with the code, the name and the country. Click the right one. If there are none, the screen shows **No results.** While searching, it shows **Searching…**
+  </Step>
+  <Step title="Read the result">
+    The chosen airport fills **Departure (ICAO)** (or **Arrival (ICAO)** if the **Landing** tab is selected), and the right column appears.
+  </Step>
+</Steps>
 
 ## Departure and arrival
 
-The **Departure (ICAO)** and **Arrival (ICAO)** fields let you show the weather at the departure and arrival airports:
+You can also fill **Departure (ICAO)** and **Arrival (ICAO)** directly: type the code or the name, then click a suggestion. The small cross in a field clears it.
 
-1. Enter the ICAO code of the departure airport in **Departure (ICAO)**.
-2. Enter the ICAO code of the arrival airport in **Arrival (ICAO)**.
+<Note>
+If the takeoff point of your flight is linked to an airport, **Departure (ICAO)** is filled in automatically.
+</Note>
 
 ## Choose the flight date
 
-The **Flight date** field sets the day analysed. Change it to see the daylight hours and reports for another day.
+<Steps>
+  <Step title="Open the calendar">
+    Click **Flight date**. A calendar opens, with arrows to change month.
+  </Step>
+  <Step title="Choose a day">
+    Click the day you want. The reports and the daylight hours update.
+  </Step>
+  <Step title="Go back to today or to live">
+    At the bottom of the calendar, **Today** picks today's date. **Live** clears the date: the screen then follows the present moment. The small cross in the field does the same.
+  </Step>
+</Steps>
 
-The text below the window tells you what is available for the date you chose:
+The date is saved with the mission.
 
-- **METAR filtered to the UTC day; current TAF applies.** For today.
-- **METAR unavailable (future day); current TAF shown.** For a future day.
-- **Day's METAR filtered; current TAF not representative.** For a past day.
-- **No data available (date beyond the TAF horizon).** If the date is too far away.
+What the screen shows depending on the date:
+
+| Date | Reports shown |
+|---|---|
+| Today or a past day | METAR and TAF. |
+| Within the next 36 hours | TAF only: METARs do not exist before the day itself. |
+| Later | No report (the forecast does not go that far). Only the daylight hours stay shown. |
+
+<Frame caption="The Flight date calendar, with Today and Live at the bottom">
+  <img src="/images/flight-planner/meteo-calendrier.png" alt="Flight date calendar with the Today and Live buttons" />
+</Frame>
 
 <Tip>
-Refresh the screen before departure. Weather reports change regularly, and the **Refresh** button fetches the latest ones.
+Refresh the screen just before departure: reports change regularly and **Refresh** fetches the latest ones.
 </Tip>
-
-{/* CAPTURE À FAIRE : Weather screen with Departure and Arrival filled in and a future date (message "METAR unavailable (future day)") */}
 
 ## See also
 
-- [Background maps and layers](/flight-planner/carte/fonds-et-couches)
-- [Measure on the map](/flight-planner/carte/mesures)
-- [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides)
-- [Organise flights](/flight-planner/missions/vols)
+- [Navigate the 3D map](/flight-planner/carte/navigation-3d)
+- [Basemaps and layers](/flight-planner/carte/fonds-et-couches)
+- [Organize flights](/flight-planner/missions/vols)

@@ -1,87 +1,131 @@
 ---
 title: "The dashboard"
-description: "The home screen after sign-in: the Missions, Sensors and Aircraft tabs, search, sort, and buttons to create or import a mission."
+description: "The home screen after sign-in: MISSIONS, SENSORS and AIRCRAFT tabs, search, sort, multiple selection and the buttons to create or import a mission."
 icon: "table-columns"
 ---
 
-The dashboard is the first screen you see after you sign in. It lists your missions and gives you access to the sensor and aircraft catalogs. This is where you create a new mission or import one.
+The dashboard is the first screen you see after signing in. It lists your missions and gives access to the sensor and aircraft catalogs. This is where you create, import, rename or delete a mission.
+
+From an open mission, go back to the dashboard with the house-shaped button at the top left (tooltip **Back to dashboard**).
 
 ## The three tabs
 
-At the top of the screen, three tabs let you switch views:
+At the top of the screen, three tabs change the view:
 
 | Tab | What it shows |
 |---|---|
-| **Missions** | Your saved missions. |
-| **Sensors** | The catalog of sensors available for your flight plans. |
-| **Aircraft** | The catalog of airplanes, helicopters, and drones. |
+| **MISSIONS** | Your saved missions. This is the tab open by default. |
+| **SENSORS** | The sensor catalog (cameras, LiDAR, thermal). |
+| **AIRCRAFT** | The catalog of airplanes, helicopters and drones. |
 
-<Frame caption="The dashboard, Missions tab">
-  <img src="/images/flight-planner/dashboard.png" alt="Dashboard, Missions tab, with the search field, the Updated sort menu, and the DJI Cloud, Import a mission and + New mission buttons" />
+<Frame caption="The dashboard, MISSIONS tab">
+  <img src="/images/flight-planner/dashboard.png" alt="Dashboard, MISSIONS tab, with the search, the view buttons, the Updated sort and the DJI Cloud, Import a mission and + New mission buttons" />
 </Frame>
 
-## Missions tab
+## MISSIONS tab
 
-### Search and sort
-
-- The **Search a mission…** field filters the list by mission name.
-- The two icons to the right of the field switch the display between grid view and list view.
-- The **Updated** menu sorts the missions. The **Name** option sorts them alphabetically.
-
-### Buttons
+### The buttons
 
 | Button | Use |
 |---|---|
-| **+ New mission** | Opens the mission creation wizard. See [Create a mission](/flight-planner/missions/creer-une-mission). |
-| **Import a mission** | Imports an existing flight plan. See [Import data](/flight-planner/import-export/importer). |
-| **DJI Cloud** | Gives access to the missions linked to the DJI Cloud service. See [Working with DJI](/flight-planner/import-export/dji). |
+| **+ New mission** | Opens the creation window. See [Create a mission](/flight-planner/missions/creer-une-mission). |
+| **Import a mission** | Opens a `.helix` file and turns it into a new mission, which opens right away. |
+| **DJI Cloud** | Shows the missions present on the DJI Cloud service. See [Working with DJI](/flight-planner/import-export/dji). |
+
+### Search, view, sort
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Search a mission…** | Filters the list by name. With no result, the screen shows **No result for “…”**. | Empty |
+| View buttons (to the right of the search) | Shows missions as **cards** (thumbnail, name, date) or as a **list** (one line per mission). | Cards |
+| Sort menu | **Updated**: the most recently modified mission first. **Name**: alphabetical order. | **Updated** |
+
+Each mission shows a thumbnail (a preview of its areas when the map is loaded), its name, its last modification date and, if it belongs to an organization, the name of that organization. An icon at the bottom right shows the type of aircraft used, and the **…** button opens the same menu as a right click.
+
+Click a mission to open it.
 
 ### Empty list
 
-As long as no mission has been created, the screen shows **No saved mission.** Create a mission with **+ New mission**, or import one with **Import a mission**.
+As long as no mission exists, the screen shows **No saved mission.** Create a mission with **+ New mission** or import one with **Import a mission**.
 
 <Tip>
 For a first step-by-step try, follow [Your first mission in 10 minutes](/flight-planner/demarrage/premiere-mission).
 </Tip>
 
-### Rename and delete a mission
+### Mission menu
 
-Each mission in the list can be renamed or deleted from its menu.
+Right-click a mission to open its menu:
 
-- **Rename** opens the **Rename mission** window, with the **Mission name** field. Confirm with **Save**.
-- **Delete** asks for confirmation: **Delete the mission “name”?**
-- **Lock** and **Unlock** are also in this menu.
+| Entry | Effect |
+|---|---|
+| **Rename** | Opens the **Rename mission** window. Type the new name in the field, then click **Save** (or **Cancel**). |
+| **Lock** / **Unlock** | Marks the mission as locked: a padlock appears at the top right of its card. It is only a marker: the menu still offers **Rename** and **Delete**. Choose **Unlock** to remove the padlock. |
+| **Delete** | Asks for confirmation: **Delete the mission “name”?** |
 
-{/* CAPTURE À FAIRE : menu of a mission card (Rename, Lock, Delete) and the delete confirmation window */}
+You can also rename the mission once it is open: double-click its name at the top of the screen (tooltip **Double-click to rename**).
 
-## Sensors tab
-
-<Frame caption="The dashboard, Sensors tab">
-  <img src="/images/flight-planner/dashboard-capteurs.png" alt="Sensors tab: catalog in grid view, All brands and All types filters, Sync button and + New sensor button" />
+<Frame caption="Mission menu (right click)">
+  <img src="/images/flight-planner/dashboard-menu-mission.png" alt="Context menu of a mission card with Rename, Lock and Delete" />
 </Frame>
 
-- The **Search a sensor…** field finds a sensor by name.
+### Select several missions
+
+To delete several missions at once:
+
+<Steps>
+  <Step title="Select the missions">
+    - **Ctrl + click** adds or removes a mission from the selection.
+    - **Shift + click** selects all the missions between the last one clicked and this one.
+    - You can also draw a rectangle with the mouse, starting from an empty space under the search bar.
+
+    A checked box appears on the selected missions.
+  </Step>
+  <Step title="Delete">
+    At the bottom right, click **Delete missions**. The confirmation shows the number of missions, for example **Delete 3 missions?**. The right-click menu of a selected mission also offers **Delete selected missions**.
+  </Step>
+  <Step title="Or cancel the selection">
+    Click **Cancel**, next to the delete button.
+  </Step>
+</Steps>
+
+<Frame caption="Multiple selection and the delete bar">
+  <img src="/images/flight-planner/dashboard-selection.png" alt="Three checked missions and the Delete missions and Cancel buttons at the bottom right" />
+</Frame>
+
+<Warning>
+A deleted mission cannot be recovered from the dashboard. Check the name in the confirmation window.
+</Warning>
+
+## SENSORS tab
+
+<Frame caption="The dashboard, SENSORS tab">
+  <img src="/images/flight-planner/dashboard-capteurs.png" alt="SENSORS tab: catalog as a grid, All brands and All types filters, Sync button and + New sensor" />
+</Frame>
+
+- The **Search a sensor…** field looks for a sensor by name.
 - The **All brands** and **All types** menus filter the catalog.
-- Each sensor shows its type, for example **Photo** or **LiDAR**. A **3D** badge appears on the sensors that support it.
-- The star at the top right of a card marks a sensor as a favorite.
-- **Sync** fetches the latest catalog updates.
-- **+ New sensor** adds a sensor to the catalog.
+- A **3D** tag appears on the sensors that support it.
+- The star on a card marks the sensor as a favorite.
+- **Sync** updates the catalog with the server.
+- **+ New sensor** adds a custom sensor.
 
-## Aircraft tab
+## AIRCRAFT tab
 
-<Frame caption="The dashboard, Aircraft tab">
-  <img src="/images/flight-planner/dashboard-appareils.png" alt="Aircraft tab: catalog of airplanes, helicopters and drones, with the same filters and the + New aircraft button" />
+<Frame caption="The dashboard, AIRCRAFT tab">
+  <img src="/images/flight-planner/dashboard-appareils.png" alt="AIRCRAFT tab: catalog of airplanes, helicopters and drones, with the same filters and the + New aircraft button" />
 </Frame>
 
-- The **Search an aircraft…** field finds an aircraft by name.
-- The **All brands** and **All types** menus filter the catalog. The types are **Airplane**, **Helicopter**, and **Drone**.
-- The star at the top right of a card marks an aircraft as a favorite.
-- **Sync** fetches the latest catalog updates.
-- **+ New aircraft** adds an aircraft to the catalog.
+- The **Search an aircraft…** field looks for an aircraft by name.
+- The **All brands** and **All types** menus filter the catalog.
+- The star on a card marks the aircraft as a favorite.
+- **Sync** updates the catalog with the server.
+- **+ New aircraft** adds a custom aircraft.
+
+The catalogs are described in detail in [Sensor and aircraft catalogs](/flight-planner/catalogues/capteurs-et-appareils).
 
 ## See also
 
 - [Create a mission](/flight-planner/missions/creer-une-mission)
 - [Import data](/flight-planner/import-export/importer)
 - [Sensor and aircraft catalogs](/flight-planner/catalogues/capteurs-et-appareils)
-- [Explore the interface](/flight-planner/demarrage/interface)
+- [A tour of the interface](/flight-planner/demarrage/interface)

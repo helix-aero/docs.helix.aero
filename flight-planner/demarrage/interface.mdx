@@ -1,134 +1,171 @@
 ---
-title: "Get to know the interface"
-description: "Guided tour of the Flight Planner mission screen, area by area."
+title: "A tour of the interface"
+description: "A guided tour of the Flight Planner mission screen: top bar, flights, Tasks panel, drawing tools, measurements, right-hand panels, status bar and mouse navigation."
 icon: "map"
 ---
 
-A mission opens on a map surrounded by panels and control bars. This page walks through the
-mission screen area by area, so you know where each control is before you start.
+A mission opens on a 3D map surrounded by panels and control bars. This page goes through the mission screen zone by zone, so you know where each control is before you start.
 
 <Frame caption="Mission screen: overview">
-  <img src="/images/flight-planner/mission-vue-generale.png" alt="Mission screen of the corte-lot3 mission: flight tab, Tasks panel open on the FLIGHT tab, area drawn on the map" />
+  <img src="/images/flight-planner/mission-vue-generale.png" alt="Mission screen: top bar with the Flight 1 pill, the + FLIGHT button, Import and Export, Tasks panel on the FLIGHT tab, drawing tools, strips calculated on the map, Duration / Distance card and status bar at the bottom" />
 </Frame>
 
-The sections below go through the screen from top to bottom:
+The sections below follow the screen:
 
 1. The top bar
 2. The flight row
 3. The Tasks panel
-4. The drawing toolbar
+4. The drawing tools
 5. The measurement tools
-6. The basemap and quality control
-7. The compass and the Duration / Distance box
+6. The right-hand panels: map and quality control
+7. The compass and the Duration / Distance card
 8. The status bar
+9. Navigating the map
 
 ## 1. The top bar
 
 At the very top of the screen, from left to right:
 
-- **Logo and home button**: returns you to the dashboard.
-- **Bell**: shows notifications. A red number indicates how many notifications are waiting.
-- **Sync indicator**: shows the state of synchronization. It displays **Sync error** when synchronization has failed.
-- **Gear icon**: opens **Settings**.
-- **Online**: indicates that the software is connected.
+- **Home button**: goes back to the dashboard (tooltip **Back to dashboard**).
+- **Mission name**: double-click it to rename it. Confirm with **Enter**.
+- **Bell**: opens the **Notifications** panel. A red badge shows the number of active notifications (**9+** above 9).
+- **Sync indicator**: a cloud with its status (**Synced**, **Offline**, **Sync error**…). See [Sign in](/flight-planner/demarrage/connexion#check-the-sync-status).
+- **Gear**: opens **Settings**. See [Settings](/flight-planner/reglages).
+
+### Notifications
+
+The **Notifications** panel lists the alerts of the flight plan: plan below the terrain, path crossing an obstruction, speed capped, and so on. Clicking an alert selects the task it concerns. **Clear all** closes the ones that can be closed. Critical alerts, which block the export, stay displayed until the problem is fixed. With no alert, the panel says **No active notification**.
 
 ## 2. The flight row
 
-Below the top bar, a mission contains one or more flights. Each flight has its own tab.
+Under the first line, a second bar groups the flights of the mission and the main actions.
 
-- **Numbered tabs**: each flight appears with its number and name. Click a tab to open that flight.
-- **Eye icon**: to the right of the tab, hides the flight on the map. The flight stays in the mission.
-- **+ FLIGHT**: adds a flight to the mission. See [Organize flights](/flight-planner/missions/vols).
-- **Import**: menu that offers **Zone**, **GCP** and **Obstructions**. See [Import data](/flight-planner/import-export/importer).
+- **Flight pills**: each flight is a pill with its number and name. Click a pill to open that flight. Double-click to rename it.
+- **Eye**: on the pill, it hides the flight on the map (tooltip **Hide this flight** / **Show this flight**). The flight stays in the mission.
+- **Overflow chevron**: when there are too many flights for the window width, a button (**Show all flights**) opens a grid with a search (**Search a flight…**) and a sort by **ID** or **Name**.
+- **+ FLIGHT**: adds a flight. A **Configure the flight** window asks for its name and its aircraft. See [Organize flights](/flight-planner/missions/vols).
+- **Drone icon (DJI wayline)**: opens the DJI waylines. See [Working with DJI](/flight-planner/import-export/dji).
+- **Cloud and sun icon (Weather)**: opens the weather screen. See [Weather](/flight-planner/carte/meteo).
+- **Import**: opens a menu with **Import plans**, **GCP** and **Obstructions**. See [Import data](/flight-planner/import-export/importer).
 
 <Frame caption="Import menu">
-  <img src="/images/flight-planner/menu-import.png" alt="Import menu open with the entries Zone, GCP and Obstructions" />
+  <img src="/images/flight-planner/menu-import.png" alt="Import menu open under the top bar, with Import plans, GCP and Obstructions" />
 </Frame>
 
-- **Export**: green button on the right. It opens the flight plan export. See [Export the flight plan](/flight-planner/import-export/exporter).
+- **Export**: button on the right. It stays grayed out until at least one flight has calculated strips with no blocking problem. See [Export the flight plan](/flight-planner/import-export/exporter).
 
 ## 3. The Tasks panel
 
-The **Tasks** panel, on the left of the map, lists the tasks of the selected flight.
+The **Tasks** panel, to the left of the map, lists the tasks of the selected flight.
 
 - **Tasks**: the numbered list of tasks. Click a task to select it.
-- **Collapse arrow** (`<`): at the top right of the panel, collapses the panel to free up the map.
-- **STRIPS**: collapsed list of flight strips, with their count. It appears once the strips have been calculated. Click it to expand the list and see each strip with its altitude and length. See [Flight strips](/flight-planner/parametres/bandes).
+- **Collapse arrow**: shrinks the panel to free up the map.
+- **STRIPS**: collapsed list of the flight strips, with their count. It appears once the strips are calculated. Click it to expand it. See [Flight strips](/flight-planner/parametres/bandes).
 - **FLIGHT**, **SENSOR**, **GEOMETRY**: three tabs that group the settings of the task.
   - **FLIGHT**: altitude mode, altitude, GSD and speed. See [Altitude, GSD and speed](/flight-planner/parametres/onglet-vol).
-  - **SENSOR**: sensor, gimbal pitch and trigger. See [Choose the sensor](/flight-planner/parametres/onglet-capteur).
+  - **SENSOR**: sensor, collection, gimbal pitch, trigger and capture in turns. For a drone with a built-in camera (DJI Mavic 3E for example), the **Sensor** field is a list of the drone's cameras (**Wide**, **Zoom x7**…), already filled in. See [Choose the sensor](/flight-planner/parametres/onglet-capteur).
   - **GEOMETRY**: overlap and orientation. See [Overlap and orientation](/flight-planner/parametres/onglet-geometrie).
 
+When nothing is selected, the panel explains why: **No flights** (create a flight from the top bar) or **No active flight** (select a flight). **Draw or import an area.** appears when the flight has no task yet.
+
 <Frame caption="Tasks panel, SENSOR tab">
-  <img src="/images/flight-planner/onglet-capteur.png" alt="Tasks panel on the SENSOR tab with the fields Sensor, Gimbal pitch, Trigger and Capture in turns" />
+  <img src="/images/flight-planner/onglet-capteur.png" alt="Tasks panel on the SENSOR tab with the Sensor, Collection, Gimbal pitch, Trigger, Min interval and Capture in turns fields" />
 </Frame>
 
-## 4. The drawing toolbar
+## 4. The drawing tools
 
-The vertical bar on the left edge of the map groups the drawing tools. Hover over an icon to see its name. From top to bottom:
+The vertical bar on the left edge of the map groups the drawing tools. Hover an icon to see its name. From top to bottom:
 
-1. **Takeoff point**
-2. **Place a waypoint**
-3. **Draw area**
-4. **Draw corridor**
-5. **Draw obstruction**
-6. **Manual multi-flight split**
+| Tool | What it is for |
+|---|---|
+| **Hand: move around without drawing (Esc)** | Turns off the current tool so you can navigate the map without drawing anything. |
+| **Takeoff point** | Places the takeoff point. |
+| **Place a waypoint** | Places a waypoint (drones). |
+| **Draw area** | Draws a polygon to cover. |
+| **Draw corridor** | Draws a line with a width to cover. |
+| **Segment / flight line** | Airplanes and helicopters only, in place of **Place a waypoint** (it sits under **Draw corridor**). |
+| **Draw obstruction** | Draws an obstacle to avoid. |
+| **Manual multi-flight split** | Cuts an area into several flights. |
+
+Turning on a tool turns off the previous one. The tools are grayed out while there is no flight (**Create or select a flight to draw**) or while the flight has no aircraft (**Choose an aircraft for this flight before placing elements**). See [Draw tasks](/flight-planner/missions/taches) and [Split an area](/flight-planner/missions/decoupe).
 
 <Frame caption="Tooltip of the Draw area tool">
   <img src="/images/flight-planner/barre-outils-dessin.png" alt="Vertical drawing toolbar with the Draw area tooltip" />
 </Frame>
 
-Activating a tool deactivates the previous one. See [Draw tasks](/flight-planner/missions/taches) and [Split an area](/flight-planner/missions/decoupe).
-
-{/* CAPTURE À FAIRE : manual multi-flight split window (Flight / Element) */}
+Several tools have a keyboard shortcut. See [Keyboard and mouse shortcuts](/flight-planner/demarrage/raccourcis).
 
 ## 5. The measurement tools
 
-At the top right of the map, four tools let you measure directly on the map: **Distance**, **Area**, **Altitude** and **Elevation profile**. Hover over an icon to see its name. See [Measure on the map](/flight-planner/carte/mesures).
+On the right edge of the map, a rail offers measurement tools. Hover an icon to show its name:
 
-## 6. The basemap and quality control
+- **Search for a place**: centers the map on a town or on coordinates.
+- **Distance**: measures a distance.
+- **Area**: measures an area.
+- **Altitude**: gives the terrain altitude at the point you target.
+- **Elevation profile**: draws the profile of the terrain and of the flight plan.
 
-On the right of the map, two buttons open panels:
+These tools are unavailable during a simulation. See [Measure on the map](/flight-planner/carte/mesures).
 
-- **Basemap**: chooses the background (**Satellite**, **Map** or **Topo**) and shows or hides the layers (**Flight lines**, **Obstructions**, **Airports**, **GCP**, **Aeronautical**). See [Basemaps and layers](/flight-planner/carte/fonds-et-couches).
-- **Quality control** (QC): opens the quality control panel. See [Quality control (QC)](/flight-planner/qualite/controle-qualite).
+## 6. The right-hand panels: map and quality control
 
-<Frame caption="Basemap panel">
-  <img src="/images/flight-planner/panneau-couches.png" alt="Basemap panel with Satellite, Map, Topo and the list of layers" />
+Next to this rail, two buttons open panels:
+
+- **Map / Sources**: a column of icons on the left of the panel switches between sections: **Basemap** (**Satellite**, **Map**, **Topo**), **Terrain**, **Layers** and **Offline area**. Each layer (**Flight lines**, **Obstructions**, **Airports**, **GCP**, **Aeronautical**) has an eye to show or hide it and an opacity slider. **Add a source** adds a custom basemap. See [Basemap and layers](/flight-planner/carte/fonds-et-couches).
+- **Quality control**: opens the **QC** panel. Check the box at the top of the panel to turn on the quality map, then click **Compute**. See [Quality control (QC)](/flight-planner/qualite/controle-qualite).
+
+<Frame caption="Map / Sources panel">
+  <img src="/images/flight-planner/panneau-couches.png" alt="Map / Sources panel open on Basemap, with Satellite, Map, Topo, the list of layers and the Add a source button" />
 </Frame>
 
 <Frame caption="QC panel">
-  <img src="/images/flight-planner/panneau-qc.png" alt="QC panel with the fields Flight/Task, Criterion, Thresholds and Opacity" />
+  <img src="/images/flight-planner/panneau-qc.png" alt="Computed QC panel: Flight or Task scale, GSD criterion selected, resolution, threshold histogram and classes, quality map on the area" />
 </Frame>
 
-## 7. The compass and the Duration / Distance box
+## 7. The compass and the Duration / Distance card
 
-- **Compass**: at the bottom right of the map, it shows north.
-- **Duration / Distance**: box to the left of the compass. It shows the duration and distance of the flight plan once the strips have been calculated.
+- **Compass**: at the bottom right of the map, it shows north. Click it to put north back at the top and the view back to vertical.
+- **Duration / Distance**: card to the left of the compass. It shows the duration and the distance of the flight plan once the strips are calculated.
 
-<Frame caption="Calculated strips and the Duration / Distance box">
-  <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Calculated strips over the area, Duration and Distance box at the bottom right, collapsed STRIPS list, CAPTEUR tab open" />
+<Frame caption="Strips calculated and Duration / Distance card">
+  <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Strips calculated on the area, Duration and Distance card near the compass, collapsed STRIPS list, SENSOR tab open" />
 </Frame>
 
 ## 8. The status bar
 
-The bar at the very bottom of the screen always shows:
+The bar at the very bottom of the screen shows the following, depending on the mouse position on the map and on the window width:
 
-- **Zoom**: the zoom level of the map.
-- **View**: the extent visible on the screen.
-- **UTM**: the zone and coordinate system.
-- **Lat** and **Lon**: latitude and longitude.
-- **AMSL** and **HAE**: altitudes.
-- **Area**: the area of the zone.
+| Value | What it shows | Displayed |
+|---|---|---|
+| **Zoom** | Zoom level of the map. | Wide window |
+| **View** | Height of the camera above the ground. | Wide window |
+| **UTM** | UTM zone and EPSG code of the point you target, for example "32N (EPSG:32632)". | Wide window |
+| **Lat** and **Lon** | Latitude and longitude under the mouse. | Medium or wide window |
+| **AMSL** | Terrain altitude above sea level. | Always |
+| **HAE** | Terrain altitude relative to the ellipsoid ("GPS" height). | Always |
+| **Area** | Area of the zone. | When an area exists |
+| **Duration** and **Distance** | Duration and length of the flight plan. | When the plan is calculated |
 
-## Moving around the map with the mouse
+An unknown value shows "—". When the window is narrow, the app hides **Zoom**, **View** and **UTM** first, then **Lat** and **Lon**.
 
-- **Mouse wheel**: zoom in and out.
-- **Hold the left button and drag** on an empty area: moves the map.
+## 9. Navigating the map
+
+With the mouse:
+
+| Gesture | Effect |
+|---|---|
+| **Wheel** | Zooms in and out. |
+| **Hold left click and drag** | Rotates the view around the point you are looking at. |
+| **Hold right click and drag** | Moves the map. |
+| **Hold middle click and drag** | Tilts the view. |
+| **Click the compass** | Puts north back at the top, with a vertical view. |
+
+On a laptop trackpad, the app detects the trackpad: dragging with two fingers moves the map, and **Ctrl** + scroll zooms.
 
 ## See also
 
 - [Your first mission in 10 minutes](/flight-planner/demarrage/premiere-mission)
+- [Keyboard and mouse shortcuts](/flight-planner/demarrage/raccourcis)
 - [The dashboard](/flight-planner/missions/tableau-de-bord)
 - [Organize flights](/flight-planner/missions/vols)
-- [Basemaps and layers](/flight-planner/carte/fonds-et-couches)
+- [Basemap and layers](/flight-planner/carte/fonds-et-couches)

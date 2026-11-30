@@ -4,50 +4,56 @@ description: "Plan aerial survey missions for photogrammetry and LiDAR, for dron
 icon: "plane"
 ---
 
-Helix Flight Planner is the desktop software for preparing an aerial survey mission. You draw the area to cover, choose the sensor and the flight settings, and the software calculates the flight strips. You then check the planned quality and export the plan to your aircraft.
+Helix Flight Planner is the desktop software for preparing an aerial survey mission. You draw the area to cover, choose the aircraft and the sensor, and the software calculates the flight strips. You then check the expected quality and export the plan to your aircraft.
 
-It is built for operators, pilots and project managers who run surveys in **photogrammetry** or **LiDAR**, with a **drone**, an **airplane** or a **helicopter**.
+It is made for operators, pilots and project managers who run **photogrammetry** or **LiDAR** surveys with a **drone**, an **airplane** or a **helicopter**.
 
-<Frame caption="A mission with its area, its calculated flight strips and the Duration / Distance box">
-  <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Mission corte-lot3 with the flight strips calculated over the area" />
+<Frame caption="A mission with its area, its calculated flight strips and the Duration / Distance card">
+  <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Mission with the flight strips calculated on the area" />
 </Frame>
 
-## The typical workflow in 5 steps
+## The typical workflow in 6 steps
 
 <Steps>
   <Step title="Create a mission">
-    Click **+ New mission**, enter a name, then optionally set the place. See [Create a mission](/flight-planner/missions/creer-une-mission).
+    On the dashboard, click **+ New mission**, enter a name, then optionally enter the place. See [Create a mission](/flight-planner/missions/creer-une-mission).
+  </Step>
+  <Step title="Add a flight">
+    Click **+ FLIGHT**, name the flight and choose the aircraft. See [Organize flights](/flight-planner/missions/vols).
   </Step>
   <Step title="Draw the tasks">
-    In a flight, draw the area to cover with the **Draw area** tool, or add a corridor, a waypoint or an obstruction. See [Draw the tasks](/flight-planner/missions/taches).
+    In the flight, draw the area to cover with the **Draw area** tool, or add a corridor, a waypoint or an obstruction. See [Draw tasks](/flight-planner/missions/taches).
   </Step>
   <Step title="Set the sensor and the parameters">
-    In the **Tasks** panel, set the altitude, the GSD and the speed (**FLIGHT** tab), the sensor (**SENSOR** tab) and the overlap (**GEOMETRY** tab). The strips update. See [Altitude, GSD and speed](/flight-planner/parametres/onglet-vol).
+    In the **Tasks** panel, check or choose the sensor (**SENSOR** tab), then set the altitude, the GSD and the speed (**FLIGHT** tab) and the overlap (**GEOMETRY** tab). The strips update. See [Altitude, GSD and speed](/flight-planner/parametres/onglet-vol).
   </Step>
   <Step title="Check with quality control">
-    Open the **QC** panel to check the GSD and the thresholds for the mission. See [Quality control (QC)](/flight-planner/qualite/controle-qualite).
+    Open the **QC** panel (**Quality control** button, to the right of the map), run the calculation and check the GSD against the thresholds. See [Quality control (QC)](/flight-planner/qualite/controle-qualite).
   </Step>
   <Step title="Export to the aircraft">
-    Click **Export** and choose the flight plan format, or send it to **DJI Pilot**. See [Export the flight plan](/flight-planner/import-export/exporter).
+    Click **Export** and choose **Flight plan** (a .helix, KML or WPML file) or **Send to DJI Pilot**. See [Export the flight plan](/flight-planner/import-export/exporter).
   </Step>
 </Steps>
 
+To follow this workflow step by step with screenshots, see [Your first mission in 10 minutes](/flight-planner/demarrage/premiere-mission).
+
 ```mermaid
 flowchart LR
-  A[Create the mission] --> B[Draw the tasks]
-  B --> C[Set sensor and parameters]
-  C --> D[Check with QC]
-  D --> E[Export to the aircraft]
+  A[Create the mission] --> B[Add a flight]
+  B --> C[Draw the tasks]
+  C --> D[Set sensor and parameters]
+  D --> E[Check with QC]
+  E --> F[Export to the aircraft]
 ```
 
 ## Explore the documentation
 
 <CardGroup cols={2}>
   <Card title="Getting started" icon="rocket" href="/flight-planner/demarrage/premiere-mission">
-    Sign in, your first mission in 10 minutes and a tour of the interface.
+    Sign-in, your first mission in 10 minutes, a tour of the interface and keyboard shortcuts.
   </Card>
   <Card title="Missions" icon="map" href="/flight-planner/missions/tableau-de-bord">
-    Dashboard, creating a mission, flights, tasks and splitting an area.
+    Dashboard, mission creation, flights, tasks and area splitting.
   </Card>
   <Card title="Flight parameters" icon="sliders" href="/flight-planner/parametres/bandes">
     Altitude, GSD, speed, sensor, overlap and flight strips.
@@ -62,10 +68,10 @@ flowchart LR
     Import data, export the flight plan and work with DJI.
   </Card>
   <Card title="Catalogs" icon="book" href="/flight-planner/catalogues/capteurs-et-appareils">
-    Sensors and aircraft available in the software.
+    The sensors and aircraft available in the software.
   </Card>
-  <Card title="Help" icon="circle-question" href="/flight-planner/aide/faq">
-    Frequently asked questions, troubleshooting and glossary.
+  <Card title="Settings and help" icon="circle-question" href="/flight-planner/reglages">
+    Language, units, appearance, cache, performance, frequently asked questions and glossary.
   </Card>
 </CardGroup>
 
@@ -73,5 +79,7 @@ flowchart LR
 
 - [Sign in](/flight-planner/demarrage/connexion)
 - [Your first mission in 10 minutes](/flight-planner/demarrage/premiere-mission)
-- [Discover the interface](/flight-planner/demarrage/interface)
+- [A tour of the interface](/flight-planner/demarrage/interface)
+- [Keyboard and mouse shortcuts](/flight-planner/demarrage/raccourcis)
+- [Settings](/flight-planner/reglages)
 - [Frequently asked questions and troubleshooting](/flight-planner/aide/faq)

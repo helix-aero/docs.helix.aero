@@ -1,89 +1,172 @@
 ---
 title: "Organiser les vols"
-description: "Ajouter, renommer, masquer, dupliquer et supprimer les vols d'une mission, et régler les paramètres de chaque vol."
+description: "Ajouter un vol et choisir son appareil, renommer, masquer, réordonner, dupliquer et supprimer les vols d'une mission, et régler les paramètres de chaque vol."
 icon: plane
 ---
 
-Une mission regroupe un ou plusieurs **vols**. Chaque vol porte ses propres tâches (zones, corridors, points) et ses propres paramètres d'appareil. Cette page explique comment gérer les vols depuis la barre du haut de la mission.
+Une mission regroupe un ou plusieurs **vols**. Un vol correspond à une sortie de l'appareil : il a son propre appareil, son point de décollage et ses tâches (zones, corridors, waypoints). Cette page explique comment gérer les vols depuis la barre du haut.
 
-<Frame caption="Une mission ouverte : l'onglet du vol, le bouton + VOL et le panneau Tâches">
-  <img src="/images/flight-planner/mission-vue-generale.png" alt="Mission ouverte avec l'onglet de vol corte-lot3, le bouton + VOL et le panneau Tâches" />
+<Frame caption="Une mission ouverte : les onglets de vol, le bouton + VOL et le panneau Tâches">
+  <img src="/images/flight-planner/mission-vue-generale.png" alt="Mission ouverte avec un onglet de vol, le bouton + VOL et le panneau Tâches" />
 </Frame>
 
 ## Les onglets de vol
 
-Les vols apparaissent sous forme d'onglets dans la barre du haut, sous le logo **HELIX**. Chaque onglet porte un numéro et une couleur, et affiche le nom du vol. Le vol actif est celui dont l'onglet est sélectionné : c'est sur lui que s'affichent le panneau **Tâches** et les tâches dessinées sur la carte.
+Les vols apparaissent sous forme d'onglets dans la barre du haut, à droite du nom de la mission. Chaque onglet affiche une icône d'appareil, le nom du vol, un œil et une pastille numérotée de couleur au-dessus à gauche. Sur la carte, le vol actif est tracé en vert et les autres vols prennent leur propre couleur (bleu, violet…).
 
-Pour changer de vol actif, cliquez sur son onglet.
+Le **vol actif** est celui dont l'onglet est encadré en vert : le panneau **Tâches** montre ses tâches, et les outils de dessin ajoutent les nouvelles tâches à ce vol.
+
+| Geste | Effet |
+|---|---|
+| Clic sur un onglet | Rend ce vol actif. |
+| Double-clic sur un onglet | Rend le vol actif et centre la carte sur lui. |
+| **Ctrl + clic** ou **Maj + clic** | Ajoute des vols à la sélection, sans changer le vol actif. Utile pour supprimer ou copier plusieurs vols. |
+| Glisser un onglet | Change l'ordre des vols. |
+| Glisser une tâche du panneau **Tâches** sur un onglet | Déplace la tâche dans ce vol. |
+
+Quand les onglets ne tiennent pas dans la barre, un chevron apparaît à droite (infobulle **Afficher tous les vols**). Il ouvre la liste des autres vols, avec une recherche **Rechercher un vol…** et un tri **ID** ou **Nom**.
 
 ## Ajouter un vol
 
 <Steps>
   <Step title="Cliquer sur + VOL">
-    Le bouton **+ VOL** est placé juste après le dernier onglet. Son infobulle indique **Ajouter un vol**.
+    Le bouton **+ VOL** suit le dernier onglet (infobulle **Ajouter un vol**). La fenêtre **Configurer le vol** s'ouvre.
   </Step>
-  <Step title="Dessiner dans le nouveau vol">
-    Le nouveau vol devient actif. Dessinez ensuite vos tâches : elles seront rattachées à ce vol.
+  <Step title="Nommer le vol">
+    Le champ **Nom du vol** propose « Vol 1 », « Vol 2 »… selon le nombre de vols. Modifiez-le si besoin.
+  </Step>
+  <Step title="Choisir l'appareil">
+    Cliquez sur **Choisir un appareil…** et sélectionnez l'appareil (voir [Choisir l'appareil](#choisir-lappareil)). Le dernier appareil utilisé dans la mission est proposé d'office.
+  </Step>
+  <Step title="Compléter selon l'appareil">
+    - **Drone** : rien d'autre à saisir. Le capteur se choisit ensuite sur chaque tâche.
+    - **Avion** : choisissez aussi le **Capteur**. En avion, le capteur appartient au vol, pas à la tâche.
+    - **Avion** et **hélicoptère** : vérifiez **Vario montée max** et **Vario descente max** (voir [Montée et descente](#montée-et-descente-avion-et-hélicoptère)).
+  </Step>
+  <Step title="Valider">
+    Cliquez sur **Valider**. Le vol est créé et devient actif. Tant que l'appareil (et le capteur, en avion) manque, **Valider** reste grisé et un message indique ce qu'il faut sélectionner.
   </Step>
 </Steps>
 
+<Frame caption="Fenêtre Configurer le vol">
+  <img src="/images/flight-planner/configurer-le-vol.png" alt="Fenêtre Configurer le vol avec Nom du vol, Appareil et les boutons Annuler et Valider" />
+</Frame>
+
+<Note>
+**Annuler** ferme la fenêtre sans créer de vol.
+</Note>
+
 <Tip>
-Dans une même mission, chaque vol peut avoir ses propres tâches et son propre appareil. Pour découper une zone en plusieurs vols, voir [Découper une zone](/fr/flight-planner/missions/decoupe).
+Sans vol, ou sans appareil choisi pour le vol, les outils de dessin restent grisés. L'infobulle l'indique : **Créez ou sélectionnez un vol pour dessiner**, ou **Choisissez un appareil pour ce vol avant de poser des éléments**.
 </Tip>
 
 ## Renommer un vol
 
-Double-cliquez sur le nom de l'onglet. L'infobulle affiche **Double-clic pour renommer**. Saisissez le nouveau nom.
+Faites un clic droit sur l'onglet, puis choisissez **Renommer**. Vous pouvez aussi appuyer sur **F2** pour renommer le vol actif. Saisissez le nouveau nom dans l'onglet, puis appuyez sur **Entrée**.
 
 ## Masquer et afficher un vol
 
-L'icône en forme d'œil à droite du nom de l'onglet masque ou affiche le vol sur la carte. Le vol reste dans la mission ; seul son affichage sur la carte change.
+L'icône en forme d'œil, à droite du nom, masque ou affiche le vol sur la carte (infobulles **Masquer ce vol** et **Afficher ce vol**). Le vol reste dans la mission ; seul son affichage change. Le nom d'un vol masqué apparaît en grisé.
 
-Pour agir sur tous les vols d'un coup, les infobulles correspondantes sont **Masquer tous les vols** et **Afficher tous les vols**.
-
-{/* CAPTURE À FAIRE : barre du haut avec un vol masqué (œil barré) et l'infobulle « Masquer ce vol » */}
+<Frame caption="Un vol masqué : œil barré et nom grisé">
+  <img src="/images/flight-planner/vol-masque.png" alt="Barre du haut avec un onglet de vol masqué, œil barré, et l'infobulle Afficher ce vol" />
+</Frame>
 
 ## Menu d'un vol
 
-Faites un clic droit sur l'onglet d'un vol pour ouvrir son menu. Il propose :
+Faites un clic droit sur l'onglet d'un vol pour ouvrir son menu :
 
 | Entrée du menu | Effet |
 |---|---|
-| **Paramètres du vol…** | Ouvre la fenêtre des paramètres du vol (voir plus bas). |
-| **Dupliquer le vol** | Duplique le vol. |
-| **Coller les attributs du vol…** | Reprend les attributs d'un autre vol sur celui-ci, après confirmation. |
-| **Supprimer le vol** | Supprime le vol et ses tâches. Si plusieurs vols sont sélectionnés, l'entrée indique leur nombre (par exemple **Supprimer 2 vols**). |
+| **Paramètres du vol…** | Ouvre la fenêtre **Paramètres du vol** (voir plus bas). |
+| **Renommer** | Passe le nom de l'onglet en saisie. |
+| **Dupliquer le vol** | Crée une copie du vol et de ses tâches, nommée « nom - Copie ». |
+| **Coller les attributs du vol…** | Reprend des réglages d'un vol copié (voir plus bas). Grisé tant qu'aucun vol n'a été copié. |
+| **Supprimer le vol** | Supprime le vol, ses tâches et sa trajectoire, après confirmation. Si plusieurs vols sont sélectionnés, l'entrée indique leur nombre, par exemple **Supprimer 2 vols**. |
+
+<Frame caption="Menu d'un vol (clic droit sur l'onglet)">
+  <img src="/images/flight-planner/menu-vol.png" alt="Menu contextuel d'un onglet de vol : Paramètres du vol, Renommer, Dupliquer le vol, Coller les attributs du vol, Supprimer le vol" />
+</Frame>
 
 <Warning>
-**Supprimer le vol** retire le vol et les tâches qu'il contient. Vérifiez l'onglet avant de supprimer, et masquez le vol plutôt que de le supprimer si vous pensez en avoir encore besoin.
+La fenêtre de confirmation l'indique : **Ce vol, ses tâches et sa trajectoire seront supprimés. Action irréversible.** Masquez plutôt le vol si vous pensez en avoir encore besoin.
 </Warning>
 
-{/* CAPTURE À FAIRE : clic droit sur un onglet de vol, menu ouvert */}
+### Copier les réglages d'un vol vers un autre
 
-### Coller les attributs d'un vol
+<Steps>
+  <Step title="Copier le vol source">
+    Cliquez sur l'onglet du vol source, puis appuyez sur **Ctrl + C**.
+  </Step>
+  <Step title="Ouvrir le collage">
+    Faites un clic droit sur l'onglet du vol cible, puis choisissez **Coller les attributs du vol…**.
+  </Step>
+  <Step title="Choisir ce qui est copié">
+    La fenêtre **Coller les attributs du vol** affiche « Copier les attributs de … vers … ». Cochez ce que vous voulez reprendre. Seules les cases utiles au vol cible sont proposées :
 
-Faites un clic droit sur l'onglet du vol à régler, puis choisissez **Coller les attributs du vol…**. La fenêtre affiche un résumé « Copier les attributs de … vers … » avec le nom du vol source et du vol cible : vérifiez-le avant de valider.
-
-{/* CAPTURE À FAIRE : fenêtre « Coller les attributs du vol » avec le résumé source vers cible */}
+    - **Appareil**
+    - **Paramètres de transit** (décollage)
+    - **Retour au point de départ**
+    - **Capteur** (vols avion)
+    - **Paramètres de montée / descente** (avion et hélicoptère)
+  </Step>
+  <Step title="Valider">
+    Cliquez sur **Valider**. Si un réglage ne peut pas être collé, une notification explique pourquoi (par exemple **Le vol copié n'a pas d'appareil**).
+  </Step>
+</Steps>
 
 ## Paramètres du vol
 
-La fenêtre **Paramètres du vol** regroupe les réglages propres au vol. Ouvrez-la avec **Paramètres du vol…** dans le menu du vol.
+La fenêtre **Paramètres du vol** regroupe les réglages communs à tout le vol. Ouvrez-la avec **Paramètres du vol…** dans le menu du vol. Les champs proposés dépendent de l'appareil.
 
-<Frame caption="Fenêtre Paramètres du vol">
-  <img src="/images/flight-planner/parametres-du-vol.png" alt="Fenêtre Paramètres du vol avec Appareil, Vitesse de démarrage, Offset d'altitude, Imposer, Télémètre et Anticipation du virage" />
+<Frame caption="Fenêtre Paramètres du vol (drone non DJI)">
+  <img src="/images/flight-planner/parametres-du-vol.png" alt="Fenêtre Paramètres du vol pour un drone non DJI (ArduCopter) : Appareil, Vitesse de démarrage, Offset d'altitude, Imposer, Garde au sol, Télémètre" />
 </Frame>
 
-| Champ | Ce qu'il faut savoir |
-|---|---|
-| **APPAREIL** (obligatoire) | Cliquez sur le champ **Choisir un appareil…** pour ouvrir le catalogue. Voir ci-dessous. |
-| **Vitesse de démarrage** | Valeur en m/s (3.0 par défaut dans la capture). |
-| **Offset d’altitude** | Valeur en mètres (0.0 dans la capture). |
-| **Imposer** | Case à cocher. Tant qu'elle n'est pas cochée, le champ à droite est grisé. Le texte sous la case indique : « Désactivé : le preset RTH de la télécommande DJI de l'opérateur est conservé. » |
-| **Télémètre (suivi de terrain temps réel)** | Case à cocher. Elle affiche **Non disponible sur cet appareil** si l'appareil choisi ne la supporte pas. |
-| **Anticipation du virage** | Valeur en mètres (20.0 dans la capture). |
+### Tous les appareils
 
-Les boutons **Annuler** et **Valider** ferment la fenêtre. **Valider** n'est actif qu'une fois l'appareil renseigné.
+| Champ | Ce qu'il fait | Par défaut |
+|---|---|---|
+| **Appareil** (obligatoire) | L'appareil du vol. Cliquez sur le champ pour ouvrir **Choisir un appareil**. | Celui choisi à la création du vol |
+| **Capteur** (avion seulement, obligatoire) | Le capteur embarqué, commun à tout le vol. | — |
+
+### Drone et hélicoptère
+
+| Champ | Ce qu'il fait | Par défaut |
+|---|---|---|
+| **Vitesse de démarrage** | Vitesse de l'appareil entre le décollage et la première tâche. L'unité suit vos [préférences](/fr/flight-planner/reglages). | 3 m/s |
+| **Offset d'altitude** | Décalage de hauteur appliqué au point de décollage. Non proposé sur un drone DJI. | 0 m |
+| **Imposer** + altitude | Retour automatique (RTH) : cochez pour imposer l'altitude de retour saisie à droite. Décoché, le texte rappelle : « Désactivé : le preset RTH de la télécommande DJI de l'opérateur est conservé. » Non proposé sur un drone DJI. | Décoché, 70 m |
+| **Garde au sol** (drone seulement) | Hauteur minimale au-dessus du relief sur le trajet entre le décollage et le premier point. En dessous, une collision est signalée. | 50 m |
+| **Télémètre (suivi de terrain temps réel)** | L'appareil suit le relief en vol grâce à son télémètre, sur **tout** le vol. Une confirmation **Télémètre sur tout le vol ?** s'affiche : toutes les tâches passent en mode Télémètre, avec une hauteur bornée. Affiche **Non disponible sur cet appareil** si l'appareil n'en a pas. | Décoché |
+
+### Drone DJI : réglages supplémentaires
+
+Pour un drone DJI, la fenêtre remplace **Offset d'altitude** et **Imposer** par les réglages repris par la télécommande :
+
+<Frame caption="Fenêtre Paramètres du vol (drone DJI)">
+  <img src="/images/flight-planner/parametres-du-vol-dji.png" alt="Fenêtre Paramètres du vol pour un DJI Matrice 4E : Mode de décollage, Vitesse de démarrage, Fin de mission, En cas de perte de signal, Garde au sol, Télémètre" />
+</Frame>
+
+| Champ | Options | Par défaut |
+|---|---|---|
+| **Mode de décollage** | **Montée directe** ou **Sécurisé**. En **Sécurisé**, le drone monte d'abord à l'**Altitude sécurisée** avant de rejoindre la mission. | **Montée directe** |
+| **Altitude sécurisée** | Hauteur de montée initiale, en mode **Sécurisé** seulement. | 20 m |
+| **Fin de mission** | Ce que fait le drone après la dernière tâche : **RTH** (retour au point de départ), **Retour au 1er point**, **Quitter la tâche**, **Atterrir**. | **Quitter la tâche** |
+| **En cas de perte de signal** | **RTH** ou **Continuer** la mission. | **RTH** |
+
+### Montée et descente (avion et hélicoptère)
+
+La section **Vario (suivi de terrain)** règle les taux de montée et de descente utilisés pour suivre le relief :
+
+| Champ | Ce qu'il fait | Par défaut |
+|---|---|---|
+| **Vario montée max** | Taux de montée maximal. | Valeur de l'appareil dans le catalogue |
+| **Vario descente max** | Taux de descente maximal. | Valeur de l'appareil dans le catalogue |
+
+Les flèches ▴ ▾ ajustent la valeur. Cliquez sur l'unité pour passer de **ft/min** (par défaut) à **m/s**.
+
+Cliquez sur **Valider** pour appliquer, ou **Annuler** pour fermer sans rien changer.
 
 ### Choisir l'appareil
 
@@ -94,22 +177,23 @@ Cliquez sur le champ **Choisir un appareil…** pour ouvrir **Choisir un apparei
 </Frame>
 
 - Tapez dans **Rechercher un appareil…** pour filtrer la liste.
-- Les filtres **Tous**, **Avion**, **Hélico** et **Drone** restreignent la liste au type d'appareil, avec le nombre d'appareils de chaque type.
-- Chaque ligne indique le type, la vitesse de croisière et la durée de vol.
-- Cliquez sur l'étoile à droite d'un appareil pour l'ajouter à vos favoris.
-- **Annuler** ferme la fenêtre sans rien changer.
+- Les filtres **Tous**, **Avion**, **Hélico** et **Drone** restreignent la liste au type d'appareil. Un filtre sans appareil n'est pas affiché.
+- Chaque ligne indique le type (par exemple **Drone · Multicoptère**), l'indicatif s'il est renseigné, la vitesse de croisière et l'autonomie.
+- Un appareil marqué **Non inclus dans votre abonnement** ne peut pas être choisi.
+- L'étoile à droite d'un appareil l'ajoute à vos favoris.
 
-<Note>
-L'appareil se règle aussi depuis le catalogue **Appareils** du tableau de bord. Voir [Le tableau de bord](/fr/flight-planner/missions/tableau-de-bord).
-</Note>
+### Changer d'appareil
+
+Certaines tâches ne conviennent qu'à certains appareils : le **segment** est réservé à l'avion, le **waypoint** au drone et à l'hélicoptère. Si vous changez l'appareil d'un vol qui contient de telles tâches, la fenêtre **Tâches incompatibles** les liste : « Ces tâches seront supprimées si vous changez d'aéronef. » Confirmez ou annulez.
 
 ## Réglages propres à la tâche, pas au vol
 
-Les paramètres de mode d'altitude, d'altitude, de GSD, de vitesse et de virage se règlent dans le panneau **Tâches**, par tâche, et non dans la fenêtre **Paramètres du vol**. Voir [Altitude, GSD et vitesse](/fr/flight-planner/parametres/onglet-vol).
+Le mode d'altitude, l'altitude, le GSD, la vitesse, les recouvrements et le virage se règlent par tâche, dans le panneau **Tâches**. Voir [Altitude, GSD et vitesse](/fr/flight-planner/parametres/onglet-vol).
 
 ## Voir aussi
 
 - [Créer une mission](/fr/flight-planner/missions/creer-une-mission)
 - [Dessiner les tâches](/fr/flight-planner/missions/taches)
+- [Découper une zone en plusieurs vols](/fr/flight-planner/missions/decoupe)
 - [Altitude, GSD et vitesse](/fr/flight-planner/parametres/onglet-vol)
 - [Choisir le capteur](/fr/flight-planner/parametres/onglet-capteur)

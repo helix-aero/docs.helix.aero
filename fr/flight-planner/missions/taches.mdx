@@ -1,14 +1,27 @@
 ---
 title: "Dessiner les tâches"
-description: "Dessiner les tâches d'un vol sur la carte : zone, corridor, obstruction, waypoint et point de décollage."
+description: "Dessiner sur la carte les tâches d'un vol (zone, corridor, segment, waypoint, point de décollage) et les obstructions, puis les modifier, les grouper et les organiser."
 icon: "draw-polygon"
 ---
 
-Un vol contient des **tâches** : la zone à couvrir, un corridor, une obstruction à éviter, un waypoint ou le point de décollage. Vous les dessinez directement sur la carte avec la barre d'outils verticale, à gauche de la carte. Le calcul des bandes de vol part ensuite de ces tâches.
+Un vol contient des **tâches** : ce que l'appareil doit faire pendant ce vol. Vous les dessinez directement sur la carte avec la barre d'outils verticale, à gauche. Le plan de vol se calcule ensuite tout seul à partir de ces tâches (voir [Calculer le plan de vol](/fr/flight-planner/missions/calcul-du-plan)).
+
+## Les types de tâches
+
+| Type | Nom par défaut | Ce que c'est | Appareils |
+|---|---|---|---|
+| **Zone** | AOI | Un polygone à couvrir par des bandes de vol parallèles. AOI signifie « zone d'intérêt ». | Tous |
+| **Corridor** | Corr. | Une ligne (route, rivière, ligne électrique) à couvrir sur une largeur donnée. | Tous |
+| **Segment** | Seg. | Une ligne de vol simple, survolée en un ou plusieurs passages. | Avion |
+| **Waypoint** | WP | Un point de passage isolé. | Drone, hélicoptère |
+| **Point de décollage** | Décollage | Le point de départ du vol. Un seul par vol. | Tous |
+| **Wayline** | WL | Une trajectoire figée, obtenue en convertissant une zone, un corridor ou un segment déjà calculé (voir plus bas). | Tous |
+
+Les **obstructions** ne sont pas des tâches : ce sont des zones que la trajectoire doit éviter (voir [Dessiner une obstruction](#dessiner-une-obstruction)).
 
 ## Avant de dessiner
 
-Sélectionnez ou créez un vol depuis la barre du haut (**+ VOL**). Sans vol sélectionné, les outils de dessin ne répondent pas et l'interface affiche le message « Créez ou sélectionnez un vol pour dessiner ».
+Il faut un **vol actif avec un appareil**. Sans vol, ou sans appareil, les outils sont grisés et le panneau **Tâches** affiche **Aucun vol** ou **Aucun vol actif**. Créez un vol avec **+ VOL** dans la barre du haut (voir [Organiser les vols](/fr/flight-planner/missions/vols)).
 
 <Frame caption="Barre d'outils verticale, avec l'infobulle « Dessiner une zone »">
   <img src="/images/flight-planner/barre-outils-dessin.png" alt="Barre d'outils verticale de dessin, infobulle Dessiner une zone" />
@@ -18,14 +31,35 @@ Sélectionnez ou créez un vol depuis la barre du haut (**+ VOL**). Sans vol sé
 
 De haut en bas, la barre contient :
 
-| Outil | Ce qu'il fait |
+| Outil (infobulle) | Ce qu'il fait | Raccourci |
+|---|---|---|
+| **Main : se déplacer sans tracer (Échap)** | Aucun outil : vous déplacez la carte sans rien tracer. Outil actif par défaut. | **Échap** |
+| **Point de décollage** | Drone et hélicoptère : place le point de décollage. Avion : ouvre le choix des aéroports. | — |
+| **Poser un waypoint** | Place des points de passage (drone et hélicoptère seulement). | **W** |
+| **Dessiner une zone** | Trace un polygone à couvrir. | — |
+| **Dessiner corridor** | Trace une ligne qui devient un corridor. | — |
+| **Segment / ligne de vol** | Trace une ligne de vol (avion seulement, à la place du waypoint). | — |
+| **Dessiner obstruction** | Trace une zone à éviter. | **O** |
+| **Découpe multi-vol manuelle** | Coupe une zone en plusieurs morceaux. Voir [Découper une zone](/fr/flight-planner/missions/decoupe). | **S** |
+
+Choisir un outil abandonne le tracé en cours de l'outil précédent. Pendant la simulation du vol, les outils sont indisponibles.
+
+## Tracer une forme : les gestes
+
+Ces gestes valent pour la zone, le corridor, le segment et l'obstruction.
+
+| Geste | Effet |
 |---|---|
-| **Point de décollage** | Place le point de décollage de l'aéronef. |
-| **Poser un waypoint** | Place un point de passage sur la carte. |
-| **Dessiner une zone** | Trace un polygone : la zone à couvrir par les bandes de vol. |
-| **Dessiner corridor** | Trace une ligne qui devient un corridor à survoler. |
-| **Dessiner obstruction** | Trace une zone à éviter (bâtiment, relief, espace interdit). |
-| **Découpe multi-vol manuelle** | Découpe la zone entre plusieurs vols. Voir [Découper une zone](/fr/flight-planner/missions/decoupe). |
+| Clic | Pose un sommet. |
+| Glisser | Déplace la carte, sans poser de sommet. |
+| Double-clic | Termine la forme. |
+| Clic sur le premier ou le dernier sommet | Termine la forme. |
+| **Entrée** | Termine la forme. |
+| **Retour arrière** ou clic droit | Retire le dernier sommet. Un clic droit sans sommet posé quitte l'outil. |
+| **Maj** maintenue pendant le clic | Aimante le sommet sur le contour d'une autre zone ou d'une obstruction. |
+| **Échap** | Abandonne le tracé et revient à l'outil Main. |
+
+Une zone et une obstruction demandent au moins **3 sommets** ; un corridor et un segment au moins **2**.
 
 ## Dessiner une zone
 
@@ -34,75 +68,183 @@ De haut en bas, la barre contient :
     Cliquez sur **Dessiner une zone** dans la barre verticale.
   </Step>
   <Step title="Poser les sommets">
-    Cliquez sur la carte, un clic par sommet. Une zone demande au moins trois sommets.
+    Cliquez sur la carte, un clic par sommet.
   </Step>
   <Step title="Fermer la forme">
-    Pour terminer, faites un double-clic. Le contour se ferme et la tâche apparaît dans la liste **Tâches**.
+    Double-cliquez, cliquez sur le premier sommet ou appuyez sur **Entrée**. La zone apparaît dans le panneau **Tâches** sous forme d'une icône numérotée (son nom par défaut est **AOI**), et l'outil se désactive.
   </Step>
 </Steps>
 
 <Note>
-Le contour ne doit pas se croiser lui-même. Si c'est le cas, l'interface signale un « polygone papillon » : déplacez ou retirez un sommet.
+Le contour ne doit pas se croiser lui-même. Sinon, la fermeture est refusée avec le message « Le contour se croise (polygone papillon). Déplacez ou retirez un sommet. »
 </Note>
 
-Une fois la zone dessinée, les bandes de vol se calculent et s'affichent sur la carte.
+Une fois la zone dessinée, et si un capteur est choisi, les bandes de vol se calculent et s'affichent sur la carte.
 
 <Frame caption="Une zone dessinée sur la carte, avec le panneau Tâches à gauche">
-  <img src="/images/flight-planner/mission-vue-generale.png" alt="Zone dessinée sur la carte, panneau Tâches onglet VOL" />
+  <img src="/images/flight-planner/mission-vue-generale.png" alt="Zone couverte de bandes vertes sur la carte, panneau Tâches ouvert sur l'onglet VOL" />
 </Frame>
+
+<Tip>
+Une nouvelle tâche reprend les réglages de la tâche active (altitude, vitesse, capteur…). Sélectionnez d'abord la tâche dont vous voulez reprendre les réglages.
+</Tip>
 
 ## Dessiner un corridor
 
-Cliquez sur **Dessiner corridor**, puis tracez la ligne sur la carte. La tâche apparaît dans la liste **Tâches** avec l'icône de corridor. Un vol peut contenir plusieurs tâches, par exemple une zone et un corridor.
+<Steps>
+  <Step title="Choisir l'outil">
+    Cliquez sur **Dessiner corridor**.
+  </Step>
+  <Step title="Tracer l'axe">
+    Cliquez pour poser les points de l'axe du corridor, dans l'ordre.
+  </Step>
+  <Step title="Terminer">
+    Double-cliquez, cliquez sur le dernier point ou appuyez sur **Entrée**. Le corridor apparaît dans le panneau **Tâches**, à la suite de la zone (son nom par défaut est **Corr.**).
+  </Step>
+</Steps>
+
+Un nouveau corridor fait **200 m** de large (100 m de chaque côté de l'axe). Ajustez la largeur dans l'onglet **GÉOMÉTRIE** (voir [Bandes et géométrie](/fr/flight-planner/parametres/onglet-geometrie)).
 
 <Frame caption="Un vol avec deux tâches : une zone et un corridor">
-  <img src="/images/flight-planner/dessin-corridor.png" alt="Vol avec une zone et un corridor dans la liste Tâches" />
+  <img src="/images/flight-planner/dessin-corridor.png" alt="Vol avec une zone et un corridor calculés sur la carte, et leurs deux icônes numérotées dans le panneau Tâches" />
 </Frame>
+
+## Dessiner un segment (avion)
+
+Dans un vol avion, l'outil **Segment / ligne de vol** remplace **Poser un waypoint**. Tracez la ligne comme un corridor (au moins 2 points), puis terminez par un double-clic ou **Entrée**. Le segment apparaît sous le nom **Seg.**
+
+## Poser des waypoints
+
+Cliquez sur **Poser un waypoint** (ou touche **W**), puis cliquez sur la carte à chaque point voulu. L'outil reste actif : chaque clic ajoute un waypoint (**WP**). Appuyez sur **Échap** pour arrêter.
+
+## Placer le point de décollage
+
+**Drone et hélicoptère** : cliquez sur **Point de décollage**, puis sur la carte. Le point s'appelle **Décollage**, et son altitude est lue sur le relief. Un vol n'a qu'un point de décollage : en poser un nouveau remplace l'ancien.
+
+**Avion** : l'outil ouvre la fenêtre **Aéroports décollage / atterrissage**. Les bandes s'alignent sur le cap décollage → atterrissage.
+
+<Steps>
+  <Step title="Choisir l'aéroport de décollage">
+    Dans **Aéroport de décollage**, tapez un code OACI ou un nom (par exemple « LFKB, Bastia… »), puis choisissez l'aéroport.
+  </Step>
+  <Step title="Choisir l'aéroport d'atterrissage">
+    Cochez **Atterrissage identique au décollage** pour un vol aller-retour (décoché par défaut). Sinon, choisissez l'**Aéroport d'atterrissage**.
+  </Step>
+  <Step title="Confirmer">
+    Cliquez sur **Confirmer**.
+  </Step>
+</Steps>
 
 ## Dessiner une obstruction
 
-Cliquez sur **Dessiner obstruction**, puis tracez la zone à éviter. Une fenêtre **Nouvelle obstruction** s'ouvre :
+Une obstruction est une zone que la trajectoire doit éviter : bâtiment, pylône, zone interdite.
 
-- **Nom** (obligatoire) : le nom de l'obstruction.
-- **Marge (m)** : la distance de sécurité autour de l'obstruction. La valeur par défaut est 1.
-- **Hauteur (m)** : la hauteur de l'obstruction. Laissez le champ vide pour indiquer une **zone à ne pas survoler**.
+<Steps>
+  <Step title="Tracer le contour">
+    Cliquez sur **Dessiner obstruction** (ou touche **O**), puis tracez le contour comme une zone (au moins 3 sommets).
+  </Step>
+  <Step title="Renseigner l'obstruction">
+    À la fermeture, la fenêtre **Nouvelle obstruction** s'ouvre. Remplissez les champs (voir le tableau).
+  </Step>
+  <Step title="Valider">
+    Cliquez sur **Valider** pour créer l'obstruction, ou sur **Annuler** pour l'abandonner.
+  </Step>
+</Steps>
 
-Cliquez sur **Valider** pour créer l'obstruction, ou sur **Annuler** pour l'abandonner.
+| Champ | Ce qu'il fait | Par défaut |
+|---|---|---|
+| **Nom** (obligatoire) | Le nom de l'obstruction. | « Obstruction 1 », « Obstruction 2 »… |
+| **Marge (m)** | Distance de sécurité ajoutée autour du contour. | 1 m |
+| **Hauteur (m) — vide : zone à ne pas survoler** | Hauteur de l'obstacle, en mètres entiers de 1 à 1000. Vide ou 0 : la zone ne doit pas être survolée du tout. | Vide |
 
 <Frame caption="Fenêtre Nouvelle obstruction">
   <img src="/images/flight-planner/nouvelle-obstruction.png" alt="Fenêtre Nouvelle obstruction avec Nom, Marge et Hauteur" />
 </Frame>
 
-## Poser un waypoint et le point de décollage
-
-- **Poser un waypoint** : cliquez sur l'outil, puis sur la carte à l'endroit voulu.
-- **Point de décollage** : cliquez sur l'outil, puis sur la carte à l'endroit du décollage.
-
-## Terminer, annuler, modifier
-
-- **Terminer** une zone : double-clic sur la carte.
-- **Annuler** un tracé en cours : clic droit sur la carte.
-- **Changer de forme** : une zone terminée se modifie en déplaçant ses sommets jaunes. Les petits points gris au milieu de chaque côté servent à ajouter un sommet sur ce côté.
-
-{/* CAPTURE À FAIRE : zone sélectionnée avec ses sommets et ses points intermédiaires, en gros plan */}
-
-## Sélectionner une tâche
-
-Les tâches d'un vol s'affichent dans le panneau **Tâches**, en haut à gauche de la carte. Chaque tâche a un numéro et une icône. Cliquez sur une tâche dans la liste pour la sélectionner. Ses paramètres s'affichent alors dans les onglets **VOL**, **CAPTEUR** et **GÉOMÉTRIE**.
-
-## Menu contextuel d'une tâche
-
-Un clic droit sur une tâche ouvre un menu. Les entrées visibles incluent **Copier**, **Couper**, **Coller**, **Grouper**, **Dégrouper**, **Activer**, **Désactiver** et **Supprimer**. Certaines entrées n'apparaissent que pour certains types de tâches, par exemple **Restaurer le corridor** ou **Restaurer la zone**.
-
-{/* CAPTURE À FAIRE : menu contextuel (clic droit) ouvert sur une tâche de la liste */}
+Pour modifier ou supprimer une obstruction, faites un clic droit dessus sur la carte : **Modifier** rouvre la fenêtre (titre **Modifier l'obstruction**), **Supprimer l'obstruction** la retire après confirmation.
 
 <Warning>
-La suppression d'une tâche est définitive, et la trajectoire qui en dépend est supprimée avec elle. Vérifiez la sélection avant de confirmer.
+Si une trajectoire traverse une obstruction, ou si le point de décollage est dedans, l'export du vol est refusé et un message nomme l'obstruction en cause.
 </Warning>
+
+## Modifier une forme
+
+Sélectionnez la tâche, puis agissez sur la carte :
+
+| Geste | Effet |
+|---|---|
+| Glisser un sommet | Déplace ce sommet. |
+| Glisser le point au milieu d'un côté | Ajoute un sommet sur ce côté. |
+| **Alt** + glisser | Déplace toute la forme. |
+| Clic droit sur un sommet | **Supprimer le sommet** (impossible sous 3 sommets pour une zone, 2 pour une ligne). |
+| Clic droit sur le point de décollage | **Supprimer le décollage**. |
+| Clic droit sur un waypoint | **Supprimer le waypoint**. |
+
+{/* CAPTURE : zone sélectionnée avec ses sommets et ses points de milieu de côté, en gros plan */}
+<Frame caption="Zone sélectionnée : sommets et points de milieu de côté">
+  <img src="/images/flight-planner/zone-edition-sommets.png" alt="Gros plan d'une zone sélectionnée, avec ses sommets et les points au milieu de chaque côté" />
+</Frame>
+
+## Le panneau Tâches
+
+Les tâches du vol actif s'affichent en haut du panneau **Tâches**, de gauche à droite, sous forme d'icônes (polygone pour une zone, tracé pour un corridor…) surmontées de leur numéro d'ordre. Le nom de la tâche n'y est pas écrit. Le point de décollage est toujours en tête. Sans tâche, la ligne affiche **Aucune tâche**.
+
+| Geste | Effet |
+|---|---|
+| Clic | Sélectionne la tâche. Ses réglages s'affichent dans les onglets **VOL**, **CAPTEUR** et **GÉOMÉTRIE**. |
+| Double-clic | Sélectionne la tâche et centre la carte sur elle. |
+| **Ctrl + clic** / **Maj + clic** | Sélectionne plusieurs tâches. |
+| Glisser | Change l'ordre des tâches. Déposée sur l'onglet d'un autre vol, la tâche change de vol. |
+
+Une tâche désactivée apparaît en grisé.
+
+## Menu d'une tâche
+
+Faites un clic droit sur une tâche dans le panneau, ou sur sa forme sur la carte :
+
+| Entrée | Effet | Quand |
+|---|---|---|
+| **Grouper** / **Dégrouper** | Réunit les tâches sélectionnées dans un groupe (« Groupe 1 »…), repliable dans la liste. | Toujours |
+| **Copier** / **Couper** | Met la tâche (ou la sélection) dans le presse-papiers. | Toujours |
+| **Coller** | Colle une copie (nommée « nom (copie) ») après la tâche. | Après une copie |
+| **Coller les attributs…** | Reprend des réglages de la tâche copiée : vous cochez ce qui est repris (**Couverture**, **Trajectoire**…), ou **Tout décocher**. | Après une copie, sur une autre tâche |
+| **Exporter la configuration** | Enregistre les réglages de la tâche dans un fichier JSON, réutilisable lors d'un [import groupé](/fr/flight-planner/import-export/import-groupe). | Zone, corridor, waypoint |
+| **Convertir en wayline** | Fige la trajectoire calculée en waypoints modifiables à la main. Elle ne se recalcule plus. | Zone, corridor ou segment déjà calculé |
+| **Découper en vols…** | Ouvre la découpe multi-vol automatique. Voir [Découper une zone](/fr/flight-planner/missions/decoupe). | Zone, corridor ou segment déjà calculé |
+| **Restaurer la zone** / **Restaurer le corridor** | Redonne à une wayline sa forme d'origine, avec ses réglages. Les modifications faites sur la wayline sont écrasées, après confirmation. | Wayline issue d'une conversion |
+| **Activer** / **Désactiver** | Une tâche désactivée reste dans la liste mais n'est pas exportée. | Toujours |
+| **Supprimer** | Supprime la tâche et sa trajectoire, après confirmation. | Toujours |
+
+Sur le point de décollage, le menu ne propose que **Supprimer le décollage**.
+
+<Frame caption="Menu contextuel d'une tâche">
+  <img src="/images/flight-planner/menu-tache.png" alt="Menu contextuel d'une zone : Grouper, Copier, Couper, Exporter la configuration, Convertir en wayline, Découper en vols, Désactiver, Supprimer" />
+</Frame>
+
+## Raccourcis clavier
+
+Ils fonctionnent quand aucun champ de saisie n'a le focus.
+
+| Touche | Effet |
+|---|---|
+| **Suppr** | Supprime la sélection (tâches ou vols), sans confirmation. |
+| **D** | Active ou désactive la tâche sélectionnée. |
+| **W** / **O** / **S** | Outils waypoint / obstruction / découpe. |
+| **Ctrl + C** / **Ctrl + X** / **Ctrl + V** | Copier / couper / coller. |
+| **Alt + V** | Coller les attributs. |
+| **Ctrl + A** | Sélectionner toutes les tâches du vol. |
+| **Ctrl + D** | Dupliquer la sélection. |
+| **Ctrl + G** | Grouper ou dégrouper. |
+| **F2** | Renommer le vol actif. |
+| **Ctrl + Z** | Annuler la dernière modification. |
+| **Ctrl + Maj + Z** ou **Ctrl + Y** | Rétablir. |
+
+Sur Mac, **Cmd** remplace **Ctrl**.
 
 ## Voir aussi
 
-- [Créer une mission](/fr/flight-planner/missions/creer-une-mission)
 - [Organiser les vols](/fr/flight-planner/missions/vols)
+- [Calculer le plan de vol](/fr/flight-planner/missions/calcul-du-plan)
 - [Découper une zone](/fr/flight-planner/missions/decoupe)
 - [Altitude, GSD et vitesse (onglet VOL)](/fr/flight-planner/parametres/onglet-vol)
+- [Importer des données](/fr/flight-planner/import-export/importer)

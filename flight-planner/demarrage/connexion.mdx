@@ -1,66 +1,144 @@
 ---
 title: "Sign in"
-description: "Open Helix Flight Planner, sign in with your Helix Aero account, and understand the license, the online status, and signing out."
+description: "Open Helix Flight Planner, sign in with your Helix Aero account, and understand the license, the sync status and updates."
 icon: "plane"
 ---
 
-Flight Planner asks for a **Helix Aero** account when it starts. Once you are signed in, you can create and sync your missions.
+Flight Planner asks for a **Helix Aero** account when it starts. Once you are signed in, you can create your missions, calculate them and sync them with your account.
 
-## Open the application
+## First launch
 
-1. Launch **Helix Flight Planner**.
-2. The **Sign in** screen appears.
-3. Enter your **Email address**, then your **Password**.
-4. Click **Sign in**.
+The very first time you start the app, a **Welcome to AERO Flight Planner** screen appears.
 
-<Frame caption="Sign in screen">
-  <img src="/images/flight-planner/login.png" alt="Helix Flight Planner Sign in screen with the Email address and Password fields, the Remember me checkbox, and the Sign in button" />
+1. In the **Language** field, choose **Français** or **English**. French is the default.
+2. Click **Get started**.
+
+You can change the language later in **Settings → Preferences**. See [Settings](/flight-planner/reglages).
+
+<Frame caption="Welcome screen at first launch">
+  <img src="/images/flight-planner/accueil-premier-lancement.png" alt="Welcome to AERO Flight Planner screen with the language choice and the Get started button" />
 </Frame>
 
-## The fields on the Sign in screen
+## Sign in
 
-| Element | Role |
-|---|---|
-| **Email address** | The address of your Helix Aero account. |
-| **Password** | The password for this account. Click the eye icon to show or hide it (**Show password** / **Hide password**). |
-| **Remember me** | Checkbox, checked by default. |
-| **Sign in** | Starts the sign-in. |
+<Steps>
+  <Step title="Open the Sign in screen">
+    Start **Helix Flight Planner**. The sign-in screen appears, with the message "Use your Helix Aero account." and the reminder "The Helix sign-in page opens in your browser: saved password, Google or Apple."
+  </Step>
+  <Step title="Choose whether to stay signed in (optional)">
+    The **Remember me** box is checked by default. Uncheck it if you do not want the app to keep your session.
+  </Step>
+  <Step title="Click Sign in">
+    Your browser opens on the Helix sign-in page. You do not type your password in the app: you do it on that page, with your password, Google or Apple.
+  </Step>
+  <Step title="Finish in the browser">
+    The app shows "Finish signing in in your browser. Helix signs in on its own afterwards." Once the sign-in is confirmed on the page, go back to the app. It opens on the dashboard.
+  </Step>
+</Steps>
+
+<Frame caption="Sign in screen">
+  <img src="/images/flight-planner/login.png" alt="Helix Flight Planner sign-in screen with the help text, the Remember me box and the Sign in button" />
+</Frame>
+
+| Item | What it does | Default |
+|---|---|---|
+| **Remember me** | Keeps your session open from one launch to the next. | Checked |
+| **Sign in** | Opens the sign-in page in your browser. | — |
+| **Reopen the sign-in page** | Replaces **Sign in** while the app is waiting. Reopens the page if you closed it. | — |
+| **Cancel** | Abandons the sign-in in progress. | — |
 
 <Note>
-By signing in, you agree to the Helix terms of use.
+By signing in, you accept the Helix terms of use.
 </Note>
+
+### If the sign-in does not finish
+
+| Message | What to do |
+|---|---|
+| **Sign-in was cancelled in the browser.** | Click **Sign in** again. |
+| **The sign-in expired. Click “Sign in” again.** | Start again. The page must be confirmed within the time allowed. |
+| **Unable to prepare the sign-in on this computer. Try again.** | Click **Sign in** again. |
+| **Unable to reach the server.** or **Server unreachable. Check your connection, then try again.** | Check your internet access, then try again. |
+| **Your session has expired. Sign in again.** | Sign in as usual. |
+| **Sign-in failed. Try again.** | Try again. If it keeps happening, contact support. |
+
+### Two-step verification
+
+If your account requires two-step verification, the app can show the **Two-step verification** screen. Enter the 6-digit code from your authenticator app (or a recovery code) in **Verification code**, then click **Verify**. The **Back to sign in** link goes back to the previous screen. After too many failed attempts, sign in again to get a new verification.
+
+### New terms to accept
+
+When new terms of use come into effect, the **New terms to accept** screen appears. Click **Open the portal**, accept them, then come back and click **I have accepted**.
 
 ## License required
 
-An account is not enough: you need an **active license** to plan missions. If the account has no valid license, the application shows **License required** and offers **Manage my license**.
+An account is not enough: you need an **active license** to plan. If your account has no valid license (none, or an expired one), the app stays on the sign-in screen and shows, above the **Remember me** box: "License not validated for this machine. Check that your account has an active license, then try again."
 
-You can check the license type and its status in **Settings → License**. See [Settings](/flight-planner/reglages).
+<Frame caption="Sign in screen: license not validated">
+  <img src="/images/flight-planner/licence-requise.png" alt="Sign in screen with the message License not validated for this machine, the Remember me box and the Sign in button" />
+</Frame>
+
+Check your license on the Helix portal or with your administrator, then click **Sign in** again.
+
+Other messages you may see when signing in:
+
+- **Seat limit reached. No machine seat available**: your license is already used on the maximum number of computers. Free a seat from the portal or contact your administrator.
 
 <Warning>
-To activate a new computer, sign in online at least once. The machine is registered on your license at that time.
+To activate a new computer, sign in the first time with an internet connection. Without internet, the app shows: "Internet connection required to activate this machine."
 </Warning>
 
-## Online or offline
+### Work without internet
 
-At the top right of the window, an indicator shows the connection status:
+Once your computer is activated, the app stays usable offline for 7 days after the last license check. After that, you must sign in again. If the app shows **Not signed in: sign in to compute a flight.**, your session is closed: sign in again.
 
-- **Online**: the application is connected to your Helix Aero account.
-- **Offline**: the connection is lost. Your changes are queued, and the message shows how many there are (**Offline — n operation(s) queued**).
+## Check the sync status
 
-Next to it, the sync icon shows whether your missions are synced.
+At the top right of the window (on the dashboard and inside a mission), a small cloud shows the sync status of your missions with your account:
 
-{/* CAPTURE À FAIRE : zone en haut à droite de la fenêtre avec les indicateurs En ligne / Hors ligne et l'icône de synchronisation */}
+| Label | What it means |
+|---|---|
+| **Connecting…** | The app is connecting. |
+| **Syncing…** | Your missions are being sent or retrieved. |
+| **Synced** | Everything is up to date. |
+| **Not synced** | No sync has succeeded yet since the app started. |
+| **Offline** | The connection is down. Your changes stay on the computer and will be sent when the connection returns. |
+| **Sync error** | The last sync failed. Check your connection and wait. |
+
+<Frame caption="Inside a mission: bell (here with a notification), sync indicator and gear">
+  <img src="/images/flight-planner/barre-du-haut.png" alt="Top right of the window with the bell and its badge, the Synced indicator and the Settings gear" />
+</Frame>
+
+The colored dot next to the cloud is green when everything is up to date, the alert color when there is an error, and gray otherwise.
+
+## Update the app
+
+The app checks for a new version on its own. When there is one, an **Update available** banner appears, with the version number.
+
+<Steps>
+  <Step title="Click Install">
+    The app downloads the update (**Downloading…**).
+  </Step>
+  <Step title="Let it restart">
+    The app restarts automatically to finish the installation.
+  </Step>
+</Steps>
+
+- **Later** postpones the installation. When the number of postponements is limited, the button shows how many are left, for example **Later (2 left)**.
+- The **Mandatory update** banner can no longer be postponed: "You have postponed this update the allowed number of times." Install it to continue. If a mandatory update has been waiting for more than 7 days, you must be connected to the internet to install it.
+- If the download fails, the button becomes **Retry**.
+- If the app shows "This version of Helix is no longer accepted by the sync server", syncing is paused until you update. Offline planning stays available.
+
+You can also start the check yourself in **Settings → Updates**. An active license is required. See [Settings](/flight-planner/reglages#updates).
 
 ## Sign out
 
-1. Open **Settings**, then the **Account** tab.
-2. Click **Sign out**.
-
-See [Settings](/flight-planner/reglages) for details on each tab.
+1. Open **Settings** (the gear at the top right), then the **Account** section.
+2. Click **Sign out**. The app goes straight back to the sign-in screen, without asking for confirmation.
 
 ## See also
 
 - [Your first mission in 10 minutes](/flight-planner/demarrage/premiere-mission)
-- [Discover the interface](/flight-planner/demarrage/interface)
+- [A tour of the interface](/flight-planner/demarrage/interface)
 - [Settings](/flight-planner/reglages)
 - [Frequently asked questions and troubleshooting](/flight-planner/aide/faq)
