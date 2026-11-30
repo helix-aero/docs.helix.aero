@@ -1,65 +1,180 @@
 ---
 title: "Altitude, GSD et vitesse (onglet VOL)"
-description: "Régler le mode d'altitude, l'altitude, le GSD, la vitesse, le virage et le cap du drone dans l'onglet VOL du panneau Tâches."
+description: "Régler le mode d'altitude, l'altitude, le GSD, la vitesse, le virage et le cap dans l'onglet VOL du panneau Tâches."
 icon: plane
 ---
 
-L'onglet **VOL** du panneau **Tâches** règle la façon dont l'appareil suit le terrain, à quelle hauteur il vole, à quelle vitesse et comment il tourne. Ces réglages s'appliquent à la tâche sélectionnée, dans le vol en cours.
+L'onglet **VOL** du panneau **Tâches** règle comment l'appareil suit le terrain, à quelle hauteur il vole, à quelle vitesse et comment il tourne. Les réglages s'appliquent à la tâche sélectionnée.
 
-<Frame caption="Onglet VOL du panneau Tâches, mode AGL">
-  <img src="/images/flight-planner/mission-vue-generale.png" alt="Panneau Tâches, onglet VOL, avec les champs Mode, Altitude, GSD, Tolérance AGL, Vitesse, Virage, Drone yaw et Angle yaw" />
+<Frame caption="Onglet VOL du panneau Tâches, pour une zone survolée par un drone">
+  <img src="/images/flight-planner/onglet-vol.png" alt="Panneau Tâches, onglet VOL pour une zone DJI Matrice 4E : Mode AGL, Altitude 100 m, GSD 2,7 cm, Tolérance AGL 5 m, Vitesse 5 m/s, Virage Stop & turn, Drone yaw Trajectoire, Angle yaw 0" />
 </Frame>
+
+## Ouvrir l'onglet
+
+<Steps>
+  <Step title="Sélectionner la tâche">
+    Ouvrez la mission et choisissez le vol dans la barre du haut. Cliquez sur la tâche, sur la carte ou dans la liste **Tâches**.
+  </Step>
+  <Step title="Afficher l'onglet VOL">
+    En haut du panneau, cliquez sur **VOL** (à gauche de **CAPTEUR** et **GÉOMÉTRIE**). L'application se souvient de l'onglet choisi quand vous passez d'une tâche à l'autre.
+  </Step>
+  <Step title="Saisir une valeur">
+    Cliquez dans un champ, tapez la valeur, puis appuyez sur **Entrée** ou cliquez ailleurs. Les bandes se recalculent seules.
+  </Step>
+</Steps>
+
+<Tip>
+Une nouvelle tâche reprend les réglages de la tâche sélectionnée au moment où vous la dessinez. Réglez une première tâche, puis dessinez les suivantes : elles auront les mêmes valeurs.
+</Tip>
+
+## Valeurs par défaut
+
+Ces valeurs s'appliquent à la première tâche d'un vol.
+
+| Champ | Ce qu'il fait | Par défaut |
+|---|---|---|
+| **Mode** | Référence de l'altitude (voir plus bas) | **AGL** |
+| **Altitude** | Hauteur de vol demandée | **100 m** (drone), **3000 m** (avion) |
+| **GSD** | Taille au sol d'un pixel de l'image | **4,0 cm** (recalculé selon le capteur et l'altitude) |
+| **Tolérance AGL** | Écart de hauteur toléré pour simplifier le tracé | **5 m** |
+| **Vitesse** | Vitesse de vol sur la tâche | **5 m/s** (drone) |
+| **Virage** | Façon de tourner en bout de bande (drone) | **Stop & turn** |
+| **Leading lines** | Façon d'aborder chaque bande (avion) | **Ligne d'approche**, **Longueur** 150 m |
+| **Drone yaw** | Référence du cap du drone | **Trajectoire** |
+| **Angle yaw** | Angle du cap à partir de cette référence | **0°** |
 
 ## Mode d'altitude
 
-Le champ **Mode** détermine la référence de l'altitude de vol. Trois choix sont proposés :
+Le champ **Mode** dit par rapport à quoi l'altitude est comptée. Cliquez sur le bouton du mode voulu.
 
-| Mode | Ce que cela veut dire |
-|---|---|
-| **AMSL** | L'altitude est mesurée au-dessus du niveau de la mer. L'appareil garde la même altitude absolue, même si le sol monte ou descend. |
-| **AGL** | L'altitude est une hauteur fixe au-dessus du sol. L'appareil garde la même distance au sol. |
-| **IAGL** | L'appareil suit le relief du terrain en permanence, à la hauteur demandée. |
+### Pour un drone : AMSL, AGL, IAGL
 
-<Tip>
-Pour un vol en terrain plat, **AMSL** ou **AGL** suffisent. Pour un relief marqué, choisissez **IAGL** : l'appareil reste à hauteur constante au-dessus du sol, même dans les vallées et sur les crêtes.
-</Tip>
+| Mode | Ce que cela veut dire | Quand l'utiliser |
+|---|---|---|
+| **AMSL** | Altitude au-dessus du niveau de la mer. L'appareil garde la même altitude absolue, même si le sol monte ou descend. | Terrain plat, ou quand une altitude absolue est imposée. |
+| **AGL** | Hauteur au-dessus du sol. Chaque point du tracé est placé exactement à la hauteur demandée au-dessus du terrain. | Relief modéré, quand vous voulez un suivi exact du terrain. |
+| **IAGL** | Suivi du relief « intelligent ». L'appareil reste à la distance demandée du terrain le plus proche (y compris des pentes et des crêtes à côté de lui), avec un profil lissé et des montées et descentes limitées aux capacités de l'appareil. | Relief marqué : vallées, falaises, crêtes. |
 
-Le mode **AGL** est réservé aux drones. Pour un avion, utilisez **IAGL** (suivi du relief) ou **AMSL** (altitude constante).
+<Warning>
+En **AMSL**, vérifiez que l'altitude reste au-dessus du relief. Sinon, le message **Altitude trop basse** s'affiche : « La consigne AMSL passe sous le relief de la zone. Augmentez l'altitude. »
+</Warning>
+
+### Pour un avion : AMSL, FGL, IAGL
+
+Pour un avion, le mode **AGL** n'existe pas. Le champ **Mode** propose **AMSL**, **FGL** et **IAGL**.
+
+- **FGL** : l'altitude saisie est une hauteur au-dessus d'un niveau de terrain de référence de la zone. Deux réglages apparaissent :
+  - **Référence** : **MIN** (point le plus bas de la zone), **MOYEN** (niveau moyen) ou **MAX** (point le plus haut). Par défaut : **MOYEN**.
+  - **Lier les bandes** : coché, toutes les bandes volent à la même altitude. Décoché, chaque bande calcule sa propre altitude d'après le terrain qu'elle survole. Par défaut : coché.
+- **IAGL** : l'avion suit le relief. Le réglage **Suivi terrain** apparaît :
+  - **LISSE** : profil plus doux, avec une marge sur les capacités de montée et de descente. Par défaut.
+  - **RÉACTIF** : l'avion utilise toute sa capacité de montée et de descente pour coller davantage au relief.
+
+<Note>
+Selon votre abonnement, le bouton **IAGL** d'un avion peut porter un cadenas (bulle **Expérimental, verrouillé**). Un clic dessus explique comment débloquer la fonction.
+</Note>
+
+### Vol au télémètre
+
+Si le **Télémètre** est activé dans la fenêtre **Paramètres du vol**, il s'applique à tout le vol : le champ **Mode** n'affiche plus que **Télémètre** pour chaque tâche. Pour revenir aux autres modes, désactivez-le dans **Paramètres du vol**.
 
 ## Altitude et GSD
 
-Les champs **Altitude** (en mètres) et **GSD** (en centimètres) sont liés : modifier l'un met automatiquement à jour l'autre.
+Le **GSD** (*Ground Sample Distance*) est la taille au sol d'un pixel de la photo. Un GSD de **4,0 cm** veut dire qu'un pixel couvre 4 cm sur le terrain. Plus le GSD est petit, plus l'image est détaillée, et plus l'appareil doit voler bas.
 
-- **Altitude** : la hauteur de vol demandée, dans le mode choisi.
-- **GSD** : le GSD (*Ground Sample Distance*) est la taille au sol d'un pixel de l'image. Par exemple, un GSD de **4,0 cm** signifie qu'un pixel de la photo couvre 4 cm sur le terrain. Plus le GSD est petit, plus l'image est détaillée, et plus l'appareil doit voler bas.
+Les champs **Altitude** et **GSD** sont liés (un trait les relie dans le panneau) : ils dépendent l'un de l'autre à travers le capteur choisi.
 
-Pour obtenir un GSD précis, saisissez-le dans **GSD** : **Altitude** se recalcule. Pour voler à une hauteur précise, saisissez-la dans **Altitude** : le **GSD** se recalcule.
+<Steps>
+  <Step title="Choisir ce que vous imposez">
+    Vous visez une qualité d'image ? Saisissez le **GSD**. Vous devez respecter une hauteur ? Saisissez l'**Altitude**.
+  </Step>
+  <Step title="Valider">
+    Appuyez sur **Entrée**. En **AGL** et **IAGL**, l'autre champ se recalcule à partir du capteur (par exemple, un GSD de 3,0 cm fait passer l'altitude de 100 à 112 m avec la caméra grand-angle du DJI Matrice 4E).
+  </Step>
+  <Step title="Vérifier">
+    Regardez le résultat sur la carte et dans l'encart **Durée** / **Distance**.
+  </Step>
+</Steps>
 
-Le GSD dépend aussi du capteur choisi. Si le GSD vous semble incohérent, vérifiez l'onglet **CAPTEUR**.
+- En **AMSL**, saisir un **GSD** ne change pas l'altitude : réglez directement l'**Altitude**. Le GSD affiché se recalcule quand vous changez l'altitude.
+- Le GSD dépend du capteur. Sans capteur, il ne peut pas être recalculé : choisissez d'abord le capteur dans l'onglet **CAPTEUR**.
+- Avec un capteur LiDAR, le champ **GSD** n'apparaît pas.
+
+| Champ | Unités possibles | Bornes |
+|---|---|---|
+| **Altitude** | **m** ou **ft** | 0 à 10 000 m |
+| **GSD** | **cm** ou **m** | 0,1 à 50 cm |
+
+Pour changer d'unité, cliquez sur l'unité à droite du champ et choisissez-en une autre. Le choix **m** / **ft** de l'altitude vaut pour toutes les tâches.
+
+### GSD supplémentaires
+
+Selon le capteur, d'autres lignes de GSD apparaissent sous **GSD** :
+
+- **GSD (IR)** et **GSD (photo)** : pour une charge qui enregistre à la fois une caméra thermique et une caméra visible. Vous pouvez saisir le **GSD (photo)** : l'altitude se recalcule.
+- **GSD oblique** : quand la prise de vue **Oblique** est choisie dans l'onglet **CAPTEUR**. C'est le GSD au centre d'une image oblique.
 
 ## Tolérance AGL
 
-Le champ **Tolérance AGL** (en mètres) indique l'écart de hauteur toléré autour de l'altitude demandée. Il s'affiche en mode **AGL** et **IAGL**. Une tolérance faible garde l'appareil très près de la hauteur demandée ; une tolérance plus élevée laisse plus de liberté à l'appareil sur un terrain irrégulier.
+Le champ **Tolérance AGL** n'apparaît qu'en mode **AGL** et **IAGL**. Il fixe l'écart de hauteur accepté pour simplifier le tracé.
+
+- **Faible** (par exemple 1 à 2 m) : l'appareil reste très près de la hauteur demandée, mais le plan contient beaucoup de points de passage.
+- **Plus élevée** : moins de points de passage, mais la hauteur réelle varie davantage autour de la consigne.
+
+Par défaut : **5 m**. Bornes : 0 à 30 m.
 
 ## Vitesse
 
-Le champ **Vitesse** (en m/s) fixe la vitesse de vol sur la tâche. Une vitesse trop élevée peut réduire la netteté des images ; si la vitesse saisie dépasse ce que l'appareil permet, elle est ramenée à sa limite et une notification **Vitesse plafonnée** s'affiche.
+Le champ **Vitesse** fixe la vitesse de vol sur la tâche. Unités : **km/h**, **m/s** ou **kt** (cliquez sur l'unité pour changer). Par défaut, la vitesse d'un drone s'affiche en **m/s** et celle d'un avion en **kt**.
 
-## Virage
+Par défaut : **5 m/s** pour la première tâche d'un drone. La vitesse minimale est de 1 m/s.
 
-Pour un drone, le menu **Virage** propose deux types :
+<Info>
+Si la vitesse est trop élevée, l'application la ramène à une valeur possible et affiche la notification **Vitesse plafonnée**. Deux raisons possibles : la **vitesse max de l'appareil**, ou le couple **recouvrement avant et intervalle de déclenchement** (la caméra ne peut pas prendre les photos assez vite).
+</Info>
 
-- **Fluide** : l'appareil tourne sans s'arrêter aux extrémités des bandes.
-- **Stop & turn** : l'appareil s'arrête à chaque extrémité, puis tourne.
+## Virage (drone)
 
-Pour un avion, ce menu est remplacé par le champ **Approche (avion)**.
+Le menu **Virage** choisit comment le drone passe d'une bande à la suivante :
 
-## Drone yaw et Angle yaw
+| Choix | Ce qu'il fait |
+|---|---|
+| **Stop & turn** | Le drone s'arrête au bout de la bande, tourne, puis repart. Par défaut. |
+| **Fluide** | Le drone enchaîne les bandes sans s'arrêter, en courbe. Pour un drone DJI, ce choix s'appelle **Adaptatif**. |
 
-Ces deux champs règlent l'orientation de l'appareil (le cap) pendant le vol. Ils ne s'affichent que pour un drone.
+## Leading lines (avion)
 
-- **Drone yaw** : choisit la référence du cap. **Trajectoire** : le cap se compte à partir du sens du vol. **Nord** : le cap se compte à partir du nord.
-- **Angle yaw** : l'angle du cap, en degrés (°), à partir de cette référence. Avec **Trajectoire** et un angle de **0**, le drone regarde dans le sens du vol.
+Pour un avion, le menu **Virage** est remplacé par **Leading lines**, qui règle l'arrivée sur chaque bande :
+
+| Choix | Ce qu'il fait | Réglage associé |
+|---|---|---|
+| **Ligne d'approche** | L'avion s'aligne sur une ligne droite avant le début de la bande. Par défaut. | **Longueur** : 150 m par défaut (10 à 2000 m) |
+| **Virage** | L'avion rejoint la bande par un virage. | **Rayon de virage** : 80 m par défaut |
+| **Aucune** | Pas de segment d'approche. | — |
+
+## Drone yaw et Angle yaw (drone)
+
+Ces deux champs règlent le cap du drone, c'est-à-dire la direction vers laquelle il est tourné pendant le vol.
+
+- **Drone yaw** : la référence du cap.
+  - **Trajectoire** : le cap se compte à partir du sens du vol. Par défaut.
+  - **Nord** : le cap se compte à partir du nord.
+- **Angle yaw** : l'angle, en degrés (**°**), à partir de cette référence. Par défaut : **0°**. Avec **Trajectoire** et **0°**, le drone regarde dans le sens du vol.
+
+## Selon le type de tâche
+
+L'onglet **VOL** change selon ce que vous avez sélectionné :
+
+| Tâche | Champs de l'onglet VOL |
+|---|---|
+| Zone (**AOI**), corridor (**Corr.**), segment (**Seg.**) | Tous les champs décrits sur cette page |
+| Waypoint (**WP**) | **Mode** (**AGL** ou **AMSL**), **Altitude**, **Vitesse**, **Virage** |
+| Wayline (**WL**) d'un drone | **Virage** seulement |
+
+## Régler plusieurs tâches à la fois
+
+Dans la liste **Tâches**, cliquez sur une tâche, puis sur d'autres en maintenant **Ctrl** (ou **Maj** pour prendre toute une plage). Le panneau affiche **N tâches** en titre et ne propose que les champs communs : **Mode**, **Altitude**, **Tolérance AGL**, **Vitesse** et **Virage**. Une valeur saisie s'applique à toutes les tâches sélectionnées. Quand les tâches n'ont pas la même valeur, le champ affiche **Mixte**.
 
 ## Voir aussi
 

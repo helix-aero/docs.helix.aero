@@ -1,43 +1,101 @@
 ---
 title: "Questions fréquentes et dépannage"
-description: "Solutions aux situations les plus courantes : pas de bandes affichées, erreur de synchronisation, carte qui ne s'affiche pas, changement de langue ou d'unités, mises à jour, export des diagnostics."
+description: "Solutions aux situations les plus courantes : connexion et licence, pas de bandes affichées, export refusé, erreur de synchronisation, carte vide, fenêtre blanche, travail hors ligne, langue et unités, mises à jour, diagnostics."
 icon: "circle-question"
 ---
 
-Cette page répond aux problèmes les plus fréquents rencontrés dans Helix Flight Planner. Ouvrez la question qui correspond à votre situation. Si rien ne correspond, exportez les diagnostics et envoyez-les au support.
+Cette page répond aux problèmes les plus fréquents dans Helix Flight Planner. Ouvrez la question qui correspond à votre situation. Si rien ne correspond, exportez les diagnostics et envoyez-les au support.
+
+## Connexion et licence
+
+<AccordionGroup>
+
+  <Accordion title="La connexion ne se termine pas">
+    La connexion se fait dans votre navigateur, pas dans l'application.
+
+    1. Cliquez sur **Se connecter** : une page Helix s'ouvre dans votre navigateur. Si elle s'est fermée, cliquez sur **Rouvrir la page de connexion**.
+    2. Connectez-vous sur cette page. L'application poursuit toute seule.
+    3. Si vous voyez **La connexion a expiré**, ou **Connexion annulée dans le navigateur**, cliquez de nouveau sur **Se connecter**.
+    4. Si vous voyez **Impossible de joindre le serveur** ou **Serveur injoignable**, vérifiez votre accès internet.
+
+    Voir [Se connecter](/fr/flight-planner/demarrage/connexion).
+  </Accordion>
+
+  <Accordion title="« Licence non validée pour ce poste » à la connexion">
+    Une licence active est nécessaire pour planifier. Si votre compte n'en a pas, ou si elle a expiré, l'application reste sur l'écran **Connexion** avec le message « Licence non validée pour ce poste. Vérifiez que votre compte dispose d'une licence active, puis réessayez. »
+
+    1. Vérifiez l'état de votre licence sur le portail Helix, ou demandez-le à votre administrateur.
+    2. Une fois la licence active, cliquez de nouveau sur **Se connecter**.
+    3. Si vous êtes déjà connecté, **Réglages → Licence** affiche le **Statut** (**Active** ou **Inactive**).
+
+    <Frame caption="Écran Connexion : licence non validée">
+      <img src="/images/flight-planner/licence-requise.png" alt="Écran Connexion avec le message Licence non validée pour ce poste et le bouton Se connecter" />
+    </Frame>
+
+    Voir [Réglages](/fr/flight-planner/reglages#licence).
+  </Accordion>
+
+  <Accordion title="« Limite de postes atteinte » à la connexion">
+    Votre licence est déjà utilisée sur le nombre maximal d'ordinateurs. Libérez un poste depuis le portail Helix, ou demandez à votre administrateur de le faire, puis reconnectez-vous.
+  </Accordion>
+
+  <Accordion title="Puis-je travailler sans internet ?">
+    Oui, pendant 7 jours après la dernière vérification de votre licence. Pour bien préparer une mission hors ligne :
+
+    - Activez d'abord votre poste en ligne : la première connexion doit se faire avec internet.
+    - Chargez le terrain et le fond de carte de la zone avant de partir. Ils sont conservés dans le cache (voir [Réglages](/fr/flight-planner/reglages#cache-terrain)) et le panneau **Carte / Sources** permet de télécharger une **Zone offline**.
+    - Vos modifications restent sur l'ordinateur et se synchronisent au retour de la connexion. L'indicateur affiche alors **Hors ligne**.
+
+    Un export peut être refusé si le relief d'une zone n'est pas disponible : « relief indisponible sous … : préchargez la zone ou reconnectez-vous ».
+  </Accordion>
+
+</AccordionGroup>
+
+## Calcul et export
 
 <AccordionGroup>
 
   <Accordion title="Aucune bande ne s'affiche sur ma zone">
-    Les bandes de vol sont calculées à partir d'un capteur. Si le vol n'en a pas, rien ne se calcule.
+    Les bandes de vol sont calculées à partir d'un capteur. Si la tâche n'en a pas, l'application affiche « Choisissez un capteur pour calculer les bandes. »
 
     1. Ouvrez le panneau **Tâches**, onglet **CAPTEUR**.
-    2. Dans le champ **Capteur**, cliquez sur **Choisir un capteur…**.
-    3. Sélectionnez un capteur dans la fenêtre **Choisir un capteur**. Vous pouvez filtrer par **Tous**, **Photo** ou **LiDAR**, ou chercher son nom.
-    4. Revenez à l'onglet **VOL** et vérifiez que les bandes apparaissent sur la zone.
+    2. Cliquez sur le champ **Capteur**. Pour un drone à caméra intégrée, c'est une liste des caméras du drone : choisissez-en une.
+    3. Sinon, la fenêtre **Choisir un capteur** s'ouvre : sélectionnez un capteur. Vous pouvez filtrer par type (**Tous**, **Photo**, **LiDAR**…) ou chercher son nom.
 
     <Frame caption="Fenêtre Choisir un capteur">
-      <img src="/images/flight-planner/choix-capteur.png" alt="Fenêtre Choisir un capteur avec la recherche et les filtres Tous, Photo et LiDAR" />
+      <img src="/images/flight-planner/choix-capteur.png" alt="Fenêtre Choisir un capteur avec la recherche, les filtres par type de capteur et la liste des capteurs" />
     </Frame>
 
-    Si le message **Vol avion sans capteur** apparaît, un vol avion doit avoir un capteur pour être calculé. Choisissez-le comme ci-dessus.
+    Pour un avion, le capteur se choisit sur le vol : sans lui, l'alerte **Vol avion sans capteur** apparaît. Ouvrez les **Paramètres du vol** (clic droit sur la pastille du vol) pour le choisir.
+
+    Si le calcul échoue malgré un capteur, lisez le message affiché :
+
+    - **MNT indisponible** : le relief n'est pas chargé sur cette zone. Zoomez sur la zone, puis recalculez.
+    - **Altitude trop basse** : en mode AMSL, l'altitude demandée passe sous le relief de la zone. Augmentez l'altitude.
+    - **Non connecté : connectez-vous pour calculer un vol.** : votre session est fermée. Reconnectez-vous.
 
     Voir aussi : [Choisir le capteur](/fr/flight-planner/parametres/onglet-capteur) et [Les bandes de vol](/fr/flight-planner/parametres/bandes).
   </Accordion>
 
-  <Accordion title="La barre du haut affiche « Erreur sync » ou « Hors ligne »">
-    Ces indications concernent la synchronisation de votre travail avec le compte. Elles ne signifient pas que vous avez perdu quoi que ce soit.
+  <Accordion title="Le bouton EXPORT est grisé, ou l'export est refusé">
+    Le bouton **EXPORT** n'est actif que si au moins un vol a des bandes calculées et aucun problème bloquant. Ouvrez la cloche en haut à droite (un badge rouge indique le nombre d'alertes) : le panneau **Notifications** dit pourquoi. Il s'ouvre aussi tout seul quand un calcul est refusé.
 
-    - **Hors ligne** : la connexion est coupée. Vos modifications restent sur cet ordinateur et seront synchronisées quand la connexion reviendra.
-    - **Erreur sync** : la dernière synchronisation n'a pas abouti. Vérifiez votre connexion internet, puis patientez.
+    | Message | Que faire |
+    |---|---|
+    | **Altitude trop basse** | En mode AMSL, l'altitude demandée passe sous le relief de la zone : le vol n'est pas calculé. Le message indique l'altitude minimale (« Montez à … m au moins »). |
+    | **Plan sous le relief** | Le tracé passe sous le terrain. Relevez l'altitude ou corrigez le tracé. |
+    | **Tracé dans l'obstruction** | Le tracé traverse une obstruction. Modifiez le tracé ou l'obstruction. |
+    | **Retour au décollage sous le relief** | Relevez la hauteur de retour (RTH) ou changez l'action de fin de vol. |
+    | **Zone sans données de relief** | Importez un MNT qui couvre la zone, ou reconnectez-vous pour télécharger le relief. |
+    | **Export refusé : trajectoire à calculer** ou **la recette a changé depuis le calcul** | Recalculez le vol. |
 
-    Tant que l'indication persiste, n'effacez rien.
+    Ces alertes restent affichées tant que le problème n'est pas corrigé. Si le plan présente des problèmes majeurs mais exportables, l'application les liste dans la fenêtre d'export et demande une confirmation.
 
-    <Frame caption="En haut à droite : l'indication Erreur sync, à côté de l'icône Réglages et de l'état En ligne">
-      <img src="/images/flight-planner/reglages-preferences.png" alt="Barre du haut avec les indications Erreur sync et En ligne, à côté de l'icône Réglages" />
+    <Frame caption="Le panneau Notifications explique le problème : ici, l'altitude AMSL du Vol 2 passe sous le relief et le vol n'est pas calculé">
+      <img src="/images/flight-planner/notifications-export-bloque.png" alt="Écran de mission avec le panneau Notifications ouvert sur l'alerte Altitude trop basse, et la cloche avec un badge en haut à droite" />
     </Frame>
 
-    Voir aussi : [Découvrir l'interface](/fr/flight-planner/demarrage/interface).
+    Voir aussi : [Exporter le plan de vol](/fr/flight-planner/import-export/exporter).
   </Accordion>
 
   <Accordion title="Le message « Aucune coupe valide » apparaît">
@@ -51,11 +109,17 @@ Cette page répond aux problèmes les plus fréquents rencontrés dans Helix Fli
     Voir aussi : [Découper une zone](/fr/flight-planner/missions/decoupe).
   </Accordion>
 
+</AccordionGroup>
+
+## Affichage et performance
+
+<AccordionGroup>
+
   <Accordion title="La carte ne s'affiche pas">
     Si la carte reste vide ou affiche le message **La carte n'a pas pu être chargée.**, essayez dans cet ordre :
 
     1. Vérifiez votre connexion internet. Le fond de carte et le terrain se téléchargent depuis le réseau.
-    2. Changez de fond de carte dans le panneau **Fond de carte** (**Satellite**, **Plan** ou **Topo**) pour voir si l'un d'eux s'affiche.
+    2. Ouvrez le panneau **Carte / Sources** et changez de fond de carte pour voir si l'un d'eux s'affiche.
     3. Fermez puis rouvrez la mission.
     4. Si le message **Erreur d'initialisation de la carte.** apparaît au lancement, fermez l'application et relancez-la.
 
@@ -64,47 +128,98 @@ Cette page répond aux problèmes les plus fréquents rencontrés dans Helix Fli
     Voir aussi : [Fonds de carte et couches](/fr/flight-planner/carte/fonds-et-couches).
   </Accordion>
 
-  <Accordion title="Changer la langue ou les unités">
-    1. Cliquez sur l'icône **Réglages** (roue dentée) en haut à droite.
-    2. Ouvrez l'onglet **Préférences**.
-    3. Dans **Langue**, choisissez la langue de l'interface.
-    4. Dans **Unité de distance**, choisissez **MÈTRES** ou **PIEDS**.
-    5. Dans **Unité de vitesse — drone**, choisissez **M/S**, **KM/H** ou **KT**. Dans **Unité de vitesse — avion / hélico**, faites de même.
+  <Accordion title="La fenêtre est blanche, l'affichage est très lent ou l'application plante au démarrage">
+    C'est presque toujours un problème de carte graphique.
 
-    <Frame caption="Réglages, onglet Préférences">
-      <img src="/images/flight-planner/reglages-preferences.png" alt="Onglet Préférences avec les champs Langue, Unité de distance et Unités de vitesse" />
+    1. Ouvrez **Réglages → Performance**.
+    2. Dans **Adapter GPU**, choisissez votre carte dédiée si votre ordinateur en a une. Une carte intégrée donne parfois une fenêtre blanche ou un affichage lent.
+    3. Si cela ne suffit pas, essayez un autre **Backend** (**DirectX 12** ou **Vulkan**).
+    4. En dernier recours, choisissez **Rendu logiciel** : plus lent, mais il fonctionne sur presque tous les ordinateurs.
+    5. Cliquez sur **Redémarrer** quand le bandeau apparaît.
+
+    <Frame caption="Réglages, section Performance">
+      <img src="/images/flight-planner/reglages-performance.png" alt="Section Performance avec l'adaptateur GPU, le backend, la fréquence maximale et la synchronisation verticale" />
     </Frame>
 
-    Voir aussi : [Réglages](/fr/flight-planner/reglages).
+    Si l'affichage est seulement saccadé, baissez la **Fréquence maximale du viewer**. Si la fenêtre est blanche au point de ne rien pouvoir cliquer, contactez le support.
+
+    Voir aussi : [Réglages](/fr/flight-planner/reglages#performance).
+  </Accordion>
+
+  <Accordion title="L'application a planté : que faire de la fenêtre « L'application a planté » ?">
+    Au lancement suivant un arrêt inattendu, l'application affiche **L'application a planté** et le message « Une session précédente s'est terminée de façon inattendue. »
+
+    1. Dans **Que s'est-il passé ?**, décrivez ce que vous faisiez juste avant (facultatif).
+    2. Cochez **Envoyer un rapport d'erreur** si vous êtes d'accord. Il contient seulement des données techniques et les actions récentes, aucune géométrie de mission.
+    3. Cliquez sur **Valider**.
+  </Accordion>
+
+</AccordionGroup>
+
+## Synchronisation, langue, mises à jour
+
+<AccordionGroup>
+
+  <Accordion title="La barre du haut affiche « Erreur sync » ou « Hors ligne »">
+    Ces indications concernent la synchronisation de votre travail avec le compte. Elles ne signifient pas que vous avez perdu quoi que ce soit.
+
+    - **Hors ligne** : la connexion est coupée. Vos modifications restent sur cet ordinateur et sont synchronisées quand la connexion revient. Le message précise leur nombre : **Hors ligne — n opération(s) en file**.
+    - **Erreur sync** : la dernière synchronisation n'a pas abouti. Vérifiez votre connexion internet, puis patientez.
+    - **Non synchronisé** : aucune synchronisation n'a encore abouti depuis le lancement.
+
+    Tant que l'indication persiste, n'effacez rien.
+
+    <Frame caption="En haut à droite : l'indicateur de synchronisation, à côté de la cloche et de la roue dentée">
+      <img src="/images/flight-planner/barre-du-haut.png" alt="Barre du haut avec la cloche, l'indicateur de synchronisation et la roue dentée des Réglages" />
+    </Frame>
+
+    Voir aussi : [Se connecter](/fr/flight-planner/demarrage/connexion#voir-létat-de-la-synchronisation).
+  </Accordion>
+
+  <Accordion title="Changer la langue ou les unités">
+    1. Cliquez sur la roue dentée en haut à droite pour ouvrir les **Réglages**.
+    2. Ouvrez la section **Préférences**.
+    3. Dans **Langue**, choisissez **Français** ou **English**.
+    4. Dans **Unité de distance**, choisissez **MÈTRES** ou **PIEDS**.
+    5. Dans **Unité de vitesse — drone** puis **Unité de vitesse — avion / hélico**, choisissez **M/S**, **KM/H** ou **KT**.
+
+    <Frame caption="Réglages, section Préférences">
+      <img src="/images/flight-planner/reglages-preferences.png" alt="Section Préférences avec les champs Langue, Unité de distance et Unités de vitesse" />
+    </Frame>
+
+    Voir aussi : [Réglages](/fr/flight-planner/reglages#préférences).
   </Accordion>
 
   <Accordion title="La mise à jour est impossible">
     Les mises à jour exigent une licence active. Si le message **Une licence active est requise pour les mises à jour.** s'affiche :
 
-    1. Ouvrez **Réglages**, puis l'onglet **Licence**.
+    1. Ouvrez **Réglages**, puis la section **Licence**.
     2. Vérifiez que le statut indique **Active**.
     3. Si le statut est **Inactive**, contactez votre administrateur ou le support pour activer la licence.
 
-    <Frame caption="Réglages, onglet Mises à jour : le Statut indique qu'une licence active est requise">
-      <img src="/images/flight-planner/reglages-mises-a-jour.png" alt="Onglet Mises à jour avec le message Une licence active est requise pour les mises à jour" />
+    Si le téléchargement échoue, le bouton devient **Réessayer** : vérifiez votre connexion, puis cliquez dessus.
+
+    <Frame caption="Réglages, section Mises à jour : la ligne Statut donne le résultat de la vérification (ici, avec une licence active)">
+      <img src="/images/flight-planner/reglages-mises-a-jour.png" alt="Section Mises à jour avec la version actuelle, le statut L'application est à jour et le bouton Vérifier" />
     </Frame>
 
-    Voir aussi : [Réglages](/fr/flight-planner/reglages).
+    Voir aussi : [Se connecter](/fr/flight-planner/demarrage/connexion#mettre-à-jour-lapplication).
   </Accordion>
 
   <Accordion title="Exporter les diagnostics pour le support">
-    Les diagnostics aident le support à comprendre un problème. L'export copie les rapports locaux dans un dossier, à joindre à votre demande de support.
+    Les diagnostics aident le support à comprendre un problème.
 
-    1. Ouvrez **Réglages**, puis l'onglet **Diagnostics**.
+    1. Ouvrez **Réglages**, puis la section **Diagnostics**.
     2. Sur la ligne **Exporter les diagnostics**, cliquez sur **EXPORTER**.
-    3. Attendez le message **Diagnostics exportés**.
-    4. Joignez le contenu du dossier à votre demande de support, avec une description de ce que vous faisiez quand le problème est apparu.
+    3. Choisissez où enregistrer le dossier proposé (« helix-diagnostics »).
+    4. Attendez le message **Diagnostics exportés**.
+    5. Joignez son contenu à votre demande de support, avec une description de ce que vous faisiez quand le problème est apparu.
 
-    <Frame caption="Réglages, onglet Diagnostics">
-      <img src="/images/flight-planner/reglages-diagnostics.png" alt="Onglet Diagnostics avec la ligne Exporter les diagnostics et le bouton EXPORTER" />
+    <Frame caption="Réglages, section Diagnostics">
+      <img src="/images/flight-planner/reglages-diagnostics.png" alt="Section Diagnostics avec la ligne Exporter les diagnostics et le bouton EXPORTER" />
     </Frame>
 
-    Voir aussi : [Réglages](/fr/flight-planner/reglages).
+    Voir aussi : [Réglages](/fr/flight-planner/reglages#diagnostics).
   </Accordion>
 
 </AccordionGroup>

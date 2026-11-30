@@ -1,0 +1,87 @@
+---
+title: "Naviguer sur la carte 3D"
+description: "Se déplacer, zoomer et incliner la vue, comprendre le passage automatique en vue de dessus (orthographique), utiliser la boussole et lire la barre d'état."
+icon: "compass"
+---
+
+La carte est un globe en 3D. Vous le déplacez à la souris ou au pavé tactile. Helix reconnaît tout seul si vous utilisez une souris ou un pavé tactile, sans réglage à faire.
+
+## Se déplacer à la souris
+
+| Geste | Ce qui se passe |
+|---|---|
+| **Glisser avec le bouton gauche** | Déplace la carte : le point que vous attrapez suit le curseur. |
+| **Molette** | Zoom. Le zoom se fait vers l'endroit pointé. |
+| **Glisser avec le bouton droit** | De gauche à droite : fait pivoter la vue (le cap) autour du point visé. De haut en bas : zoome. |
+| **Glisser avec le bouton du milieu** | Incline la vue : de la vue de dessus à la vue en perspective. |
+
+Lâcher la souris en plein geste laisse la carte glisser un instant avant de s'arrêter.
+
+## Se déplacer au pavé tactile
+
+| Geste | Ce qui se passe |
+|---|---|
+| **Glisser à deux doigts** | Déplace la carte. |
+| **Pincer** (écarter les doigts / les rapprocher) | Zoome / dézoome. |
+
+Pour faire pivoter ou incliner la vue avec un pavé tactile, le plus simple reste de cliquer sur la [boussole](#la-boussole) pour revenir à la vue de dessus, ou d'utiliser une souris.
+
+<Tip>
+Pour aller vite sur une zone précise, utilisez plutôt la [recherche de lieu](/fr/flight-planner/carte/mesures) : tapez un nom ou des coordonnées et la caméra s'y rend.
+</Tip>
+
+## Vue de dessus et vue orthographique
+
+Quand vous regardez presque à la verticale (inclinaison de la vue d'environ 81° ou plus par rapport à l'horizon), Helix passe tout seul en **vue orthographique**. C'est la vue d'une carte papier : pas de déformation de perspective, et la même échelle partout à l'écran. Elle est idéale pour mesurer et pour dessiner une zone.
+
+- Dès que vous inclinez la vue d'environ 10° ou plus, la perspective revient.
+- Le passage ne se fait pas quand la caméra est très haut (au-delà de 4 000 km d'altitude).
+- Au moment du passage, l'image ne saute pas : la largeur visible reste la même.
+
+Il n'y a pas de bouton pour basculer : c'est l'inclinaison de la vue qui décide. Pour revenir d'un coup à la vue de dessus, utilisez la boussole.
+
+## La boussole
+
+La boussole se trouve en bas à droite de la carte. Le **N** rouge indique le nord.
+
+<Steps>
+  <Step title="Lire le cap">
+    La rose tourne avec la vue. Le **N** rouge montre où est le nord.
+  </Step>
+  <Step title="Remettre le nord en haut">
+    Cliquez sur la boussole. La vue se remet **nord en haut** et se redresse à la verticale (vue de dessus).
+  </Step>
+</Steps>
+
+Quand un plan de vol est calculé, une petite carte **Durée** et **Distance** apparaît à côté de la boussole. Cliquez sur la ligne **Durée** pour changer son format d'affichage, et sur la ligne **Distance** pour passer de km à m. Vous pouvez aussi déplacer la carte en la faisant glisser.
+
+<Frame caption="La boussole en bas à droite, avec la carte Durée et Distance d'un plan calculé">
+  <img src="/images/flight-planner/boussole.png" alt="Boussole avec le N rouge et la carte Durée et Distance" />
+</Frame>
+
+## La barre d'état
+
+La barre en bas de l'écran donne des repères en permanence. Si la fenêtre est étroite, certains champs se masquent pour que tout reste lisible.
+
+| Champ | Ce qu'il indique | Visible |
+|---|---|---|
+| **Zoom** | Le niveau de zoom de la carte. | Fenêtre large |
+| **Vue** | L'altitude de la caméra. | Fenêtre large |
+| **UTM** | La zone UTM de la carte et son code EPSG, par exemple « 32N (EPSG:32632) ». | Fenêtre large |
+| **Lat** / **Lon** | Les coordonnées du point sous le curseur. | Fenêtre moyenne ou large |
+| **AMSL** | L'altitude du sol au-dessus du niveau de la mer, sous le curseur. | Toujours |
+| **HAE** | La hauteur du sol au-dessus de l'ellipsoïde GPS, sous le curseur. | Toujours |
+| **Surface** | La surface de la zone sélectionnée. | Toujours, si elle existe |
+| **Durée** / **Distance** | La durée et la distance du vol calculé. Elles s'ajoutent après la première ouverture du **Profil altimétrique** ; elles restent toujours lisibles à côté de la boussole. | Toujours, si elles existent |
+
+Un « — » signifie que la valeur n'est pas connue. **AMSL** reste vide quand la grille de géoïde de la zone n'est pas installée : voir [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides).
+
+<Frame caption="La barre d'état en bas de l'écran">
+  <img src="/images/flight-planner/mission-vue-generale.png" alt="Mission ouverte avec la barre d'état en bas de l'écran" />
+</Frame>
+
+## Voir aussi
+
+- [Mesurer sur la carte](/fr/flight-planner/carte/mesures)
+- [Fonds de carte et couches](/fr/flight-planner/carte/fonds-et-couches)
+- [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides)

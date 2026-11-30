@@ -1,0 +1,83 @@
+---
+title: "Zones offline"
+description: "Télécharger à l'avance le fond de carte et le relief d'une zone pour travailler sur le terrain sans connexion : tracer la zone, lancer le téléchargement, le suivre, le mettre en pause ou supprimer la zone."
+icon: "cloud-arrow-down"
+---
+
+Une **zone offline** est une zone de la carte que vous téléchargez à l'avance : le fond de carte (jusqu'à un fort niveau de zoom) et le relief. Utile avant de partir en mission dans un endroit sans réseau.
+
+## Tracer une zone
+
+Il y a deux façons de démarrer :
+
+- section **Zone offline** du panneau **Carte / Sources** : bouton **TRACER UNE ZONE** ;
+- section **Terrain** du même panneau : bouton vert **Pré-charger l'AOI**, qui fait exactement la même chose.
+
+<Steps>
+  <Step title="Lancer le tracé">
+    Cliquez sur **TRACER UNE ZONE**. Le panneau se referme pour dégager la carte, et un bandeau s'affiche en haut : « Zone offline : pose les sommets · double-clic pour fermer · clic droit pour annuler ».
+  </Step>
+  <Step title="Poser les sommets">
+    Cliquez sur la carte pour poser chaque coin de la zone. Les sommets et le contour sont violets, pour ne pas les confondre avec une zone de mission.
+  </Step>
+  <Step title="Fermer la zone">
+    **Double-cliquez** pour fermer le contour. Le panneau se rouvre sur le formulaire **Nouvelle zone offline**. Aucune tâche de mission n'est créée.
+  </Step>
+</Steps>
+
+Un **clic droit** annule le tracé en cours.
+
+## Remplir le formulaire
+
+| Champ | Ce qu'il fait | Par défaut |
+|---|---|---|
+| **Nom de la zone** | Le nom de la zone dans la liste. | « Zone 1 », puis « Zone 2 »… (premier numéro libre) |
+| **Fond de carte** | Le fond de carte à télécharger : **Google (satellite)**, **Plan** ou **Topo**. | **Google (satellite)** |
+| **Terrain** | Texte « Terrain : source native, incluse. » Le relief est toujours téléchargé avec la zone. | — |
+
+Sous ces champs, une ligne en vert donne l'estimation : la surface, le nombre de tuiles de fond (avec le niveau de zoom atteint), le relief et la taille approximative sur le disque. Par exemple : « 1.6 km² · 996 tuiles de fond (niveaux 0 à 18) + 287 de relief · ≈ 32 Mo ». Elle se met à jour quand vous changez le **Fond de carte**. Les fonds **Google (satellite)** et **Plan** descendent jusqu'au niveau 18, **Topo** jusqu'au niveau 16.
+
+Si la zone dépasse une limite, la ligne devient rouge et **TÉLÉCHARGER** reste grisé :
+
+| Message | Limite |
+|---|---|
+| **Zone trop grande** | 100 km² au maximum. |
+| **Zone trop étendue** | 1 000 km² maximum pour le rectangle qui entoure le contour (une zone fine et diagonale ne doit pas couvrir toute une région). |
+| **Trop de tuiles** | 40 000 tuiles de fond au maximum. |
+| **Zone trop petite.** | Le contour est trop serré pour être utilisé. |
+
+Dans tous ces cas, tracez une zone plus petite ou choisissez un fond moins lourd.
+
+Cliquez sur **TÉLÉCHARGER** pour lancer le téléchargement, ou sur **ANNULER** pour fermer le formulaire sans rien faire.
+
+<Frame caption="Le formulaire Nouvelle zone offline, avec son estimation">
+  <img src="/images/flight-planner/zone-offline-formulaire.png" alt="Formulaire Nouvelle zone offline avec le nom, le fond, la ligne d'estimation et les boutons Annuler et Télécharger" />
+</Frame>
+
+## Suivre et gérer les zones
+
+Chaque zone téléchargée a sa carte dans la section **Zone offline** :
+
+- le **nom** et le fond choisi ;
+- pendant le téléchargement, une barre de progression avec l'état : **Téléchargement… 42 %**, **Interrompue · 40 %** ou **En pause** avec la raison. Une fois la zone complète, la barre disparaît ;
+- le détail : surface, tuiles reçues sur tuiles à recevoir, et taille sur le disque ;
+- si des tuiles n'ont pas pu être reçues : « n tuile(s) n'ont pas pu être téléchargées ».
+
+Cliquez sur une carte pour afficher le contour de la zone sur la carte ; cliquez à nouveau pour le masquer.
+
+| Bouton | Ce qu'il fait |
+|---|---|
+| **PAUSE** | Arrête le téléchargement en cours. |
+| **REPRENDRE** | Relance une zone en pause ou interrompue. Les tuiles déjà reçues sont gardées. |
+| **SUPPRIMER** | Demande « Supprimer cette zone et ses fichiers ? ». **Supprimer** confirme, **Annuler** renonce. |
+
+En bas de la liste, **Espace utilisé : … · hors du cache** indique la place prise par toutes vos zones. Elle est comptée à part du [cache terrain](/fr/flight-planner/carte/terrain-et-geoides) : purger le cache ne supprime pas vos zones offline.
+
+<Frame caption="La section Zone offline avec une zone complète et une zone en cours de téléchargement">
+  <img src="/images/flight-planner/zone-offline-liste.png" alt="Section Zone offline avec le bouton TRACER UNE ZONE et deux zones dans la liste" />
+</Frame>
+
+## Voir aussi
+
+- [Fonds de carte et couches](/fr/flight-planner/carte/fonds-et-couches)
+- [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides)

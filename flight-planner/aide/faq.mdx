@@ -1,116 +1,229 @@
 ---
 title: "Frequently asked questions and troubleshooting"
-description: "Solutions to the most common situations: no bands displayed, sync error, map not showing, changing language or units, updates, exporting diagnostics."
+description: "Solutions to the most common situations: sign-in and license, no strips shown, export refused, sync error, empty map, white window, working offline, language and units, updates, diagnostics."
 icon: "circle-question"
 ---
 
-This page answers the most common problems you may run into in Helix Flight Planner. Open the question that matches your situation. If none matches, export the diagnostics and send them to support.
+This page answers the most common problems in Helix Flight Planner. Open the question that matches your situation. If nothing matches, export the diagnostics and send them to support.
+
+## Sign-in and license
 
 <AccordionGroup>
 
-  <Accordion title="No bands appear on my area">
-    Flight bands are calculated from a sensor. If the flight has no sensor, nothing can be calculated.
+  <Accordion title="The sign-in does not finish">
+    The sign-in happens in your browser, not in the app.
+
+    1. Click **Sign in**: a Helix page opens in your browser. If it closed, click **Reopen the sign-in page**.
+    2. Sign in on that page. The app continues by itself.
+    3. If you see **The sign-in expired** or **Sign-in was cancelled in the browser**, click **Sign in** again.
+    4. If you see **Unable to reach the server** or **Server unreachable**, check your internet access.
+
+    See [Sign in](/flight-planner/demarrage/connexion).
+  </Accordion>
+
+  <Accordion title="“License not validated for this machine” when signing in">
+    An active license is required to plan. If your account does not have one, or if it has expired, the app stays on the sign-in screen with the message "License not validated for this machine. Check that your account has an active license, then try again."
+
+    1. Check the status of your license on the Helix portal, or ask your administrator.
+    2. Once the license is active, click **Sign in** again.
+    3. If you are already signed in, **Settings → License** shows the **Status** (**Active** or **Inactive**).
+
+    <Frame caption="Sign in screen: license not validated">
+      <img src="/images/flight-planner/licence-requise.png" alt="Sign in screen with the message License not validated for this machine and the Sign in button" />
+    </Frame>
+
+    See [Settings](/flight-planner/reglages#license).
+  </Accordion>
+
+  <Accordion title="“Seat limit reached” when signing in">
+    Your license is already used on the maximum number of computers. Free a seat from the Helix portal, or ask your administrator to do it, then sign in again.
+  </Accordion>
+
+  <Accordion title="Can I work without internet?">
+    Yes, for 7 days after the last check of your license. To prepare a mission offline properly:
+
+    - Activate your computer online first: the first sign-in must be done with internet.
+    - Load the terrain and the basemap of the area before you leave. They are kept in the cache (see [Settings](/flight-planner/reglages#terrain-cache)) and the **Map / Sources** panel lets you download an **Offline area**.
+    - Your changes stay on the computer and sync when the connection returns. The indicator then shows **Offline**.
+
+    An export can be refused if the terrain of an area is not available: "terrain unavailable under …: preload the area or sign in again".
+  </Accordion>
+
+</AccordionGroup>
+
+## Calculation and export
+
+<AccordionGroup>
+
+  <Accordion title="No strips are shown on my area">
+    The flight strips are calculated from a sensor. If the task does not have one, the app shows "Choose a sensor to compute the strips."
 
     1. Open the **Tasks** panel, **SENSOR** tab.
-    2. In the **Sensor** field, click **Choose a sensor…**.
-    3. Select a sensor in the **Choose a sensor** window. You can filter by **All**, **Photo** or **LiDAR**, or search for its name.
-    4. Go back to the **FLIGHT** tab and check that the bands appear on the area.
+    2. Click the **Sensor** field. For a drone with a built-in camera, it is a list of the drone's cameras: choose one.
+    3. Otherwise, the **Choose a sensor** window opens: select a sensor. You can filter by type (**All**, **Photo**, **LiDAR**…) or search for its name.
 
     <Frame caption="Choose a sensor window">
-      <img src="/images/flight-planner/choix-capteur.png" alt="Choose a sensor window with the search field and the All, Photo and LiDAR filters" />
+      <img src="/images/flight-planner/choix-capteur.png" alt="Choose a sensor window with the search, the sensor type filters and the list of sensors" />
     </Frame>
 
-    If the **Airplane flight without a sensor** message appears, an airplane flight must have a sensor before it can be calculated. Choose one as shown above.
+    For an airplane, the sensor is chosen on the flight: without it, the **Airplane flight without a sensor** alert appears. Open the **Flight parameters** (right-click the flight pill) to choose it.
 
-    See also: [Choose the sensor](/flight-planner/parametres/onglet-capteur) and [Flight bands](/flight-planner/parametres/bandes).
+    If the calculation fails even with a sensor, read the message shown:
+
+    - **DTM unavailable**: the terrain is not loaded on this area. Zoom in on the area, then recompute.
+    - **Altitude too low**: in AMSL mode, the requested altitude goes below the terrain of the area. Raise the altitude.
+    - **Not signed in: sign in to compute a flight.**: your session is closed. Sign in again.
+
+    See also: [Choose the sensor](/flight-planner/parametres/onglet-capteur) and [Flight strips](/flight-planner/parametres/bandes).
   </Accordion>
 
-  <Accordion title="The top bar shows “Sync error” or “Offline”">
-    These indicators concern the synchronization of your work with your account. They do not mean you have lost anything.
+  <Accordion title="The Export button is grayed out, or the export is refused">
+    The **Export** button is only active if at least one flight has calculated strips and no blocking problem. Open the bell at the top right (a red badge shows the number of alerts): the **Notifications** panel says why. It also opens by itself when a calculation is refused.
 
-    - **Offline**: the connection is down. Your changes stay on this computer and will be synchronized when the connection comes back.
-    - **Sync error**: the last synchronization did not complete. Check your internet connection, then wait.
+    | Message | What to do |
+    |---|---|
+    | **Altitude too low** | In AMSL mode, the requested altitude goes below the terrain of the area: the flight is not calculated. The message gives the minimum altitude ("Climb to at least … m"). |
+    | **Plan below terrain** | The path goes below the terrain. Raise the altitude or fix the path. |
+    | **Path crosses the obstruction** | The path crosses an obstruction. Edit the path or the obstruction. |
+    | **Return to takeoff below terrain** | Raise the return height (RTH) or change the end-of-flight action. |
+    | **Area without terrain data** | Import a DEM that covers the area, or sign in again to download the terrain. |
+    | **Export refused: trajectory to compute** or **the recipe changed since the computation** | Recompute the flight. |
 
-    While the indicator stays on screen, do not delete anything.
+    These alerts stay displayed until the problem is fixed. If the plan has major but exportable problems, the app lists them in the export window and asks for confirmation.
 
-    <Frame caption="Top right: the Sync error indicator, next to the Settings icon and the Online status">
-      <img src="/images/flight-planner/reglages-preferences.png" alt="Top bar with the Sync error and Online indicators, next to the Settings icon" />
+    <Frame caption="The Notifications panel explains the problem: here, the AMSL altitude of Flight 2 goes below the terrain and the flight is not calculated">
+      <img src="/images/flight-planner/notifications-export-bloque.png" alt="Mission screen with the Notifications panel open on the Altitude too low alert, and the bell with a badge at the top right" />
     </Frame>
 
-    See also: [Discover the interface](/flight-planner/demarrage/interface).
+    See also: [Export the flight plan](/flight-planner/import-export/exporter).
   </Accordion>
 
-  <Accordion title="The “No valid cut” message appears">
-    The **No valid cut** message means that cutting the area does not produce any usable piece.
+  <Accordion title="The message “No valid cut” appears">
+    The **No valid cut** message means the split of the area gives no usable piece.
 
-    1. Check the drawn area: an area that is too small or too fragmented may produce nothing.
-    2. Change the cut or redraw the area, then run the cut again.
+    1. Check the area you drew: an area that is too small or cut too much may give nothing.
+    2. Edit the split or redraw the area, then start the split again.
 
-    {/* CAPTURE TO MAKE: cut window showing the "No valid cut" message */}
-
-    See also: [Cut an area](/flight-planner/missions/decoupe).
+    See also: [Split an area](/flight-planner/missions/decoupe).
   </Accordion>
 
-  <Accordion title="The map does not display">
-    If the map stays empty or shows the message **The map could not be loaded.**, try these steps in order:
+</AccordionGroup>
+
+## Display and performance
+
+<AccordionGroup>
+
+  <Accordion title="The map does not show">
+    If the map stays empty or shows the message **The map could not be loaded.**, try in this order:
 
     1. Check your internet connection. The basemap and the terrain are downloaded from the network.
-    2. Change the basemap in the **Basemap** panel (**Satellite**, **Map** or **Topo**) to see whether one of them displays.
-    3. Close the mission, then open it again.
-    4. If the message **Map initialization error.** appears at launch, close the application and restart it.
+    2. Open the **Map / Sources** panel and change the basemap to see whether one of them shows.
+    3. Close and reopen the mission.
+    4. If the message **Map initialization error.** appears at startup, close the app and start it again.
 
-    If the map still does not display, export the diagnostics (see below) and contact support.
+    If the map still does not show, export the diagnostics (see below) and contact support.
 
-    See also: [Basemaps and layers](/flight-planner/carte/fonds-et-couches).
+    See also: [Basemap and layers](/flight-planner/carte/fonds-et-couches).
   </Accordion>
 
-  <Accordion title="Change the language or units">
-    1. Click the **Settings** icon (gear) at the top right.
-    2. Open the **Preferences** tab.
-    3. In **Language**, choose the interface language.
-    4. In **Distance unit**, choose **METERS** or **FEET**.
-    5. In **Speed unit — drone**, choose **M/S**, **KM/H** or **KT**. In **Speed unit — airplane / helicopter**, do the same.
+  <Accordion title="The window is white, the display is very slow or the app crashes at startup">
+    This is almost always a graphics card problem.
 
-    <Frame caption="Settings, Preferences tab">
-      <img src="/images/flight-planner/reglages-preferences.png" alt="Preferences tab with the Language, Distance unit and Speed unit fields" />
+    1. Open **Settings → Performance**.
+    2. In **GPU adapter**, choose your dedicated card if your computer has one. An integrated card sometimes gives a white window or a slow display.
+    3. If that is not enough, try another **Backend** (**DirectX 12** or **Vulkan**).
+    4. As a last resort, choose **Software rendering**: slower, but it works on almost every computer.
+    5. Click **Restart** when the banner appears.
+
+    <Frame caption="Settings, Performance section">
+      <img src="/images/flight-planner/reglages-performance.png" alt="Performance section with the GPU adapter, the backend, the maximum frame rate and the vertical sync" />
     </Frame>
 
-    See also: [Settings](/flight-planner/reglages).
+    If the display is only jerky, lower the **Viewer frame rate cap**. If the window is so white that you cannot click anything, contact support.
+
+    See also: [Settings](/flight-planner/reglages#performance).
   </Accordion>
 
-  <Accordion title="The update is not possible">
+  <Accordion title="The app crashed: what should I do with the “The app has crashed” window?">
+    At the next launch after an unexpected stop, the app shows **The app has crashed** and the message "A previous session ended unexpectedly."
+
+    1. In **What happened?**, describe what you were doing just before (optional).
+    2. Check **Send an error report** if you agree. It only contains technical data and recent actions, no mission geometry.
+    3. Click **Confirm**.
+  </Accordion>
+
+</AccordionGroup>
+
+## Sync, language, updates
+
+<AccordionGroup>
+
+  <Accordion title="The top bar shows “Sync error” or “Offline”">
+    These indications concern the syncing of your work with your account. They do not mean you have lost anything.
+
+    - **Offline**: the connection is down. Your changes stay on this computer and are synced when the connection returns. The message gives their number: **Offline — n operation(s) queued**.
+    - **Sync error**: the last sync did not succeed. Check your internet connection, then wait.
+    - **Not synced**: no sync has succeeded yet since the app started.
+
+    As long as the indication stays, do not delete anything.
+
+    <Frame caption="At the top right: the sync indicator, next to the bell and the gear">
+      <img src="/images/flight-planner/barre-du-haut.png" alt="Top bar with the bell, the sync indicator and the Settings gear" />
+    </Frame>
+
+    See also: [Sign in](/flight-planner/demarrage/connexion#check-the-sync-status).
+  </Accordion>
+
+  <Accordion title="Change the language or the units">
+    1. Click the gear at the top right to open **Settings**.
+    2. Open the **Preferences** section.
+    3. In **Language**, choose **Français** or **English**.
+    4. In **Distance unit**, choose **METERS** or **FEET**.
+    5. In **Speed unit — drone** then **Speed unit — airplane / helicopter**, choose **M/S**, **KM/H** or **KT**.
+
+    <Frame caption="Settings, Preferences section">
+      <img src="/images/flight-planner/reglages-preferences.png" alt="Preferences section with the Language, Distance unit and Speed units fields" />
+    </Frame>
+
+    See also: [Settings](/flight-planner/reglages#preferences).
+  </Accordion>
+
+  <Accordion title="The update is impossible">
     Updates require an active license. If the message **An active license is required for updates.** appears:
 
-    1. Open **Settings**, then the **License** tab.
+    1. Open **Settings**, then the **License** section.
     2. Check that the status shows **Active**.
-    3. If the status shows **Inactive**, contact your administrator or support to activate the license.
+    3. If the status is **Inactive**, contact your administrator or support to activate the license.
 
-    <Frame caption="Settings, Updates tab: the Status shows that an active license is required">
-      <img src="/images/flight-planner/reglages-mises-a-jour.png" alt="Updates tab with the message An active license is required for updates" />
+    If the download fails, the button becomes **Retry**: check your connection, then click it.
+
+    <Frame caption="Settings, Updates section: the Status line gives the result of the check (here, with an active license)">
+      <img src="/images/flight-planner/reglages-mises-a-jour.png" alt="Updates section with the current version, the status The app is up to date and the Check button" />
     </Frame>
 
-    See also: [Settings](/flight-planner/reglages).
+    See also: [Sign in](/flight-planner/demarrage/connexion#update-the-app).
   </Accordion>
 
-  <Accordion title="Export diagnostics for support">
-    Diagnostics help support understand a problem. The export copies the local reports into a folder, which you attach to your support request.
+  <Accordion title="Export the diagnostics for support">
+    Diagnostics help support understand a problem.
 
-    1. Open **Settings**, then the **Diagnostics** tab.
-    2. On the **Export diagnostics** row, click **EXPORT**.
-    3. Wait for the message **Diagnostics exported**.
-    4. Attach the contents of the folder to your support request, with a description of what you were doing when the problem appeared.
+    1. Open **Settings**, then the **Diagnostics** section.
+    2. On the **Export diagnostics** line, click **Export**.
+    3. Choose where to save the suggested folder ("helix-diagnostics").
+    4. Wait for the **Diagnostics exported** message.
+    5. Attach its content to your support request, with a description of what you were doing when the problem appeared.
 
-    <Frame caption="Settings, Diagnostics tab">
-      <img src="/images/flight-planner/reglages-diagnostics.png" alt="Diagnostics tab with the Export diagnostics row and the EXPORT button" />
+    <Frame caption="Settings, Diagnostics section">
+      <img src="/images/flight-planner/reglages-diagnostics.png" alt="Diagnostics section with the Export diagnostics line and the Export button" />
     </Frame>
 
-    See also: [Settings](/flight-planner/reglages).
+    See also: [Settings](/flight-planner/reglages#diagnostics).
   </Accordion>
 
 </AccordionGroup>
 
 ## See also
 
-- [Discover the interface](/flight-planner/demarrage/interface)
+- [A tour of the interface](/flight-planner/demarrage/interface)
 - [Settings](/flight-planner/reglages)
 - [Glossary](/flight-planner/aide/glossaire)

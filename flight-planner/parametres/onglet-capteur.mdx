@@ -1,76 +1,156 @@
 ---
-title: "Choosing the sensor (SENSOR tab)"
-description: "Choose the task's sensor, set the gimbal pitch, the trigger mode and the minimum interval between photos in the SENSOR tab."
+title: "Choose the sensor (SENSOR tab)"
+description: "Choose the task sensor, and set the gimbal, the photo trigger and the LiDAR payload options in the SENSOR tab."
 icon: "camera"
 ---
 
-The **SENSOR** tab of the **Tasks** panel defines the camera used for a task: which sensor it is, how the camera triggers, and at what interval. The flight strips are calculated from these settings.
+The **SENSOR** tab of the **Tasks** panel defines the camera of a task: which sensor, how the camera is oriented and how it triggers. Flight strips are computed from these settings.
+
+<Note>
+The **SENSOR** tab exists only for a drone. For an airplane, you choose the sensor in the **Flight parameters** window.
+</Note>
 
 ## Open the tab
 
-1. Open a mission, then the flight concerned.
-2. Select the task on the map or in the **Tasks** list.
-3. In the **Tasks** panel, click the **SENSOR** tab.
+<Steps>
+  <Step title="Select the task">
+    Open the mission, choose the flight in the top bar, then click the task on the map or in the **Tasks** list.
+  </Step>
+  <Step title="Show the SENSOR tab">
+    At the top of the panel, click **SENSOR**, between **FLIGHT** and **GEOMETRY**.
+  </Step>
+</Steps>
 
 <Frame caption="The SENSOR tab of the Tasks panel">
-  <img src="/images/flight-planner/onglet-capteur.png" alt="SENSOR tab of the Tasks panel with the Sensor, Gimbal pitch, Trigger and Capture in turns fields" />
+  <img src="/images/flight-planner/onglet-capteur.png" alt="SENSOR tab of the Tasks panel for a DJI Matrice 4E: Sensor (Wide), Collection, Gimbal pitch -90, Trigger Distance, Min interval 2 s with Range 0.5–2 s, Capture in turns" />
 </Frame>
+
+## Default values
+
+| Field | What it does | Default |
+|---|---|---|
+| **Sensor** | Sensor used for the task | The one from the task selected before, otherwise the one from the flight |
+| **Gimbal pitch** | Camera tilt | **-90°** (camera pointing straight down) |
+| **Trigger** | What triggers the photos | **Distance** |
+| **Min interval (s)** | Minimum time between two photos | The slowest value of the camera range |
+| **Capture in turns** | Take photos during turns | Off |
 
 ## Choose the sensor
 
-1. Click the **Sensor** field (it shows **Choose a sensor…** while it is empty).
-2. The **Choose a sensor** window opens.
-3. Click the sensor you want: it appears in the **Sensor** field.
+<Steps>
+  <Step title="Open the list">
+    Click the **Sensor** field. It shows **Choose a sensor…** until a sensor is chosen. The **Choose a sensor** window opens.
+  </Step>
+  <Step title="Find the sensor">
+    Type part of the name in **Search a sensor…**, or click a filter: **All**, **Photo**, **LiDAR** or **Thermal**. The number next to each filter shows how many sensors it contains. A filter with no sensor is not shown.
+  </Step>
+  <Step title="Click the sensor">
+    The sensor appears in the **Sensor** field and the strips are computed.
+  </Step>
+</Steps>
 
-<Frame caption="The Choose a sensor window, with the filters and favorites">
-  <img src="/images/flight-planner/choix-capteur.png" alt="Choose a sensor window with the search field, the All, Photo and LiDAR filters, and the favorite stars" />
+<Frame caption="The Choose a sensor window, with the filters and the favorites">
+  <img src="/images/flight-planner/choix-capteur.png" alt="Choose a sensor window with the search field, the All, Photo, LiDAR and Thermal filters, and the favorite stars" />
 </Frame>
 
 In this window:
 
-- **Search**: type part of the sensor name in the **Search a sensor…** field. The list narrows as you type.
-
-<Frame caption="Searching a sensor by name">
-  <img src="/images/flight-planner/choix-capteur-recherche.png" alt="Choose a sensor window with the search Matrice 4E and three results" />
-</Frame>
-
-- **Filters**: **All**, **Photo** or **LiDAR**. Each filter shows how many sensors it contains.
-- **Favorites**: click the star on the right of a sensor to mark it as a favorite.
+- **Favorites**: click the star of a sensor to mark it as a favorite.
+- **Show incompatible sensors**: if the flight aircraft declares its compatible sensors, only those are listed. Tick this box to see all the others. If the list is empty, the message **No compatible sensor — tick “Show incompatible sensors”.** appears.
+- **Interchangeable lenses**: for a camera body that accepts several lenses, the window asks "This body accepts several lenses. Pick the focal length in use." Click a focal length, or type it in **Other focal length (mm)**.
 - **Cancel**: closes the window without changing the sensor.
 
-## Set the capture parameters
-
-| Field | What it does |
-|---|---|
-| **Gimbal pitch** | Camera angle in degrees. The value shown in the example is **-90** (camera pointing straight down). |
-| **Trigger** | How photos are triggered: **Distance** or **Time**. |
-| **Min interval (s)** | Minimum interval between two photos, in seconds. The field appears once a sensor is chosen. |
-| **Capture in turns** | Toggle: turns photo capture on or off during turns. |
-
-### Trigger
-
-- **Distance**: a photo is triggered at regular intervals along the path (one every X m).
-- **Time**: a photo is triggered at regular time intervals (one every X s).
-
-### Min interval
-
-Below the **Min interval (s)** field, the **Range** allowed for the chosen sensor is shown, for example **Range 0.5–2 s**. Enter a value within that range.
-
-### Capture in turns
-
-Click the **Capture in turns** toggle to turn it on or off.
+<Frame caption="Searching for a sensor by name">
+  <img src="/images/flight-planner/choix-capteur-recherche.png" alt="Choose a sensor window with the search Sony A7R and a single result" />
+</Frame>
 
 <Warning>
-Without a sensor, no strips are calculated. The message **"Choose a sensor to compute the strips."** stays displayed as long as the **Sensor** field is empty.
+Without a sensor, no strip is computed. The message **Choose a sensor to compute the strips.** stays on screen while the **Sensor** field is empty.
 </Warning>
+
+### Payloads with several lenses
+
+Some payloads have several cameras (for example a wide-angle camera, a telephoto camera and a thermal camera). A **Lenses** line then appears under **Sensor**: choose the camera or cameras you use. For a drone with a built-in camera, you choose the lens directly in the **Sensor** field.
+
+## Format and Resolution
+
+For cameras that offer several shooting modes, two menus appear under **Sensor**:
+
+- **Format**: **JPEG**, **RAW**, **JPEG + RAW** or **TIFF** (depending on what the camera offers).
+- **Resolution**: the resolutions available for this format.
+
+Under **Resolution**, the **Min interval: X s** line shows the minimum time between two photos for this format and resolution. Changing the format resets the resolution to the default for that format.
+
+The **Link parameters between tasks** box is always ticked and greyed out: a camera keeps the same format and resolution for the whole flight. The choice you make on one task applies to the other tasks of the flight.
+
+## Gimbal pitch
+
+**Gimbal pitch** sets the camera tilt, in degrees (**°**), from **-90** to **90**.
+
+- **-90**: camera pointing straight down (a "nadir" shot). This is the default.
+- **0**: camera horizontal, looking forward.
+
+## Trigger
+
+The **Trigger** menu chooses what triggers the photos:
+
+| Choice | What it does |
+|---|---|
+| **Distance** | One photo each time the aircraft has flown a set distance. Default. |
+| **Time** | One photo at a regular time interval. |
+
+The photo spacing is computed from the **Front overlap** in the **GEOMETRY** tab.
+
+## Min interval (s)
+
+The **Min interval (s)** field gives the minimum time between two photos used in the calculation. Under the field, the **Range X–Y s** line shows the values the camera accepts. Enter a value in this range.
+
+- By default, the interval is the slowest value of the range.
+- A shorter interval lets you fly faster without losing overlap.
+- This field does not appear for cameras that have **Format** and **Resolution** menus. The interval is then set by the chosen pair.
+
+## Capture in turns
+
+The **Capture in turns** switch turns on photo capture during the turns between strips. Default: off (no photos in turns).
+
+## Collection: Nadir or Oblique
+
+For an area flown by some DJI drones (for example the DJI Matrice 4E), the **Collection** menu appears between **Sensor** and **Gimbal pitch**. It offers:
+
+- **Nadir**: camera pointing down. Default.
+- **Oblique**: the drone adds passes with the camera tilted. An **Oblique GSD** line then appears in the **FLIGHT** tab.
+
+## LiDAR and calibration payload options
+
+For some DJI payloads (LiDAR in particular), more settings appear at the bottom of the tab:
+
+| Setting | What it does | Default |
+|---|---|---|
+| **IMU calibration** | Adds inertial unit calibration maneuvers during the flight. | Depends on the payload |
+| **Interval** | Time between two calibrations, in seconds. **AUTO** lets the app choose. Click **AUTO** to enter your own value. | **AUTO** |
+| **Colorization** | Colors the point cloud with the photos taken during the flight. | Depends on the payload |
+| **Advanced settings** | Shows the scanner settings below. While it is off, the drone uses its usual settings. | Off |
+| **Sampling** | Measurement rate of the scanner. | — |
+| **Return count** | Number of echoes recorded per laser pulse (1, 2, 3…). | — |
+| **Scan** | Scan pattern: **Linear**, **Non-repetitive** or **Star-shaped** (depending on the payload). | — |
+
+The choices offered depend on the payload. With a LiDAR, the overlap in the **GEOMETRY** tab becomes **Side overlap (LiDAR)**.
+
+<Note>
+For a consumer drone flown with DJI Fly, the **IMU calibration**, **Advanced settings** (LiDAR) and **Collection** settings are not offered: this type of drone cannot run them.
+</Note>
 
 ## Once the sensor is chosen
 
-When the sensor and parameters are filled in, the flight strips appear over the task area. The **Duration / Distance** block at the bottom right of the map gives an estimate of the flight time and the length of the path.
+When the sensor is chosen, the flight strips appear on the area. The **Duration** / **Distance** box on the map gives the estimated flight time and the length of the path for the whole active flight.
 
-<Frame caption="Strips calculated over the area, with the flight duration and distance">
-  <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Flight strips calculated over the area, Sensor field filled with DJI Matrice 4E (Wide), Duration and Distance block" />
+<Frame caption="Strips computed on the area, with the flight duration and distance">
+  <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Flight strips computed on the area, Sensor field filled in, Duration and Distance box" />
 </Frame>
+
+## Set several tasks at once
+
+When several areas are selected, the **SENSOR** tab offers only **Trigger** and **Capture in turns**. A value that differs between tasks shows **Mixed**.
 
 ## See also
 

@@ -1,89 +1,129 @@
 ---
 title: "Quality control (QC)"
-description: "Check on the map the resolution and overlap planned by your flight plan, using the Quality control panel."
+description: "Check on the map the resolution, overlap, passes, LiDAR density and footprint expected from the flight plan."
 icon: "gauge-high"
 ---
 
-The **QC** panel (**Quality control** button in the right-hand bar of the map) colors the area according to the image quality you can expect. Use it to spot, before the flight, the areas where the resolution is too coarse or where the photos overlap poorly.
+The **QC** panel colors the area according to the expected image quality. Use it to spot, **before the flight**, the sectors where the resolution is too coarse or where the photos overlap poorly. This colored map is called a **heatmap**.
 
-<Frame caption="QC panel before computing">
-  <img src="/images/flight-planner/panneau-qc.png" alt="QC panel before computing, with the Flight and Task tabs, the criterion, the thresholds and the opacity" />
+<Frame caption="QC panel before computation">
+  <img src="/images/flight-planner/panneau-qc.png" alt="QC panel with the Flight and Task tabs, the criteria, the resolution, the thresholds and the opacity" />
 </Frame>
 
 ## How to do it
 
 <Steps>
   <Step title="Open the QC panel">
-    Click the **Quality control** button (cube icon, to the right of the map). The **QC** panel opens on the right.
+    Click the **Quality control** button in the toolbar on the right of the map. The **QC** panel appears.
   </Step>
   <Step title="Choose the scope">
-    At the top of the panel, choose **Flight** to analyze the whole flight, or **Task** to analyze a single task.
+    At the top of the panel, choose **Flight** to analyze the whole flight, or **Task** for a single task (select it on the map first).
   </Step>
   <Step title="Choose the criterion">
-    Under **CRITERION**, select **GSD**, **Passes** or **Footprint**. The criterion you choose sets the color shown on the map.
+    Under **CRITERION**, click a tile: **GSD**, **Sidelap**, **Passes**, **Footprint** or, for a LiDAR, **Density**.
   </Step>
-  <Step title="Set the thresholds">
-    Under **THRESHOLDS (cm)**, adjust the sliders or click **Presets** to apply a ready-made set of values.
+  <Step title="Set the resolution and the thresholds">
+    Choose the **Resolution** of the map, then adjust the classes under **THRESHOLDS** (see below).
   </Step>
-  <Step title="Run the computation">
-    Click **Compute**, the green button that appears at the top of the map. The progress percentage shows while it runs, then the colors appear on the area.
+  <Step title="Start the computation">
+    Click **Compute**, at the top of the panel. During the computation, the button shows "Computing… 42 %". The cross cancels it. The colors then appear on the area.
   </Step>
   <Step title="Read the map">
-    Read the color map by comparing each area with the thresholds (see below).
+    Compare the colors with the classes and read the share of the area for each class.
   </Step>
 </Steps>
 
-<Frame caption="GSD color map after computing, with the threshold histogram">
-  <img src="/images/flight-planner/qc-carte-gsd.png" alt="QC panel after computing, GSD criterion selected, colored map and threshold histogram" />
+<Frame caption="GSD map after computation, with the histogram and the classes">
+  <img src="/images/flight-planner/qc-carte-gsd.png" alt="QC panel after computation, GSD criterion, colored map, histogram and list of classes with their percentages" />
 </Frame>
 
-## The panel in detail
+The checkbox next to **Compute** shows or hides the QC map. When the plan changes (altitude, sensor, overlap, task), the map is no longer up to date: the **Compute** button turns orange. Click it to compute again.
 
-### Scope and criterion
+## The criteria
 
-- **Flight** / **Task**: the scope of the analysis. The panel shows the selected flight or task.
-- **CRITERION**:
-  - **GSD**: the ground size of one photo pixel, in centimeters. The smaller the number, the finer the detail.
-  - **Passes**: the number of strips covering each area.
-  - **Footprint**: the ground area covered by the photos of the sensor.
+The tiles offered depend on the sensor: **Density** appears only with a LiDAR, **GSD** only with a camera. A greyed-out tile or button shows its reason when you hover over it (for example "Compute the QC map first").
 
-### MULTI-SHOT GSD
+| Criterion | What it measures | Unit | Good when… |
+|---|---|---|---|
+| **GSD** | Size of one photo pixel on the ground. The smaller it is, the finer the detail. | cm | the value is **small** |
+| **Sidelap** | Side overlap: the part of a photo that overlaps the neighboring strip. | % | the value is **large** |
+| **Passes** | Number of strips that see each point on the ground. | — | the value is **large** |
+| **Footprint** | Ground area seen by the sensor: covered or not covered. | — | everything is **covered** |
+| **Density** | Number of LiDAR points per square meter. | pt/m² | the value is **large** |
 
-When GSD is the criterion, **MULTI-SHOT GSD** sets which value is kept when the same area is photographed several times:
+With **Footprint**, the panel also shows the **COVERAGE**: the share of the area that is covered, in %.
 
-- **Max**: the coarsest value is shown. This is the strictest check.
-- **Mean**: the average of the values is shown.
-- **Min**: the finest value is shown.
+### Aggregation: several photos at the same place
 
-### GSD GEOMETRY
+A given point on the ground is often seen several times. This setting chooses which value is kept:
 
-Under **GSD GEOMETRY**, choose:
+| Criterion | Setting | Choices | Default |
+|---|---|---|---|
+| **GSD** | **Multi-shot GSD** | **Max** (the coarsest, the strictest check), **Mean**, **Min** | **Max** |
+| **GSD** | **GSD geometry** | **Standard** (vertical shot), **Oblique** (tilted shot) | **Standard** |
+| **Sidelap** | **Sidelap aggregation** | **Max**, **Mean**, **Min** | **Min** |
+| **Density** | **Overlap density** | **Min**, **Max**, **Sum** (total of the passes) | **Min** |
 
-- **Standard**: the usual shooting geometry.
-- **Oblique**: the tilted shooting geometry.
+## Map resolution
 
-### Thresholds (cm)
+**Resolution** sets the size of one cell of the QC map: the finer it is, the more precise the map, but the longer the computation.
 
-- The **THRESHOLDS (cm)** bar runs from red (high values, on the left) to green (low values, on the right). The numbers show values in centimeters (for example 5, 7.5 and 10 cm).
-- **Presets** opens the **Threshold presets** window, with ready-made sets of values.
-- Once the computation is done, a small histogram appears under **Presets**. It shows how the values are spread across the area.
+| Option | Default |
+|---|---|
+| **1 m**, **10 m**, **30 m**, **100 m**, or **Other…** (enter a value from 1 to 2500 m, then **Apply**) | **10 m** |
 
-### Opacity
+Under the menu, **Effective** shows the resolution actually used. It cannot be finer than the terrain available on the area (for example "1 m (HD) · 30 m (GLO30)").
 
-The **OPACITY** slider sets how transparent the color on the map is (the default shown is 75%).
+## Thresholds and classes
 
-### Compare
+Under **THRESHOLDS** (with the unit, for example **THRESHOLDS (cm)**), the map is split into color **classes**.
 
-The **Compare** button, at the bottom of the panel, opens the **Compare hypotheses** window. It stays grayed out until the QC map is computed.
+- The **histogram** shows how the values are spread over the area. Before computation: "No measurement yet: run the computation to see the distribution." Drag a threshold marker to move it.
+- The **CLASSES** list gives, for each class, its color, its legend (for example "< 5 cm" or "5 - 10 cm") and the **share of the area** it covers.
+- **+** adds a threshold by splitting the selected class. **−** deletes the selected class. 8 classes at most.
+- Double-click a class, or its pencil, to open **Edit class**: **MIN**, **MAX**, **COLOR** and **LEGEND** (or **Automatic legend**), then **Apply**.
 
-{/* CAPTURE À FAIRE : "Compare hypotheses" window after computing two hypotheses */}
+Under the list:
 
-## Reading the color map
+| Button | What it does |
+|---|---|
+| **Default** | Restores the default thresholds of the criterion. |
+| **Save** | Saves the current thresholds as a preset. |
+| **Load** | Opens **Threshold presets**: **Default (mission)**, the **Green · amber · red**, **Spectral** and **Ocean** palettes, and your own presets. Search for one, or name a new one (**Preset name**, **Add**). The **Local** or **Portal** tag shows where it is stored. |
 
-- **Green**: the value meets the threshold. The area is good.
-- **Orange** to **red**: the value exceeds the threshold. The area needs a look. For example, adjust the altitude or the overlap, then compute again.
+### Default thresholds
 
-After any change to the plan (altitude, sensor, overlap, task), click **Compute** again to update the map. The button turns orange when the map is no longer up to date.
+| Criterion | Default classes |
+|---|---|
+| **GSD** | Green up to the GSD requested by the mission, then amber, then red. With no known GSD: green under 5 cm, amber from 5 to 10 cm, red beyond. |
+| **Sidelap** | Green from the side overlap requested by the mission, amber down to half of that value, red below. With no known value: red under 30 %, amber from 30 to 60 %, green from 60 %. |
+| **Passes** | Red for 1 pass, amber for 2, green from 3. |
+| **Footprint** | Red: not covered; blue: covered. |
+| **Density** | Red under 50 pt/m², amber from 50 to 100, green from 100 (adjusted to the density expected from the LiDAR sensor). |
+
+<Note>
+For GSD, Helix may report "… % beyond … m, grazing incidence": part of the area is seen from very far away or at a steep angle. The value there is not very reliable.
+</Note>
+
+## Opacity
+
+The **OPACITY** slider sets the transparency of the colors laid over the map. Default: **75 %**.
+
+## Results and comparison
+
+Each computation is kept under **RESULTS** ("Heatmap 1", "Heatmap 2"…), with its age ("5 min ago") and the **Stale** tag if the plan has changed since. Click a result to show it. With no computation: "No saved heatmap yet. Run a computation: its result is kept here."
+
+The **Compare** button opens **Compare hypotheses**. It stays greyed out until there are at least two saved heatmaps for the selection. The table puts side by side, for each heatmap: coverage, mean GSD or mean density, number of strips, duration, altitude, mode, speed, direction, overlaps, double grid, buffer, overshoot and photo in turns.
+
+<Frame caption="Compare hypotheses window">
+  <img src="/images/flight-planner/qc-comparer.png" alt="Compare hypotheses window with two heatmaps side by side and their indicators" />
+</Frame>
+
+## Tools for the Task and Flight scopes
+
+- **SIMULATE** (**Task** scope, under the criteria): replays the flight of the task on the map. A player appears at the bottom of the map (play, speeds **x1**, **x2**, **x5**, time slider, close cross) and the QC map fills in as the drone goes by. You must first compute the flight and the QC map (otherwise: "Compute the QC map first"). During the simulation, some criteria (**Sidelap**, **Passes**) are greyed out, the resolution is locked ("Resolution is locked during the simulation.") and the measure tools are unavailable. **STOP SIMULATION** ends it.
+- **LiDAR** / **Photo** (**Task** scope): for a task that has both sensors, choose the one to analyze.
+- **Detail** (**Flight** scope, with at least two flights selected): opens **QC detail**, a table of the selected flights (tasks, strips, GSD, density, passes).
 
 ## See also
 

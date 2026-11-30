@@ -1,0 +1,126 @@
+---
+title: "Import groupé (Batch)"
+description: "Importer plusieurs fichiers de zones, corridors et points d'un coup, régler le lot une seule fois et créer les vols automatiquement."
+icon: "layer-group"
+---
+
+L'import groupé crée en une fois tous les vols d'une série de fichiers : vous choisissez l'appareil, les réglages communs et la façon de répartir les tâches entre les vols. Une **tâche** est un élément à voler : une zone, un corridor ou un waypoint.
+
+<Info>
+L'onglet **BATCH** est réservé à l'offre Pro. Sans elle, il affiche **BATCH · PRO** avec un cadenas. Un clic ouvre la fenêtre **Import groupé** (« Réservé à l'offre Pro. ») avec **Plus tard** et **Passer à l'abonnement supérieur**. Un essai Pro de 3 jours est disponible depuis le portail.
+</Info>
+
+## Le parcours en 5 étapes
+
+Le parcours suit les étapes **Fichiers**, **Appareil**, **Réglages**, **Mode** et **Résultat**, rappelées sous le titre de la fenêtre. Passez de l'une à l'autre avec **Suivant** et **Retour**.
+
+<Steps>
+  <Step title="Ouvrir l'onglet Batch">
+    Dans la mission, cliquez sur **Import**, puis **Importer des plans**. Dans la fenêtre **Importer un plan de vol**, cliquez sur l'onglet **BATCH**.
+  </Step>
+  <Step title="Fichiers : ajouter les fichiers">
+    Cliquez dans **Glissez vos fichiers ou cliquez pour parcourir** et sélectionnez plusieurs fichiers (KML, KMZ, GeoJSON, GPX, Shapefile). Pour en ajouter d'autres : « Glissez d'autres fichiers ici, ou cliquez pour en ajouter. »
+
+    La liste **Fichiers (n) · triés par date de création** montre le contenu de chaque fichier (par exemple « 1 zone · 1 ligne · 1 point ») ; la croix d'une ligne retire le fichier. Sous la liste, choisissez, par type de géométrie, ce qu'elle devient (comme pour un import simple : **Zone (couverture)**, **Corridor**, **Waypoints (chaque sommet)**, **Waypoint** ou **Ne pas importer**). La ligne **Total** donne le nombre d'éléments et de fichiers.
+  </Step>
+  <Step title="Appareil : choisir l'appareil et le capteur">
+    Choisissez l'**Appareil** puis le **Capteur** dans les deux menus. Ils sont préremplis avec ceux du vol actif. Tous les vols créés utiliseront ce couple.
+  </Step>
+  <Step title="Réglages : régler le lot une seule fois">
+    Saisissez les valeurs communes (voir le tableau plus bas). Un champ laissé vide (mention grisée « par défaut ») garde le réglage par défaut. **Remettre par défaut** vide un champ.
+  </Step>
+  <Step title="Mode : choisir comment créer les vols">
+    Sous **Comment créer les vols ?**, choisissez un mode (voir plus bas). Chaque carte indique le nombre de vols qui seront créés.
+  </Step>
+  <Step title="Résultat : vérifier puis créer">
+    La liste **VOLS CRÉÉS** affiche chaque vol (**Vol 1**, **Vol 2**…), son nombre de tâches et sa durée estimée (« 1 tâche(s) · ~19 min »), avec un résumé « n vol(s) · n avertissement(s) · n erreur(s) ». Une pastille de couleur devant le nom signale une alerte : survolez la ligne pour voir sa cause. Glissez un vol par sa poignée pour changer l'ordre. Cliquez sur **Créer les vols**.
+  </Step>
+</Steps>
+
+<Frame caption="Import groupé : étape Fichiers avec plusieurs fichiers chargés">
+  <img src="/images/flight-planner/import-batch-fichiers.png" alt="Fenêtre Importer un plan de vol, onglet Batch, liste des fichiers triés par date de création et choix par type" />
+</Frame>
+
+<Warning>
+Un import groupé accepte **750 tâches** au plus, et **10 Mo** de fichiers au total. Au-delà, retirez des fichiers ou passez des types à **Ne pas importer**.
+</Warning>
+
+## Étape Réglages
+
+### Configuration
+
+Le bloc **Configuration** permet de réutiliser des réglages :
+
+- **Importer une configuration** : charge un fichier de configuration (JSON). Les types absents de l'import sont ignorés, et Helix le signale.
+- **Exporter la configuration** : enregistre les réglages saisis dans un fichier JSON.
+- Le bouton **Retirer la configuration (remet les réglages à zéro)** (visible au survol) enlève le fichier chargé. Sans configuration, la ligne affiche **Aucune configuration chargée**.
+
+### Réglages des tâches
+
+« Une valeur s'applique aux types de tâche qui ont ce réglage. Vide = réglage par défaut inchangé. » Les blocs n'apparaissent que pour les types présents dans l'import.
+
+| Bloc | Réglage | Unité | Plage |
+|---|---|---|---|
+| **Zone, corridor & waypoint** | **Référence d'altitude** | **AGL** ou **AMSL** | — |
+| | **Altitude** | m | 0 à 10 000 |
+| | **Vitesse** | km/h | 1 à 200 |
+| **Zone & corridor** | **Recouvrement avant** | % | 0 à 95 |
+| | **Recouvrement latéral** | % | 10 à 95 |
+| | **GSD** | cm | 0,1 à 100 |
+| **Zone** | **Direction des lignes** | ° | 0 à 359 |
+| | **Marge autour de la zone** | m | 0 à 500 |
+| | **Double grille** | **Oui** / **Non** | — |
+| **Corridor** | **Corridor : largeur à gauche** | m | 0 à 2000 |
+| | **Corridor : largeur à droite** | m | 0 à 2000 |
+
+- **AGL** : hauteur au-dessus du sol. **AMSL** : altitude au-dessus du niveau de la mer.
+- **GSD** : taille au sol d'un pixel de photo. Plus elle est petite, plus l'image est détaillée.
+- **Recouvrement** : part de chaque photo qui chevauche la suivante (avant) ou la bande voisine (latéral).
+
+Par défaut, tous ces champs sont vides : chaque tâche garde ses réglages habituels. Si un fichier de configuration donne des valeurs différentes selon le type, le champ affiche **mixte**.
+
+### Décollage et VLOS
+
+Ces réglages sont regroupés sous **DÉCOLLAGE**. **Oui** / **Non** sans choix allumé veut dire « inchangé ».
+
+| Réglage | Ce qu'il fait | Par défaut |
+|---|---|---|
+| **Vitesse de démarrage** (km/h) | Vitesse de transit du drone entre le décollage et le premier point de la mission. | vide (inchangé) |
+| **Altitude sécurisée** (m) | Pour un décollage sécurisé : hauteur à laquelle le drone monte d'abord à la verticale avant de partir vers le premier point. | vide (inchangé) |
+| **Garde au sol (décollage → 1er point)** (m) | Hauteur minimale au-dessus du sol pendant le trajet vers le premier point. | vide (inchangé) |
+| **Retour automatique (RTH)** | Retour au point de départ en fin de vol. | vide (inchangé) |
+| **Continuer si perte de signal** | Le drone poursuit la mission s'il perd la radiocommande. | vide (inchangé) |
+| **Alerte VLOS** | Signale les éléments trop loin du décollage. VLOS : vol à vue, le pilote doit voir son drone. | **Oui** |
+| **VLOS : rayon maximal** (m) | Distance maximale du décollage, de 50 à 5000 m. | **500** |
+
+## Étape Mode
+
+| Mode | Ce qu'il fait | Quand l'utiliser |
+|---|---|---|
+| **Regrouper les tâches** → **Un vol par fichier** *(par défaut)* | Un vol par fichier ; chaque élément garde ses réglages. | Un fichier = un chantier. |
+| **Regrouper les tâches** → **Un seul vol** | Toutes les tâches dans un seul vol. | Petite série, une seule batterie. |
+| **Un vol par élément** | Chaque zone et chaque corridor devient un vol. Les waypoints d'un fichier sont regroupés dans un seul vol. | Éléments éloignés ou longs. |
+| **Auto-assign** | Regroupe les zones et corridors voisins dans un vol tant que la batterie suffit. Le nombre de vols est connu après le calcul. | Beaucoup de petites zones proches. Indisponible sans zone ni corridor. |
+
+<Frame caption="Import groupé : étape Mode">
+  <img src="/images/flight-planner/import-batch-mode.png" alt="Étape Mode de l'import groupé avec les cartes Regrouper les tâches, Un vol par élément et Auto-assign" />
+</Frame>
+
+## Étape Résultat : les alertes
+
+| Alerte | Ce qu'elle signifie |
+|---|---|
+| « Aucun point de décollage : ajoutez-en un au vol. » | Le vol n'a pas de décollage. |
+| « Durée estimée … min pour … min d'autonomie : marge faible. » | Le vol tient dans la batterie, mais de justesse. |
+| « Durée estimée … min, autonomie … min. » | Le vol dépasse l'autonomie : trop de tâches pour ce vol. Changez de mode ou d'appareil. |
+| « À … m du décollage, limite VLOS … m. » | Un élément est plus loin que le rayon VLOS réglé. |
+
+<Frame caption="Import groupé : étape Résultat avec la liste des vols et leurs alertes">
+  <img src="/images/flight-planner/import-batch-resultat.png" alt="Étape Résultat de l'import groupé : liste Vols créés avec durées, nombre de tâches et alertes" />
+</Frame>
+
+## Voir aussi
+
+- [Importer des données](/fr/flight-planner/import-export/importer)
+- [Organiser les vols](/fr/flight-planner/missions/vols)
+- [Les tâches](/fr/flight-planner/missions/taches)

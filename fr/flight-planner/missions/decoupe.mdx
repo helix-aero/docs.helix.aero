@@ -1,55 +1,132 @@
 ---
 title: "Découper une zone"
-description: "L'outil Découpe multi-vol manuelle : tracer une ou plusieurs lignes de coupe sur une zone pour la répartir en plusieurs vols."
+description: "Répartir une zone trop grande sur plusieurs vols : découpe automatique selon la durée ou la distance, ou découpe manuelle avec des lignes de coupe."
 icon: "scissors"
 ---
 
-L'outil **Découpe multi-vol manuelle** coupe une zone en plusieurs morceaux à l'aide de lignes que vous tracez vous-même. Chaque morceau devient un vol. Utilisez-le quand une zone est trop grande pour un seul vol.
+Quand une zone est trop grande pour un seul vol (batterie, carburant, portée), découpez-la en plusieurs morceaux. Deux méthodes existent :
 
-## Découper une zone pas à pas
+| Méthode | Comment | Quand l'utiliser |
+|---|---|---|
+| **Découpe multi-vol** (automatique) | Clic droit sur la tâche → **Découper en vols…** | Vous voulez des vols qui respectent une durée ou une distance maximale. |
+| **Découpe multi-vol manuelle** | Outil ciseaux de la barre verticale (touche **S**) | Vous voulez choisir vous-même où couper (une route, une rivière, une limite de parcelle). |
+
+## Découpe automatique
+
+La découpe automatique demande une tâche (zone, corridor ou segment) dont les bandes sont déjà calculées.
 
 <Steps>
-  <Step title="Ouvrir le vol">
-    En haut de l'écran, cliquez sur l'onglet du vol qui contient la zone à découper.
+  <Step title="Ouvrir la découpe">
+    Faites un clic droit sur la tâche, dans le panneau **Tâches** ou sur la carte, puis choisissez **Découper en vols…**. Le panneau **Découpe multi-vol** s'ouvre à gauche.
   </Step>
-  <Step title="Ouvrir l'outil de découpe">
-    Dans la barre d'outils verticale, cliquez sur l'icône en forme de ciseaux. L'infobulle affiche **Découpe multi-vol manuelle**. Raccourci : touche **S**.
+  <Step title="Fixer la limite par vol">
+    Choisissez **Durée** ou **Distance** dans le menu, puis saisissez la valeur maximale par vol. L'aperçu des vols se met à jour sur la carte.
   </Step>
-  <Step title="Tracer les lignes de coupe">
-    Cliquez sur la carte pour poser les points de la ligne. Double-cliquez pour terminer la ligne. Chaque ligne doit traverser la zone de part en part : son premier et son dernier point sont hors de la zone. Pour couper plusieurs fois, tracez plusieurs lignes.
+  <Step title="Ajuster les options">
+    Réglez les options du tableau ci-dessous si besoin. Le panneau affiche le nombre de vols et la durée totale (par exemple « Nombre de vols : 2 · Durée totale : 28 min »), puis pour chaque vol sa couleur, sa durée et sa distance. Sur la carte, chaque futur vol prend sa couleur.
   </Step>
-  <Step title="Valider la coupe">
-    Une barre apparaît au-dessus de la carte, avec le texte **Découpe : N ligne(s) tracée(s)** (par exemple **Découpe : 2 lignes tracées**). Cliquez sur **Couper**, ou appuyez sur la touche **Entrée**.
+  <Step title="Valider">
+    Cliquez sur **VALIDER**. Le bouton reste grisé tant que la découpe donne un seul vol : le panneau affiche alors **Un seul vol — réduisez la durée/distance.**
   </Step>
-  <Step title="Vérifier le résultat">
-    Chaque morceau devient un vol, avec ses propres bandes. La notification **Découpe effectuée** indique le nombre de vols créés.
+  <Step title="Choisir le résultat">
+    Le panneau demande **Choisir la cible de la découpe.** Cliquez sur l'un des deux choix :
+
+    - **Vers zones** : chaque morceau devient une zone modifiable, qui se recalcule. La tâche d'origine est désactivée.
+    - **Vers waylines** : chaque vol reçoit une trajectoire figée (waypoints), qui ne se recalcule plus.
+
+    **Retour** revient aux réglages. Pendant l'opération, le panneau affiche **Découpe…**.
   </Step>
 </Steps>
 
-<Frame caption="L'outil Découpe multi-vol manuelle (ciseaux) est le dernier de la barre d'outils verticale.">
-  <img src="/images/flight-planner/barre-outils-dessin.png" alt="Barre d'outils verticale de dessin, avec l'icône ciseaux en bas" />
+<Frame caption="Panneau Découpe multi-vol, étape des réglages">
+  <img src="/images/flight-planner/decoupe-auto-reglages.png" alt="Panneau Découpe multi-vol : Durée max / vol avec AUTO, Alerte VLOS grisée, Découpe par zone, overlap, résumé et deux vols en bleu et violet sur la carte, boutons Annuler et VALIDER" />
 </Frame>
 
-{/* CAPTURE À FAIRE : barre « Découpe : N lignes tracées » avec les boutons Annuler et Couper, lignes de coupe dessinées sur la zone */}
+### Les options de la découpe automatique
 
-## Corriger ou annuler
+| Option | Ce qu'elle fait | Par défaut |
+|---|---|---|
+| **Durée max / vol** | Durée de vol à ne pas dépasser, en minutes. Le bouton **AUTO** remet la valeur calculée d'après l'autonomie de l'appareil. | Calculée d'après l'autonomie de l'appareil (20 min si elle est inconnue) |
+| **Distance max / vol** | Distance à ne pas dépasser, en kilomètres (quand **Distance** est choisi). | 5 km |
+| **Alerte VLOS** | Prévient si un vol s'éloigne du point de décollage au-delà du rayon saisi (en m). VLOS signifie « en vue directe » du télépilote. Grisée tant que le vol n'a pas de point de décollage. | 2000 m |
+| **Découpe par zone** | Découpe en zones de taille égale qui coupent les bandes, chacune sous la limite. Une icône permet alors de poser des points de décollage provisoires sur la carte, attribués vol par vol. | Cochée |
+| **Optimiser l'orientation des vols** | Recalcule le sens des bandes de chaque morceau. Décochée, chaque vol garde l'orientation du vol d'origine. Proposée seulement avec **Découpe par zone**. | Décochée |
+| **m d'overlap entre vols** | Recouvrement entre deux morceaux voisins, en mètres (0 à 500). Évite les trous entre deux vols. | 0 m |
 
-- **Clic droit** : retire le dernier point posé, ou la dernière ligne terminée.
-- **Annuler** dans la barre **Découpe : N ligne(s) tracée(s)**, ou la touche **Échap** : abandonne la découpe en cours.
+**Annuler**, ou la croix en haut du panneau, ferme la découpe sans rien changer.
 
-## Aucune coupe valide
+{/* CAPTURE : étape Choisir la cible de la découpe (Vers zones / Vers waylines) */}
+<Frame caption="Étape « Choisir la cible de la découpe »">
+  <img src="/images/flight-planner/decoupe-auto-cible.png" alt="Panneau Découpe multi-vol, étape cible : Vers zones, Vers waylines, bouton Retour et nombre de vols" />
+</Frame>
 
-Si aucune ligne ne traverse la zone, la coupe est refusée et le message **Aucune coupe valide** s'affiche. Le détail précise le problème, par exemple **Le premier point de la ligne est dans l'AOI** ou **Les lignes ne coupent pas l'AOI**. Tracez une ligne qui entre dans la zone et en ressort, puis cliquez à nouveau sur **Couper**.
+## Découpe manuelle
 
-{/* CAPTURE À FAIRE : message Aucune coupe valide après une ligne qui ne traverse pas la zone */}
+L'outil **Découpe multi-vol manuelle** coupe la zone active à l'aide de lignes que vous tracez.
+
+<Steps>
+  <Step title="Sélectionner la zone">
+    Rendez actif le vol qui contient la zone, puis cliquez sur la zone dans le panneau **Tâches**.
+  </Step>
+  <Step title="Ouvrir l'outil">
+    Dans la barre d'outils verticale, cliquez sur l'icône ciseaux (infobulle **Découpe multi-vol manuelle**), ou appuyez sur **S**. Une barre apparaît en haut de la carte, avec le nombre de coupes tracées.
+  </Step>
+  <Step title="Tracer une ligne de coupe">
+    Cliquez pour poser les points de la ligne. Terminez la ligne par un double-clic, ou en cliquant à nouveau sur le dernier point. La ligne doit traverser la zone de part en part : son premier et son dernier point sont hors de la zone.
+  </Step>
+  <Step title="Tracer d'autres lignes (facultatif)">
+    L'outil reste actif : tracez autant de lignes que nécessaire. La barre indique par exemple **2 coupes**.
+  </Step>
+  <Step title="Couper">
+    Cliquez sur **COUPER** dans la barre, ou appuyez sur **Entrée**.
+  </Step>
+  <Step title="Choisir la destination">
+    La fenêtre **Destination de la découpe** propose :
+
+    - **Vol** : un vol par morceau. Le vol d'origine est masqué.
+    - **Élément** : les morceaux deviennent des tâches du vol d'origine.
+
+    **Annuler** ferme la fenêtre sans couper.
+
+    Cliquez sur votre choix. La notification **Découpe effectuée** indique le nombre de vols ou de tâches créés.
+  </Step>
+</Steps>
+
+<Frame caption="Barre de découpe manuelle et lignes de coupe sur la zone">
+  <img src="/images/flight-planner/decoupe-manuelle-barre.png" alt="Barre en haut de la carte avec 2 coupes, la croix rouge et le bouton COUPER ; deux fines lignes de coupe orange qui traversent la zone" />
+</Frame>
+
+<Frame caption="Fenêtre Destination de la découpe">
+  <img src="/images/flight-planner/decoupe-destination.png" alt="Fenêtre Destination de la découpe avec les choix Vol et Élément et le bouton Annuler" />
+</Frame>
+
+### Corriger ou annuler
+
+| Geste | Effet |
+|---|---|
+| Clic droit | Retire le dernier point posé, puis la dernière ligne terminée. Quand il n'y a plus rien à retirer, quitte l'outil. |
+| **Ctrl + Z** | Retire la dernière ligne. S'il n'y en a qu'une, quitte l'outil. |
+| Croix rouge de la barre, ou **Échap** | Abandonne la découpe en cours. |
+
+### Aucune coupe valide
+
+Si aucune ligne ne coupe la zone, la découpe est refusée et la notification **Aucune coupe valide** s'affiche. Le détail précise le problème :
+
+- **Le premier point de la ligne est dans l'AOI** ou **Le dernier point de la ligne est dans l'AOI** : prolongez la ligne au-delà du contour.
+- **Les lignes ne coupent pas l'AOI** : la ligne passe à côté de la zone.
+- **Tracez au moins une ligne qui traverse la zone.** : aucune ligne n'a été tracée.
+
+Corrigez la ligne, puis cliquez à nouveau sur **COUPER**.
+
+{/* CAPTURE : notification Aucune coupe valide */}
 
 <Note>
-Si la trajectoire de la zone est figée (wayline), l'outil affiche **Découpe indisponible : trajectoire figée (wayline) — restaurez la zone pour scinder l’AOI**.
+Si la zone a été convertie en wayline, l'outil est grisé et affiche **Découpe indisponible : trajectoire figée (wayline) — restaurez la zone pour scinder l'AOI**. Faites un clic droit sur la tâche, puis **Restaurer la zone**.
 </Note>
 
 ## Voir aussi
 
 - [Dessiner les tâches](/fr/flight-planner/missions/taches)
 - [Organiser les vols](/fr/flight-planner/missions/vols)
-- [Créer une mission](/fr/flight-planner/missions/creer-une-mission)
+- [Calculer le plan de vol](/fr/flight-planner/missions/calcul-du-plan)
 - [Glossaire](/fr/flight-planner/aide/glossaire)

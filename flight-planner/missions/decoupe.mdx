@@ -1,55 +1,129 @@
 ---
 title: "Split an area"
-description: "The Manual multi-flight split tool: draw one or more cut lines on an area to divide it into several flights."
+description: "Spread an area that is too large over several flights: automatic split by duration or distance, or manual split with cut lines."
 icon: "scissors"
 ---
 
-The **Manual multi-flight split** tool cuts an area into several pieces using lines that you draw yourself. Each piece becomes a flight. Use it when an area is too large for a single flight.
+When an area is too large for a single flight (battery, fuel, range), split it into several pieces. There are two methods:
 
-## Split an area step by step
+| Method | How | When to use it |
+|---|---|---|
+| **Multi-flight split** (automatic) | Right-click the task → **Split into flights…** | You want flights that respect a maximum duration or distance. |
+| **Manual multi-flight split** | Scissors tool in the vertical bar (key **S**) | You want to choose where to cut yourself (a road, a river, a parcel boundary). |
+
+## Automatic split
+
+The automatic split needs a task (area, corridor or segment) whose strips are already calculated.
 
 <Steps>
-  <Step title="Open the flight">
-    At the top of the screen, click the tab of the flight that contains the area to split.
+  <Step title="Open the split">
+    Right-click the task, in the **Tasks** panel or on the map, then choose **Split into flights…**. The **Multi-flight split** panel opens on the left.
   </Step>
-  <Step title="Open the split tool">
-    In the vertical toolbar, click the scissors icon. The tooltip shows **Manual multi-flight split**. Shortcut: the **S** key.
+  <Step title="Set the limit per flight">
+    Choose **Duration** or **Distance** in the menu, then enter the maximum value per flight. The preview of the flights updates on the map.
   </Step>
-  <Step title="Draw the cut lines">
-    Click on the map to place the points of the line. Double-click to finish the line. Each line must cross the area from one side to the other: its first and last points are outside the area. To cut more than once, draw several lines.
+  <Step title="Adjust the options">
+    Set the options in the table below if needed. The panel shows the number of flights and the total duration (for example "Flights: 2 · Total duration: 28 min"), then for each flight its color, its duration and its distance. On the map, each future flight takes its color.
   </Step>
-  <Step title="Confirm the cut">
-    A bar appears above the map with the text **Split: N lines drawn** (for example **Split: 2 lines drawn**). Click **Cut**, or press the **Enter** key.
+  <Step title="Confirm">
+    Click **Confirm**. The button stays grayed out while the split gives a single flight: the panel then shows **Single flight — reduce duration/distance.**
   </Step>
-  <Step title="Check the result">
-    Each piece becomes a flight, with its own bands. The **Split completed** notification shows the number of flights created.
+  <Step title="Choose the result">
+    The panel asks **Choose the split target.** Click one of the two choices:
+
+    - **To areas**: each piece becomes an editable area, which recalculates. The original task is disabled.
+    - **To waylines**: each flight gets a frozen path (waypoints), which is no longer recalculated.
+
+    **Back** returns to the settings. During the operation, the panel shows **Splitting…**.
   </Step>
 </Steps>
 
-<Frame caption="The Manual multi-flight split tool (scissors) is the last tool in the vertical toolbar.">
-  <img src="/images/flight-planner/barre-outils-dessin.png" alt="Vertical drawing toolbar, with the scissors icon at the bottom" />
+<Frame caption="Multi-flight split panel, settings step">
+  <img src="/images/flight-planner/decoupe-auto-reglages.png" alt="Multi-flight split panel: Max duration / flight with AUTO, VLOS alert grayed out, Split by area, overlap, summary and two flights in blue and purple on the map, Cancel and Confirm buttons" />
 </Frame>
 
-{/* CAPTURE À FAIRE : barre « Découpe : N lignes tracées » avec les boutons Annuler et Couper, lignes de coupe dessinées sur la zone */}
+### Automatic split options
 
-## Correct or cancel
+| Option | What it does | Default |
+|---|---|---|
+| **Max duration / flight** | Flight duration not to exceed, in minutes. The **Auto** button puts back the value calculated from the endurance of the aircraft. | Calculated from the aircraft's endurance (20 min if unknown) |
+| **Max distance / flight** | Distance not to exceed, in kilometers (when **Distance** is chosen). | 5 km |
+| **VLOS alert** | Warns if a flight goes farther from the takeoff point than the radius entered (in m). VLOS means "visual line of sight" of the remote pilot. Grayed out while the flight has no takeoff point. | 2000 m |
+| **Split by area** | Splits into zones of equal size that cut the strips, each under the limit. An icon then lets you place temporary takeoff points on the map, assigned flight by flight. | Checked |
+| **Optimize flight orientation** | Recalculates the direction of the strips of each piece. Unchecked, each flight keeps the orientation of the original flight. Offered only with **Split by area**. | Unchecked |
+| **m overlap between flights** | Overlap between two neighboring pieces, in meters (0 to 500). Avoids gaps between two flights. | 0 m |
 
-- **Right-click**: removes the last point placed, or the last finished line.
-- **Cancel** in the **Split: N line(s) drawn** bar, or the **Esc** key: stops the current split.
+**Cancel**, or the cross at the top of the panel, closes the split without changing anything.
 
-## No valid cut
+<Frame caption="“Choose the split target” step">
+  <img src="/images/flight-planner/decoupe-auto-cible.png" alt="Multi-flight split panel, target step: To areas, To waylines, Back button and number of flights" />
+</Frame>
 
-If no line crosses the area, the cut is refused and the message **No valid cut** appears. The details explain the problem, for example **The first point of the line is inside the AOI** or **The lines do not cut the AOI**. Draw a line that enters the area and comes out again, then click **Cut** again.
+## Manual split
 
-{/* CAPTURE À FAIRE : message Aucune coupe valide après une ligne qui ne traverse pas la zone */}
+The **Manual multi-flight split** tool cuts the active area using lines that you draw.
+
+<Steps>
+  <Step title="Select the area">
+    Make the flight that contains the area active, then click the area in the **Tasks** panel.
+  </Step>
+  <Step title="Open the tool">
+    In the vertical toolbar, click the scissors icon (tooltip **Manual multi-flight split**), or press **S**. A bar appears at the top of the map, with the number of cuts drawn.
+  </Step>
+  <Step title="Draw a cut line">
+    Click to place the points of the line. Finish the line with a double-click, or by clicking the last point again. The line must cross the area from one side to the other: its first and last points are outside the area.
+  </Step>
+  <Step title="Draw more lines (optional)">
+    The tool stays active: draw as many lines as needed. The bar shows, for example, **2 cuts**.
+  </Step>
+  <Step title="Cut">
+    Click **Cut** in the bar, or press **Enter**.
+  </Step>
+  <Step title="Choose the destination">
+    The **Split destination** window offers:
+
+    - **Flight**: one flight per piece. The original flight is hidden.
+    - **Element**: the pieces become tasks of the original flight.
+
+    **Cancel** closes the window without cutting.
+
+    Click your choice. The **Split completed** notification shows the number of flights or tasks created.
+  </Step>
+</Steps>
+
+<Frame caption="Manual split bar and cut lines on the area">
+  <img src="/images/flight-planner/decoupe-manuelle-barre.png" alt="Bar at the top of the map with 2 cuts, the red cross and the Cut button; two thin orange cut lines crossing the area" />
+</Frame>
+
+<Frame caption="Split destination window">
+  <img src="/images/flight-planner/decoupe-destination.png" alt="Split destination window with the Flight and Element choices and the Cancel button" />
+</Frame>
+
+### Correct or cancel
+
+| Gesture | Effect |
+|---|---|
+| Right click | Removes the last point placed, then the last finished line. When there is nothing left to remove, leaves the tool. |
+| **Ctrl + Z** | Removes the last line. If there is only one, leaves the tool. |
+| Red cross of the bar, or **Esc** | Abandons the split in progress. |
+
+### No valid cut
+
+If no line cuts the area, the split is refused and the **No valid cut** notification appears. The detail says what the problem is:
+
+- **The first point of the line is inside the AOI** or **The last point of the line is inside the AOI**: extend the line beyond the outline.
+- **The lines do not cut the AOI**: the line passes beside the area.
+- **Draw at least one line that crosses the area.**: no line was drawn.
+
+Fix the line, then click **Cut** again.
 
 <Note>
-If the area's trajectory is frozen (wayline), the tool shows **Split unavailable: frozen trajectory (wayline) — restore the area to split the AOI**.
+If the area has been converted to a wayline, the tool is grayed out and shows **Split unavailable: frozen trajectory (wayline) — restore the area to split the AOI**. Right-click the task, then **Restore area**.
 </Note>
 
 ## See also
 
 - [Draw tasks](/flight-planner/missions/taches)
 - [Organize flights](/flight-planner/missions/vols)
-- [Create a mission](/flight-planner/missions/creer-une-mission)
+- [Calculate the flight plan](/flight-planner/missions/calcul-du-plan)
 - [Glossary](/flight-planner/aide/glossaire)

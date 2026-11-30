@@ -1,83 +1,125 @@
 ---
 title: "Météo"
-description: "Consulter le lever et le coucher du soleil, les METAR et les TAF d'un aéroport ou du vol actif, à une date donnée."
+description: "Consulter les heures de lever et de coucher du soleil, les METAR et les TAF autour de votre zone de vol ou d'un aéroport précis, pour une date donnée."
 icon: "cloud-sun"
 ---
 
-L'écran **Météo** rassemble les informations utiles avant de voler : heures de lumière du jour, dernier METAR et TAF de l'aéroport concerné. Vous pouvez regarder le vol actif ou chercher n'importe quel aéroport par son code OACI.
+L'écran **Météo** rassemble ce qu'il faut savoir avant de voler :
 
-<Frame caption="L'écran Météo, pour le vol actif corte-lot3">
-  <img src="/images/flight-planner/meteo.png" alt="Écran Météo avec la fenêtre du jour, les METAR et TAF et la barre de recherche" />
+- les **heures de lumière du jour** sur votre zone ;
+- les **METAR** : le bulletin météo observé, publié par les aéroports, en général toutes les 30 minutes ;
+- les **TAF** : la prévision météo d'un aéroport pour les prochaines heures.
+
+Vous pouvez regarder les aéroports proches de votre vol, ou chercher n'importe quel aéroport. Les bulletins viennent du serveur Helix : il faut être connecté.
+
+<Frame caption="L'écran Météo : le vol actif à gauche, un aéroport à droite">
+  <img src="/images/flight-planner/meteo.png" alt="Écran Météo avec la barre de recherche, la fenêtre du jour, les METAR et les TAF" />
 </Frame>
 
-## Ouvrir la météo
+## Ouvrir et fermer la météo
 
-1. Repérez la rangée des vols en haut de la mission, au-dessus de la carte.
-2. Cliquez sur l'icône **nuage et soleil**, à gauche du bouton **Import**. Son infobulle indique **Météo**.
-3. L'écran **Météo** s'ouvre pour le vol sélectionné.
-
-Pour revenir à la mission, cliquez sur la croix **×** en haut à droite de l'écran.
+<Steps>
+  <Step title="Ouvrir">
+    Dans la barre du haut de la mission, à gauche du bouton **Import**, cliquez sur l'icône nuage et soleil (infobulle **Météo**).
+  </Step>
+  <Step title="Actualiser">
+    Cliquez sur **Actualiser**, en haut à droite, pour recharger les bulletins. Le bouton est grisé tant que le vol n'a ni tâche ni aéroport choisi.
+  </Step>
+  <Step title="Fermer">
+    Cliquez sur la croix en haut à droite, ou appuyez sur **Échap**.
+  </Step>
+</Steps>
 
 ## Lire l'écran
 
-**La barre du haut** affiche le titre **Météo** et le nom du vol concerné. Le bouton **Actualiser** recharge les données.
+**La barre du haut** montre le titre **Météo**, le nom du vol actif au centre (sur fond vert quand le vol a au moins une tâche), puis **Actualiser** et la croix.
 
-**La barre de sélection** contient :
+**La barre de sélection** contient quatre champs :
 
-- le bouton vert au nom du vol actif ;
-- le champ de recherche **ICAO (ex. LFPG) ou « lat, lon »…** ;
-- le champ **Départ (ICAO)** ;
-- le champ **Arrivée (ICAO)** ;
-- le champ **Date de vol**.
+| Champ | À quoi il sert |
+|---|---|
+| **ICAO (ex. LFPG) ou « lat, lon »…** | Chercher un aéroport par son code OACI, son nom ou son pays. |
+| **Départ (ICAO)** | L'aéroport de départ. |
+| **Arrivée (ICAO)** | L'aéroport d'arrivée. |
+| **Date de vol** | Le jour à étudier. Par défaut, la date du jour. Effacée (**Temps réel**), l'écran suit le moment présent. |
 
-**La fenêtre du jour** affiche, pour la date choisie :
+### Colonne du vol actif (à gauche)
 
-- **Lever du soleil** ;
-- **Coucher du soleil** ;
-- **Midi solaire** ;
-- **Durée d'ensoleillement**, en heures et minutes.
+- **La carte du vol** : nom du vol et heure UTC actuelle. Si le vol est vide, elle dit **Aucun vol actif** et propose d'ajouter au moins une géométrie au vol actif.
+- **FENÊTRE DU JOUR** : pour le centre de votre zone, **Lever du soleil**, **Coucher du soleil**, **Midi solaire** et **Durée d'ensoleillement**. Les heures sont données en UTC. Près des pôles, l'écran peut afficher **Jour polaire — le soleil ne se couche pas.** ou **Nuit polaire — le soleil ne se lève pas.**
+- **METAR** puis **TAF** : les bulletins des aéroports proches de votre zone (jusqu'à 12, dans un rayon d'environ 25 km autour de la zone). Si rien n'est disponible, l'écran l'écrit (par exemple **Pas de données METAR pour le vol actif.**). Pendant le chargement, il affiche **Chargement…**
 
-Les heures sont données en UTC. L'heure UTC actuelle s'affiche à droite du nom du vol.
+### Colonne de l'aéroport (à droite)
 
-**Les blocs METAR et TAF** affichent le dernier bulletin reçu pour l'aéroport. Si aucun bulletin n'est disponible, l'écran l'indique, par exemple **Pas de données METAR pour le vol actif.**
+Elle apparaît dès qu'un code à quatre lettres est saisi dans **Départ (ICAO)** ou **Arrivée (ICAO)**. Elle montre l'aéroport (code, nom, coordonnées), puis ses METAR et ses TAF. Deux boutons, **Décollage** et **Atterrissage**, choisissent l'aéroport affiché ; l'un est grisé tant que son champ ne contient pas un code valide.
 
-Les sources sont indiquées en bas de l'écran : les METAR et TAF viennent d'AVWX, et les données des aéroports viennent d'OpenAIP.
+## Lire un bulletin
+
+Chaque bulletin est une carte :
+
+- **METAR** : le code de l'aéroport, une pastille de catégorie de vol (**VFR**, **MVFR**, **IFR** ou **LIFR**, de la meilleure à la plus mauvaise, selon la visibilité et la hauteur des nuages), l'heure d'observation, puis la **Visibilité**, la **Température** (avec la rosée), le **QNH** (la pression) et le **Vent**. **CAVOK** veut dire « ciel dégagé, bonne visibilité ». **NOSIG** veut dire « pas de changement prévu ».
+- **TAF** : le code de l'aéroport, l'heure d'émission, la période de validité, puis les **Conditions initiales** et les changements attendus (BECMG, TEMPO).
+
+Le bouton **`</> brut`**, en haut à droite d'une carte, affiche le texte d'origine du bulletin tel que le publie l'aéroport. **← décodé** revient à la lecture simple. Si un bulletin ne peut pas être lu, la carte indique **METAR non décodable.** ou **TAF non décodable.**
+
+Les sources sont rappelées en bas de l'écran : METAR et TAF d'AVWX, relayés par le serveur Helix, et données des aéroports d'OpenAIP.
 
 ## Chercher un aéroport
 
-1. Dans le champ **ICAO (ex. LFPG) ou « lat, lon »…**, tapez le code OACI de l'aéroport, par exemple **LFKC**.
-2. Ou tapez une position sous la forme « latitude, longitude ».
-3. Choisissez le résultat dans la liste. Si rien ne correspond, l'écran affiche **Aucun résultat.**
-
-Pendant la recherche, le champ affiche **Recherche…**.
+<Steps>
+  <Step title="Taper dans la recherche">
+    Dans le champ **ICAO (ex. LFPG) ou « lat, lon »…**, tapez le code OACI (par exemple **LFKC**) ou une partie du nom.
+  </Step>
+  <Step title="Choisir un résultat">
+    Jusqu'à cinq propositions s'affichent, avec le code, le nom et le pays. Cliquez sur celle qui convient. S'il n'y en a pas, l'écran affiche **Aucun résultat.** Pendant la recherche, il affiche **Recherche…**
+  </Step>
+  <Step title="Lire le résultat">
+    L'aéroport choisi remplit **Départ (ICAO)** (ou **Arrivée (ICAO)** si l'onglet **Atterrissage** est sélectionné), et la colonne de droite apparaît.
+  </Step>
+</Steps>
 
 ## Départ et arrivée
 
-Les champs **Départ (ICAO)** et **Arrivée (ICAO)** permettent d'afficher la météo des aéroports de départ et d'arrivée :
+Vous pouvez aussi remplir directement **Départ (ICAO)** et **Arrivée (ICAO)** : tapez le code ou le nom, puis cliquez sur une proposition. La petite croix d'un champ le vide.
 
-1. Saisissez le code OACI de l'aéroport de départ dans **Départ (ICAO)**.
-2. Saisissez le code OACI de l'aéroport d'arrivée dans **Arrivée (ICAO)**.
+<Note>
+Si le point de décollage de votre vol est rattaché à un aéroport, **Départ (ICAO)** est rempli automatiquement.
+</Note>
 
 ## Choisir la date de vol
 
-Le champ **Date de vol** détermine le jour analysé. Changez-la pour voir les heures de lumière et les bulletins d'un autre jour.
+<Steps>
+  <Step title="Ouvrir le calendrier">
+    Cliquez sur **Date de vol**. Un calendrier s'ouvre, avec les flèches pour changer de mois.
+  </Step>
+  <Step title="Choisir un jour">
+    Cliquez sur le jour voulu. Les bulletins et les heures de lumière se mettent à jour.
+  </Step>
+  <Step title="Revenir à aujourd'hui ou au temps réel">
+    En bas du calendrier, **Aujourd'hui** choisit la date du jour. **Temps réel** efface la date : l'écran suit alors le moment présent. La petite croix du champ fait la même chose.
+  </Step>
+</Steps>
 
-Le texte sous la fenêtre indique ce qui est disponible pour la date choisie :
+La date est mémorisée pour la mission.
 
-- **METAR filtrés sur la journée UTC ; TAF actuel applicable.** Pour aujourd'hui.
-- **METAR indisponibles (jour à venir) ; TAF actuel affiché.** Pour un jour futur.
-- **METAR du jour filtrés ; TAF actuel non représentatif.** Pour un jour passé.
-- **Aucune donnée disponible (date au-delà de l'horizon TAF).** Si la date est trop éloignée.
+Ce que l'écran affiche selon la date :
+
+| Date | Bulletins affichés |
+|---|---|
+| Aujourd'hui ou jour passé | METAR et TAF. |
+| Dans les 36 prochaines heures | TAF seulement : les METAR n'existent pas avant le jour même. |
+| Plus tard | Aucun bulletin (la prévision ne va pas aussi loin). Seules les heures de lumière restent affichées. |
+
+<Frame caption="Le calendrier de la Date de vol, avec Aujourd'hui et Temps réel en bas">
+  <img src="/images/flight-planner/meteo-calendrier.png" alt="Calendrier de choix de la date de vol avec les boutons Aujourd'hui et Temps réel" />
+</Frame>
 
 <Tip>
-Actualisez l'écran avant le départ. Les bulletins météo changent régulièrement, et le bouton **Actualiser** récupère les derniers.
+Actualisez l'écran juste avant le départ : les bulletins changent régulièrement et **Actualiser** récupère les derniers.
 </Tip>
-
-{/* CAPTURE À FAIRE : écran Météo avec Départ et Arrivée renseignés et une date future (message « METAR indisponibles (jour à venir) ») */}
 
 ## Voir aussi
 
+- [Naviguer sur la carte 3D](/fr/flight-planner/carte/navigation-3d)
 - [Fonds de carte et couches](/fr/flight-planner/carte/fonds-et-couches)
-- [Mesurer sur la carte](/fr/flight-planner/carte/mesures)
-- [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides)
 - [Organiser les vols](/fr/flight-planner/missions/vols)

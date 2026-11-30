@@ -1,69 +1,112 @@
 ---
 title: "Measure on the map"
-description: "Measure a distance, an area, an elevation or an elevation profile directly on the map, and read the status bar."
+description: "Search for a place, measure a distance, an area or an altitude, and show the elevation profile, right on the map."
 icon: "ruler"
 ---
 
-The measurement tools let you check a distance, an area or the terrain directly on the map, without leaving the mission. They are at the top right of the map.
+The measure bar helps you find a place and check a distance, an area or the relief without leaving the mission. It is at the top right of the map, to the left of the vertical **Map / Sources** bar.
 
-## Use a measurement tool
+It has five buttons, from left to right:
+
+| Button (tooltip) | What it is for |
+|---|---|
+| **Search for a place** (magnifier) | Takes the camera to a city, an airport or coordinates. |
+| **Distance** | Measures the length of a path laid point by point. |
+| **Area** | Measures the area enclosed by your points. |
+| **Altitude** | Gives the terrain altitude where you click. |
+| **Elevation profile** | Shows or hides the profile of the flight plan. |
+
+<Frame caption="The measure bar at the top right of the map">
+  <img src="/images/flight-planner/barre-outils-mesure.png" alt="Measure bar: place search, Distance, Area, Altitude, Elevation profile" />
+</Frame>
+
+## Search for a place
 
 <Steps>
-  <Step title="Choose the tool">
-    Click the icon of the tool you want in the measurement toolbar: **Distance**, **Area**, **Altitude** or **Elevation profile**.
+  <Step title="Open the search">
+    Click the magnifier (**Search for a place**). A field opens under the bar, with the example text "Ajaccio, Chamonix, 41.92 8.74…".
   </Step>
-  <Step title="Measure on the map">
-    For **Distance**, **Area** and **Altitude**, click the map to place the points of the measurement. The result appears as you go. **Elevation profile** shows or hides with a single click on its icon.
+  <Step title="Type the place">
+    Type at least two letters: the name of a city, a village or a place. Up to five suggestions appear. You can also type coordinates: latitude then longitude, separated by a space, a comma or a semicolon (for example "41.92 8.74"). The letters N, S, E or W before or after a number are accepted.
   </Step>
-  <Step title="Turn the tool off">
-    Click the icon of the active tool again. The map goes back to normal.
+  <Step title="Go to the place">
+    Click a suggestion, or press **Enter** to take the first one. The map moves and the search closes.
   </Step>
 </Steps>
 
-<Frame caption="Measurement toolbar at the top right of the map">
-  <img src="/images/flight-planner/barre-outils-mesure.png" alt="Measurement toolbar: Distance, Area, Altitude, Elevation profile" />
+<Note>
+If the online search does not answer, the message **Search unavailable.** appears. Coordinates always work. Place names come from GeoNames (credited at the bottom of the list). To close the search without choosing, click elsewhere or press **Esc**.
+</Note>
+
+<Frame caption="The place search open under the measure bar">
+  <img src="/images/flight-planner/recherche-lieu.png" alt="Place search field with a list of suggestions under the measure bar" />
 </Frame>
 
-## The four tools
+## Measure a distance or an area
 
-| Tool | What it does |
-|---|---|
-| **Distance** | Measures the length of a line you draw point by point on the map. |
-| **Area** | Measures the area of a zone bounded by the points you place. |
-| **Altitude** | Shows the terrain altitude at the place you click. |
-| **Elevation profile** | Shows or hides the elevation profile. |
+<Steps>
+  <Step title="Choose the tool">
+    Click **Distance** or **Area**. The button lights up green.
+  </Step>
+  <Step title="Place the points">
+    Click the map to place the first point, then the next ones. A line follows the cursor and the result updates as you go.
+  </Step>
+  <Step title="Finish">
+    **Double-click** to confirm the measurement. You need at least **2 points** for a distance and **3 points** for an area. Once confirmed, the measurement stays on screen.
+  </Step>
+  <Step title="Fix it or start again">
+    A **right-click** removes the last point you placed. A new click, after a confirmed measurement, starts a new one.
+  </Step>
+  <Step title="Turn the tool off">
+    Click the lit button again. The measurement disappears and the map goes back to normal.
+  </Step>
+</Steps>
 
-{/* CAPTURE À FAIRE : result shown for the Distance tool (value read on the map) */}
-{/* CAPTURE À FAIRE : result shown for the Area tool */}
-{/* CAPTURE À FAIRE : result shown for the Altitude tool and for the Elevation profile */}
+What you read:
+
+| Tool | Result shown | Units |
+|---|---|---|
+| **Distance** | The total length of the path, followed by the **bearing** of the last leg (0 to 359°, 0° = north). | m below 1,000 m, km above |
+| **Area** | The area of the zone, computed on the surface of the Earth (not on a flat plane). | m², ha from 1 ha, km² from 100 ha |
+
+<Frame caption="A distance measured on the map, with its bearing">
+  <img src="/images/flight-planner/mesure-distance.png" alt="Distance measurement: three yellow points joined by a line, with the length and bearing label" />
+</Frame>
+
+<Frame caption="An area measured on the map">
+  <img src="/images/flight-planner/mesure-surface.png" alt="Area measurement: closed outline with orange points, with the area label in hectares" />
+</Frame>
+
+## Get the altitude of a point
+
+<Steps>
+  <Step title="Choose the tool">
+    Click **Altitude**. The button lights up.
+  </Step>
+  <Step title="Click the terrain">
+    Click where you want. A green marker is placed, with a label just above it, for example "AMSL 134 m · HAE 183 m": the ground altitude above sea level (**AMSL**) and its height above the GPS ellipsoid (**HAE**). The status bar at the bottom of the screen follows the cursor, not the marker (see [Navigate the 3D map](/flight-planner/carte/navigation-3d)).
+  </Step>
+  <Step title="Clear the marker">
+    Click **Altitude** again to remove the marker.
+  </Step>
+</Steps>
+
+The result depends on the active terrain sources. See [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides).
+
+## The elevation profile
+
+Click **Elevation profile** to show or hide the profile of your flight plan: the aircraft altitude along the path, against the terrain. You need to have drawn an area and computed a plan. Otherwise the message "Draw an area and compute a plan to see the profile." appears. This button does not change the measure tool in use.
 
 ## Good to know
 
-- **One tool at a time.** Choosing **Distance**, **Area** or **Altitude** turns off the previous tool.
-- **Measurements are not kept.** When you turn the tool off or switch to another one, the measurement disappears. Note the result if you need it.
-- **Unavailable during the simulation.** **Distance**, **Area** and **Altitude** are greyed out while the simulation is displayed; the tooltip then reads "Unavailable during simulation". **Elevation profile** stays available.
-
-## The status bar
-
-The bar at the bottom of the screen always shows reference values:
-
-| Field | What it shows |
-|---|---|
-| **Zoom** | The map's zoom level. |
-| **View** | The area of the map currently visible. |
-| **UTM** | The UTM zone and its EPSG code. |
-| **Lat** / **Lon** | The coordinates of the point under the cursor. |
-| **AMSL** | The altitude above mean sea level. |
-| **HAE** | The altitude above the ellipsoid. |
-| **Area** | The area of the drawn zone. |
-
-<Frame caption="Status bar at the bottom of the screen">
-  <img src="/images/flight-planner/mission-vue-generale.png" alt="Open mission with the status bar at the bottom of the screen" />
-</Frame>
+- **One tool at a time.** Choosing **Distance**, **Area** or **Altitude** turns off the previous one. Turning on a drawing tool also turns off the measure tool.
+- **Measurements are not kept.** When you turn the tool off or switch tools, the measurement disappears. Note the result if you need it.
+- **Not available during the simulation.** **Distance**, **Area** and **Altitude** are greyed out while the simulation is shown (tooltip "Unavailable during simulation"). The place search and the **Elevation profile** stay available.
 
 ## See also
 
-- [Map backgrounds and layers](/flight-planner/carte/fonds-et-couches)
+- [Navigate the 3D map](/flight-planner/carte/navigation-3d)
+- [Basemaps and layers](/flight-planner/carte/fonds-et-couches)
 - [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides)
-- [Draw the tasks](/flight-planner/missions/taches)
+- [Draw tasks](/flight-planner/missions/taches)
 - [Glossary](/flight-planner/aide/glossaire)

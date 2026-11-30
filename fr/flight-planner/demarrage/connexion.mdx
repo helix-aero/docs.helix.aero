@@ -1,62 +1,140 @@
 ---
 title: "Se connecter"
-description: "Ouvrir Helix Flight Planner, se connecter avec son compte Helix Aero et comprendre la licence, l'état en ligne et la déconnexion."
+description: "Ouvrir Helix Flight Planner, se connecter avec son compte Helix Aero, comprendre la licence, l'état de synchronisation et les mises à jour."
 icon: "plane"
 ---
 
-Le Flight Planner demande un compte **Helix Aero** au lancement. Une fois connecté, vous pouvez créer et synchroniser vos missions.
+Le Flight Planner demande un compte **Helix Aero** au lancement. Une fois connecté, vous pouvez créer vos missions, les calculer et les synchroniser avec votre compte.
 
-## Ouvrir l'application
+## Premier lancement
 
-1. Lancez **Helix Flight Planner**.
-2. L'écran **Connexion** s'affiche.
-3. Saisissez votre **adresse e-mail** puis votre **mot de passe**.
-4. Cliquez sur **Se connecter**.
+Au tout premier lancement, un écran d'accueil **Bienvenue sur AERO Flight Planner** s'affiche.
 
-<Frame caption="Écran Connexion">
-  <img src="/images/flight-planner/login.png" alt="Écran Connexion de Helix Flight Planner avec les champs Adresse e-mail et Mot de passe, la case Se souvenir de moi et le bouton Se connecter" />
+1. Dans le champ **Langue**, choisissez **Français** ou **English**. Le français est proposé par défaut.
+2. Cliquez sur **COMMENCER**.
+
+Vous pourrez changer la langue plus tard dans **Réglages → Préférences**. Voir [Réglages](/fr/flight-planner/reglages).
+
+<Frame caption="Écran d'accueil du premier lancement">
+  <img src="/images/flight-planner/accueil-premier-lancement.png" alt="Écran Bienvenue sur AERO Flight Planner avec le choix de la langue et le bouton Commencer" />
 </Frame>
 
-## Les champs de l'écran Connexion
+## Se connecter
 
-| Élément | Rôle |
-|---|---|
-| **Adresse e-mail** | L'adresse de votre compte Helix Aero. |
-| **Mot de passe** | Le mot de passe de ce compte. Cliquez sur l'icône œil pour l'afficher ou le masquer (**Afficher le mot de passe** / **Masquer le mot de passe**). |
-| **Se souvenir de moi** | Case à cocher, cochée par défaut. |
-| **Se connecter** | Lance la connexion. |
+<Steps>
+  <Step title="Ouvrir l'écran Connexion">
+    Lancez **Helix Flight Planner**. L'écran **Connexion** s'affiche, avec le message « Utilisez votre compte Helix Aero. » et le rappel « La page de connexion Helix s'ouvre dans votre navigateur : mot de passe enregistré, Google ou Apple. »
+  </Step>
+  <Step title="Choisir de rester connecté (facultatif)">
+    La case **Se souvenir de moi** est cochée par défaut. Décochez-la si vous ne voulez pas que l'application garde votre session.
+  </Step>
+  <Step title="Cliquer sur Se connecter">
+    Votre navigateur s'ouvre sur la page de connexion Helix. Vous n'avez pas à saisir votre mot de passe dans l'application : vous le faites sur cette page, avec votre mot de passe, Google ou Apple.
+  </Step>
+  <Step title="Terminer dans le navigateur">
+    L'application affiche « Terminez la connexion dans votre navigateur. Helix se connecte tout seul ensuite. ». Une fois la connexion validée sur la page, revenez à l'application : elle s'ouvre sur le tableau de bord.
+  </Step>
+</Steps>
+
+<Frame caption="Écran Connexion">
+  <img src="/images/flight-planner/login.png" alt="Écran Connexion de Helix Flight Planner avec le texte d'aide, la case Se souvenir de moi et le bouton Se connecter" />
+</Frame>
+
+| Élément | Ce qu'il fait | Par défaut |
+|---|---|---|
+| **Se souvenir de moi** | Garde votre session ouverte d'un lancement à l'autre. | Cochée |
+| **Se connecter** | Ouvre la page de connexion dans votre navigateur. | — |
+| **Rouvrir la page de connexion** | Remplace **Se connecter** tant que l'application attend. Rouvre la page si vous l'avez fermée. | — |
+| **Annuler** | Abandonne la connexion en cours. | — |
 
 <Note>
 En vous connectant, vous acceptez les conditions d'utilisation d'Helix.
 </Note>
 
+### Si la connexion ne se termine pas
+
+| Message | Que faire |
+|---|---|
+| **Connexion annulée dans le navigateur.** | Cliquez de nouveau sur **Se connecter**. |
+| **La connexion a expiré. Cliquez de nouveau sur « Se connecter ».** | Recommencez : la page doit être validée dans le temps imparti. |
+| **Impossible de préparer la connexion sur cet ordinateur. Réessayez.** | Cliquez de nouveau sur **Se connecter**. |
+| **Impossible de joindre le serveur.** ou **Serveur injoignable. Vérifiez votre connexion, puis réessayez.** | Vérifiez votre accès internet, puis réessayez. |
+| **Votre session a expiré. Reconnectez-vous.** | Reconnectez-vous normalement. |
+| **Échec de la connexion. Réessayez.** | Réessayez. Si cela persiste, contactez le support. |
+
+### Vérification en deux étapes
+
+Si votre compte demande une vérification en deux étapes, l'application peut afficher l'écran **Vérification en deux étapes**. Saisissez le code à 6 chiffres de votre application d'authentification (ou un code de récupération) dans **Code de vérification**, puis cliquez sur **Vérifier**. Le lien **Retour à la connexion** revient à l'écran précédent. Après trop d'essais ratés, reconnectez-vous pour obtenir une nouvelle vérification.
+
+### Nouvelles conditions à accepter
+
+Quand de nouvelles conditions d'utilisation entrent en vigueur, l'écran **Nouvelles conditions à accepter** apparaît. Cliquez sur **Ouvrir le portail**, acceptez-les, puis revenez et cliquez sur **J'ai accepté**.
+
 ## Licence nécessaire
 
-Un compte ne suffit pas : il faut une **licence active** pour planifier. Si le compte n'a pas de licence valide, l'application affiche **Licence requise** et vous propose **Gérer ma licence**.
+Un compte ne suffit pas : il faut une **licence active** pour planifier. Si votre compte n'a pas de licence valide (aucune licence, ou licence expirée), l'application reste sur l'écran **Connexion** et affiche, au-dessus de la case **Se souvenir de moi** : « Licence non validée pour ce poste. Vérifiez que votre compte dispose d'une licence active, puis réessayez. »
 
-Le type de licence et son état se consultent dans **Réglages → Licence**. Voir [Réglages](/fr/flight-planner/reglages).
+<Frame caption="Écran Connexion : licence non validée">
+  <img src="/images/flight-planner/licence-requise.png" alt="Écran Connexion avec le message Licence non validée pour ce poste, la case Se souvenir de moi et le bouton Se connecter" />
+</Frame>
+
+Vérifiez votre licence sur le portail Helix ou auprès de votre administrateur, puis cliquez de nouveau sur **Se connecter**.
+
+Autres messages possibles à la connexion :
+
+- **Limite de postes atteinte. Aucun siège machine disponible** : votre licence est déjà utilisée sur le nombre maximal d'ordinateurs. Libérez un poste depuis le portail ou contactez votre administrateur.
 
 <Warning>
-Pour activer un nouveau poste, connectez-vous une première fois en ligne. La machine est enregistrée sur votre licence à ce moment-là.
+Pour activer un nouvel ordinateur, connectez-vous une première fois avec une connexion internet. Sans internet, l'application affiche : « Connexion Internet requise pour activer ce poste. »
 </Warning>
 
-## En ligne ou hors ligne
+### Travailler sans internet
 
-En haut à droite de la fenêtre, un indicateur affiche l'état de la connexion :
+Une fois votre poste activé, l'application reste utilisable hors ligne pendant 7 jours après la dernière vérification de la licence. Au-delà, il faut se reconnecter. Si l'application affiche **Non connecté : connectez-vous pour calculer un vol.**, votre session est fermée : reconnectez-vous.
 
-- **En ligne** : l'application est connectée à votre compte Helix Aero.
-- **Hors ligne** : la connexion est coupée. Vos modifications sont mises en attente, et le message indique leur nombre (**Hors ligne — n opération(s) en file**).
+## Voir l'état de la synchronisation
 
-À côté, l'icône de synchronisation indique si vos missions sont bien synchronisées.
+En haut à droite de la fenêtre (sur le tableau de bord comme dans une mission), un petit nuage affiche l'état de la synchronisation de vos missions avec votre compte :
 
-{/* CAPTURE À FAIRE : zone en haut à droite de la fenêtre avec les indicateurs En ligne / Hors ligne et l'icône de synchronisation */}
+| Libellé | Ce que ça veut dire |
+|---|---|
+| **Connexion…** | L'application se connecte. |
+| **Synchronisation…** | Vos missions sont envoyées ou récupérées. |
+| **Synchronisé** | Tout est à jour. |
+| **Non synchronisé** | Aucune synchronisation n'a encore abouti depuis le lancement. |
+| **Hors ligne** | La connexion est coupée. Vos modifications restent sur l'ordinateur et partiront au retour de la connexion. |
+| **Erreur sync** | La dernière synchronisation a échoué. Vérifiez votre connexion et patientez. |
+
+<Frame caption="Dans une mission : cloche (ici avec une notification), indicateur de synchronisation et roue dentée">
+  <img src="/images/flight-planner/barre-du-haut.png" alt="Haut droit de la fenêtre avec la cloche et son badge, l'indicateur Synchronisé et la roue dentée des Réglages" />
+</Frame>
+
+Le point de couleur à côté du nuage est vert quand tout est à jour, de couleur d'alerte en cas d'erreur, et gris sinon.
+
+## Mettre à jour l'application
+
+L'application vérifie seule s'il existe une nouvelle version. Quand c'est le cas, un bandeau **Mise à jour disponible** s'affiche, avec le numéro de version.
+
+<Steps>
+  <Step title="Cliquer sur Installer">
+    L'application télécharge la mise à jour (**Téléchargement…**).
+  </Step>
+  <Step title="Laisser redémarrer">
+    L'application redémarre automatiquement pour terminer l'installation.
+  </Step>
+</Steps>
+
+- **Plus tard** reporte l'installation. Quand le nombre de reports est limité, le bouton affiche combien il en reste, par exemple **Plus tard (2 restants)**.
+- Le bandeau **Mise à jour obligatoire** n'a plus de report possible : « Vous avez reporté cette mise à jour le nombre de fois autorisé. » Installez-la pour continuer. Si une mise à jour obligatoire reste en attente depuis plus de 7 jours, il faut être connecté à internet pour l'installer.
+- Si le téléchargement échoue, le bouton devient **Réessayer**.
+- Si l'application affiche « Cette version de Helix n'est plus acceptée par le serveur de synchronisation », la synchronisation est suspendue jusqu'à la mise à jour. La planification hors ligne reste disponible.
+
+Vous pouvez aussi lancer la vérification vous-même dans **Réglages → Mises à jour**. Une licence active est nécessaire. Voir [Réglages](/fr/flight-planner/reglages#mises-à-jour).
 
 ## Se déconnecter
 
-1. Ouvrez **Réglages** puis l'onglet **Compte**.
-2. Cliquez sur **Se déconnecter**.
-
-Voir [Réglages](/fr/flight-planner/reglages) pour le détail des onglets.
+1. Ouvrez **Réglages** (la roue dentée en haut à droite), puis la section **Compte**.
+2. Cliquez sur **Se déconnecter**. L'application revient aussitôt à l'écran **Connexion**, sans demander de confirmation.
 
 ## Voir aussi
 

@@ -1,118 +1,138 @@
 ---
 title: "Votre première mission en 10 minutes"
-description: "Créez une mission, dessinez une zone, choisissez un capteur, contrôlez le résultat et exportez le plan de vol, de bout en bout."
+description: "Créez une mission, ajoutez un vol, dessinez une zone, choisissez un capteur, contrôlez le résultat et exportez le plan de vol, de bout en bout."
 icon: "rocket"
 ---
 
-Cette page vous guide pas à pas, de la création d'une mission jusqu'à l'export du plan de vol. Il vous faut une connexion active et un capteur disponible dans le catalogue. Les exemples utilisent la mission « Corse - Haute-Corse lot 3 » et le capteur **DJI Matrice 4E (Wide)**.
+Cette page vous guide pas à pas, de la création d'une mission jusqu'à l'export du plan de vol. Chaque étape renvoie vers la page qui détaille les options.
+
+Avant de commencer, vérifiez que vous êtes connecté avec une licence active (voir [Se connecter](/fr/flight-planner/demarrage/connexion)) et que l'application affiche le tableau de bord.
 
 <Steps>
   <Step title="Créer la mission">
-    Sur le tableau de bord, onglet **MISSIONS**, cliquez sur **+ NOUVELLE MISSION**.
+    Sur le tableau de bord, onglet **MISSIONS**, cliquez sur **+ NOUVELLE MISSION**. Une fenêtre s'ouvre sur l'étape **Informations**.
 
-    Dans l'étape **01 Informations**, saisissez un nom dans le champ **NOM DE LA MISSION**, puis cliquez sur **SUIVANT**.
+    Saisissez un nom dans **NOM DE LA MISSION**, par exemple « Carrière Nord ». Le nom est obligatoire : **SUIVANT** reste grisé tant qu'il est vide. Cliquez sur **SUIVANT**.
 
-    <Frame caption="Étape 01 Informations, avec un nom saisi">
+    <Frame caption="Étape Informations, avec un nom saisi">
       <img src="/images/flight-planner/nouvelle-mission-nom.png" alt="Étape Informations de la fenêtre Nouvelle mission, avec un nom de mission saisi et le bouton SUIVANT" />
     </Frame>
   </Step>
 
   <Step title="Choisir le lieu (facultatif)">
-    L'étape **02 Lieu** sert à pré-centrer la carte. Le champ est **facultatif** : vous pouvez le laisser vide.
+    L'étape **Lieu** sert à pré-centrer le globe sur votre zone de travail. Elle est **optionnelle** (« LIEU — optionnel ») : vous pouvez la laisser vide.
 
-    Tapez une ville ou des coordonnées, par exemple « Corte », puis choisissez la proposition dans la liste. Le globe se pré-centre sur ce lieu.
+    Tapez une ville ou des coordonnées (par exemple « Ajaccio » ou « 41.92 8.74 »), puis choisissez une proposition dans la liste (par exemple **Ajaccio, Corsica, France**). Les lieux déjà utilisés apparaissent sous **Récents**.
 
-    <Frame caption="Lieu « Corte, Corsica, France » sélectionné">
-      <img src="/images/flight-planner/nouvelle-mission-lieu-choisi.png" alt="Étape Lieu avec Corte, Corsica, France sélectionné et les boutons PRÉCÉDENT et CRÉER LA MISSION" />
+    <Frame caption="Lieu sélectionné dans l'étape Lieu">
+      <img src="/images/flight-planner/nouvelle-mission-lieu-choisi.png" alt="Étape Lieu avec un lieu sélectionné et les boutons PRÉCÉDENT et CRÉER LA MISSION" />
     </Frame>
 
-    Cliquez sur **CRÉER LA MISSION**. La mission s'ouvre.
+    Cliquez sur **CRÉER LA MISSION**. La mission s'ouvre sur la carte, centrée sur le lieu choisi. **PRÉCÉDENT** revient au nom. Voir [Créer une mission](/fr/flight-planner/missions/creer-une-mission).
+  </Step>
+
+  <Step title="Ajouter un vol">
+    Une mission neuve ne contient encore aucun vol : le panneau de gauche affiche **Aucun vol**. Un vol regroupe vos tâches et l'appareil qui les exécute.
+
+    1. Dans la barre du haut, cliquez sur **+ VOL**. La fenêtre **Configurer le vol** s'ouvre.
+    2. Gardez ou modifiez le **NOM DU VOL** (« Vol 1 » est proposé).
+    3. Cliquez sur **Choisir un appareil…** : la fenêtre **Choisir un appareil** s'ouvre. Tapez le nom de l'appareil dans la recherche (par exemple « Mavic 3 ») et cliquez sur votre drone, avion ou hélicoptère, par exemple **DJI Mavic 3E**.
+    4. Cliquez sur **Valider** (grisé tant qu'aucun appareil n'est choisi). Le vol apparaît comme pastille numérotée dans la barre du haut.
+
+    <Frame caption="Fenêtre Configurer le vol, avant le choix de l'appareil">
+      <img src="/images/flight-planner/configurer-le-vol.png" alt="Fenêtre Configurer le vol avec le nom du vol Vol 1, le champ Appareil Choisir un appareil et le bouton Valider grisé" />
+    </Frame>
+
+    <Note>
+    Pour un avion, la fenêtre demande aussi le capteur : il fait partie du vol. Pour un drone, vous le choisirez à l'étape 5, sur chaque zone.
+    </Note>
+
+    Voir [Organiser les vols](/fr/flight-planner/missions/vols).
   </Step>
 
   <Step title="Dessiner la zone à couvrir">
-    Dans la barre d'outils verticale à gauche de la carte, cliquez sur l'outil **Dessiner une zone** (icône de polygone). Placez les sommets de la zone sur la carte pour en dessiner le contour.
+    Zoomez sur votre zone de travail. Dans la barre d'outils verticale à gauche de la carte, cliquez sur **Dessiner une zone**. Cliquez sur la carte pour placer chaque sommet, puis appuyez sur **Entrée** (ou double-cliquez) pour fermer la zone.
 
     <Frame caption="Infobulle « Dessiner une zone » sur la barre d'outils">
       <img src="/images/flight-planner/barre-outils-dessin.png" alt="Barre d'outils verticale avec l'infobulle Dessiner une zone" />
     </Frame>
 
-    La zone apparaît dans la liste **Tâches**, à gauche de l'écran.
-
+    La zone apparaît dans la liste **Tâches**, à gauche. Si le vol a déjà un capteur, les bandes se calculent aussitôt. Pour une route ou une ligne électrique, utilisez **Dessiner corridor**. Voir [Dessiner les tâches](/fr/flight-planner/missions/taches).
   </Step>
 
-  <Step title="Régler le vol (onglet VOL)">
-    Dans le panneau **Tâches**, ouvrez l'onglet **VOL**. Vous y réglez la hauteur de vol :
+  <Step title="Choisir le capteur">
+    Dans le panneau **Tâches**, ouvrez l'onglet **CAPTEUR** et regardez le champ **Capteur**. Il est souvent déjà rempli : vérifiez qu'il correspond à votre matériel.
 
-    - **Mode** : **AMSL**, **AGL** ou **IAGL**, selon la référence d'altitude que vous voulez utiliser.
-    - **Altitude** (en m) ou **GSD** (en cm) : l'altitude de vol et la résolution au sol sont deux façons de fixer la même hauteur de vol. Renseignez celle qui vous intéresse.
-    - **Vitesse** (en m/s), puis **Virage** et **Drone yaw** si votre opération l'exige.
+    - **Drone à caméra intégrée** (DJI Mavic 3E, par exemple) : le champ **Capteur** est une liste des caméras du drone (**Wide**, **Zoom x7**…). Choisissez celle qui prendra les photos.
+    - **Drone à charge utile interchangeable** (DJI Matrice 350 RTK, par exemple) : cliquez sur le champ **Capteur**. La fenêtre **Choisir un capteur** s'ouvre. Tapez le nom du capteur dans la recherche, ou filtrez par type (**Tous**, **Photo**, **LiDAR**…), puis cliquez dessus. Quand la case **Afficher les capteurs non compatibles** est proposée, cochez-la pour voir aussi ceux qui ne se montent pas sur cet appareil.
 
-    <Frame caption="Onglet VOL : mode, altitude, GSD et vitesse">
-      <img src="/images/flight-planner/mission-vue-generale.png" alt="Panneau Tâches, onglet VOL, avec Mode AGL, Altitude 120 m, GSD 4.0 cm et Vitesse 11.1 m/s, zone dessinée sur la carte" />
-    </Frame>
-
-    Pour le détail de chaque champ, voir [Altitude, GSD et vitesse](/fr/flight-planner/parametres/onglet-vol).
-  </Step>
-
-  <Step title="Choisir le capteur (onglet CAPTEUR)">
-    Ouvrez l'onglet **CAPTEUR** du même panneau, puis cliquez sur le champ **Capteur**. La fenêtre **Choisir un capteur** s'ouvre.
-
-    Tapez le nom du capteur dans la recherche, ou filtrez avec **Tous**, **Photo** ou **LiDAR**. Sélectionnez votre capteur. Vous pouvez le mettre en favori avec l'étoile.
+    Vérifiez ensuite le **Pitch nacelle** et le **Déclenchement**.
 
     <Frame caption="Fenêtre Choisir un capteur">
-      <img src="/images/flight-planner/choix-capteur.png" alt="Fenêtre Choisir un capteur avec la recherche, les filtres Tous, Photo et LiDAR, et la liste des capteurs" />
+      <img src="/images/flight-planner/choix-capteur.png" alt="Fenêtre Choisir un capteur avec la recherche, les filtres par type de capteur et la liste des capteurs" />
     </Frame>
-
-    Vérifiez ensuite les réglages de déclenchement : **Pitch nacelle**, **Déclenchement** et **Intervalle min (s)**. Pour le détail, voir [Choisir le capteur](/fr/flight-planner/parametres/onglet-capteur).
 
     <Tip>
-      Les bandes ne se calculent qu'une fois un capteur choisi. Sans capteur, l'application affiche le message « Choisissez un capteur pour calculer les bandes. »
+    Les bandes ne se calculent qu'avec un capteur. Si le champ est vide, l'application affiche « Choisissez un capteur pour calculer les bandes. »
     </Tip>
+
+    Voir [Choisir le capteur](/fr/flight-planner/parametres/onglet-capteur).
   </Step>
 
-  <Step title="Vérifier les bandes calculées">
-    Dès que le capteur est choisi, les **bandes de vol** apparaissent sur la zone. Elles sont tracées en vert, avec le sens de vol indiqué par des flèches.
+  <Step title="Régler la hauteur de vol et le recouvrement">
+    Ouvrez l'onglet **VOL** pour fixer la hauteur de vol : le **Mode** d'altitude (**AMSL**, **AGL** ou **IAGL** ; **AGL** par défaut pour un drone), puis l'**Altitude** ou le **GSD** (la taille d'un pixel au sol, les deux sont liés), et la **Vitesse**. Pour un drone, l'onglet propose aussi **Tolérance AGL**, **Virage**, **Drone yaw** et **Angle yaw**. Réglez ensuite le recouvrement dans l'onglet **GÉOMÉTRIE**.
 
-    En bas à droite de la carte, l'encart **Durée** et **Distance** donne le temps et la longueur totale du vol. La liste **BANDES**, dans le panneau **Tâches**, indique le nombre de bandes ; cliquez dessus pour la déplier.
+    À chaque changement, le logiciel recalcule les bandes. Si les valeurs vous conviennent par défaut, passez à l'étape suivante.
+
+    <Frame caption="Onglet VOL : mode, altitude, GSD et vitesse">
+      <img src="/images/flight-planner/mission-vue-generale.png" alt="Écran de mission avec le panneau Tâches sur l'onglet VOL : mode AGL, altitude 100 m, GSD 2,7 cm, vitesse 5 m/s, et les bandes calculées sur la zone" />
+    </Frame>
+
+    Voir [Altitude, GSD et vitesse](/fr/flight-planner/parametres/onglet-vol) et [Recouvrement et orientation](/fr/flight-planner/parametres/onglet-geometrie).
+  </Step>
+
+  <Step title="Vérifier les bandes">
+    Les **bandes de vol** apparaissent sur la zone, avec le sens de vol indiqué par des flèches. La carte **Durée** et **Distance**, près de la boussole, donne le temps et la longueur du vol. La liste **BANDES** du panneau **Tâches** indique leur nombre : cliquez dessus pour la déplier.
 
     <Frame caption="Bandes calculées sur la zone, avec Durée et Distance">
-      <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Bandes de vol vertes sur la zone, encart Durée 30 min 42 s et Distance 20 km, liste BANDES repliée à 16" />
+      <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Bandes de vol sur la zone, carte Durée et Distance, liste BANDES repliée" />
     </Frame>
 
-    Si le résultat ne vous convient pas, revenez aux onglets **VOL**, **CAPTEUR** ou **GÉOMÉTRIE** pour modifier les réglages.
-
-    Pour le recouvrement et l'orientation des bandes, voir [Recouvrement et orientation](/fr/flight-planner/parametres/onglet-geometrie).
+    Si une alerte apparaît (cloche en haut à droite), lisez-la avant d'aller plus loin : certaines bloquent l'export, par exemple un tracé qui passe sous le relief. Voir [Les bandes de vol](/fr/flight-planner/parametres/bandes).
   </Step>
 
-  <Step title="Ouvrir le contrôle qualité">
-    Cliquez sur le bouton **Contrôle qualité** à droite de la carte (icône cube, infobulle « Contrôle qualité »). Le panneau **QC** s'ouvre.
-
-    Dans le panneau, choisissez l'onglet **Vol** ou **Tâche**, puis le critère à contrôler. Les **Seuils (cm)** fixent les limites de couleur affichées sur la carte.
+  <Step title="Contrôler la qualité">
+    Cliquez sur le bouton **Contrôle qualité** (l'icône en forme de cube), à droite de la carte. Le panneau **QC** s'ouvre. Cochez la case en haut du panneau pour activer la carte de qualité, puis cliquez sur **Calculer**. Quand le calcul est fini, la carte de qualité s'affiche sur la zone, colorée selon les **CLASSES** : choisissez le **CRITÈRE** à afficher (**GSD**, **Passes**, **Empreinte**…) et lisez la répartition sous **SEUILS**.
 
     <Frame caption="Panneau QC (contrôle qualité)">
-      <img src="/images/flight-planner/panneau-qc.png" alt="Panneau QC avec les onglets Vol et Tâche, le critère, GSD multi-clichés, Géométrie GSD, les seuils en cm et l'opacité" />
+      <img src="/images/flight-planner/panneau-qc.png" alt="Panneau QC calculé avec le critère GSD, l'histogramme des seuils et les classes, à côté de la carte de qualité verte sur la zone" />
     </Frame>
 
-    Pour le détail des critères et des seuils, voir [Contrôle qualité (QC)](/fr/flight-planner/qualite/controle-qualite).
+    Voir [Contrôle qualité (QC)](/fr/flight-planner/qualite/controle-qualite).
   </Step>
 
   <Step title="Exporter le plan de vol">
-    Cliquez sur **EXPORT**, en haut à droite. La fenêtre **Exporter le plan de vol** s'ouvre avec deux options :
+    Cliquez sur **EXPORT**, en haut à droite. Le bouton reste grisé tant qu'aucun vol n'a de bandes calculées sans problème bloquant. La fenêtre **Exporter le plan de vol** propose deux destinations :
 
-    - **Plan de vol** : fichiers **.helix**, **KML** (line/waypoint) ou **KMZ WPML**, à enregistrer sur votre ordinateur.
-    - **Envoyer vers DJI Pilot** : choisissez le référentiel d'altitude, puis **Local** ou **Cloud**.
+    - **Plan de vol** : la fenêtre **Format du plan de vol** propose **.helix (Helix Archive)**, **KML** ou **WPML (DJI Pilot)** (fichier .kmz) ; vous choisissez ensuite où enregistrer le fichier. Le .helix est aussi le format que reçoit la tablette du pilote (FMS).
+    - **Envoyer vers DJI Pilot** : vous choisissez le référentiel d'altitude, puis **Local** ou **Cloud**.
 
     <Frame caption="Fenêtre Exporter le plan de vol">
-      <img src="/images/flight-planner/export.png" alt="Fenêtre Exporter le plan de vol avec les options Plan de vol et Envoyer vers DJI Pilot" />
+      <img src="/images/flight-planner/export.png" alt="Fenêtre Exporter le plan de vol avec les destinations Plan de vol et Envoyer vers DJI Pilot, et le bouton Annuler" />
     </Frame>
 
-    Pour le détail de chaque format, voir [Exporter le plan de vol](/fr/flight-planner/import-export/exporter). Pour l'envoi à DJI, voir [Travailler avec DJI](/fr/flight-planner/import-export/dji).
+    Si l'application détecte des problèmes majeurs sur le vol (par exemple **Collision terrain détectée !**), elle les liste et demande une confirmation avant d'exporter. Voir [Exporter le plan de vol](/fr/flight-planner/import-export/exporter) et [Travailler avec DJI](/fr/flight-planner/import-export/dji).
   </Step>
 </Steps>
 
 ## Et ensuite
 
-Votre mission est prête. Pour aller plus loin, reprenez les étapes avec vos propres zones : ajoutez des vols avec **+ VOL**, dessinez des tâches supplémentaires, et contrôlez chaque vol avant l'export.
+Votre mission est prête. Pour aller plus loin :
+
+- ajoutez des vols avec **+ VOL** et dessinez d'autres tâches ;
+- coupez une grande zone en plusieurs vols avec la [découpe multi-vol](/fr/flight-planner/missions/decoupe) ;
+- apprenez les [raccourcis clavier](/fr/flight-planner/demarrage/raccourcis) pour aller plus vite ;
+- en cas de souci, consultez les [questions fréquentes](/fr/flight-planner/aide/faq).
 
 ## Voir aussi
 

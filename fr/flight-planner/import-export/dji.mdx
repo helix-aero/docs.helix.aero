@@ -1,15 +1,21 @@
 ---
 title: "Travailler avec DJI (Pilot et Cloud)"
-description: "Envoyer une mission vers DJI Pilot en local ou via le Cloud, choisir le référentiel d'altitude et retrouver les missions du compte DJI."
+description: "Envoyer une mission vers DJI Pilot en local ou via le Cloud, gérer le serveur local et retrouver les waylines envoyées."
 icon: "plane"
 ---
 
-Pour un drone DJI, vous pouvez envoyer le plan de vol directement vers **DJI Pilot**, soit en local, soit via le **Cloud**. Vous pouvez aussi consulter les missions du compte DJI depuis le tableau de bord.
+Pour un drone DJI, vous pouvez envoyer le plan de vol directement dans **DJI Pilot**, sans transporter de fichier :
+
+- **Local** : par le réseau local (Wi-Fi), vers la radiocommande, sans internet ;
+- **Cloud** : par le portail Helix, puis le serveur DJI.
+
+Une **wayline** est un plan de vol tel que DJI Pilot le range dans sa bibliothèque.
 
 ## Avant d'envoyer
 
-- La mission doit être **calculée** : le message *« Calculez la mission avant d'exporter. »* apparaît sinon.
-- Le vol doit utiliser un **aéronef DJI**. Pour un appareil non DJI, l'envoi est grisé avec le message *« Appareil non-DJI — réservé aux drones DJI »*.
+- La mission doit être **calculée** : sinon, « Calculez la mission avant d'exporter. »
+- Le vol doit utiliser un **drone DJI** compatible DJI Pilot. Pour un autre appareil, **Local** et **Cloud** sont grisés avec « Appareil non-DJI — réservé aux drones DJI ».
+- Les drones pilotés avec **DJI Fly** ne reçoivent pas de plan à distance : exportez le fichier KMZ (voir [Exporter le plan de vol](/fr/flight-planner/import-export/exporter)).
 
 ## Envoyer vers DJI Pilot
 
@@ -17,67 +23,112 @@ Pour un drone DJI, vous pouvez envoyer le plan de vol directement vers **DJI Pil
   <Step title="Ouvrir l'export">
     Cliquez sur **EXPORT** en haut à droite de la mission.
   </Step>
-  <Step title="Choisir la destination DJI">
-    Cliquez sur **Envoyer vers DJI Pilot**. Le sous-titre indique : *« Choisir le référentiel d'altitude puis Local ou Cloud »*.
+  <Step title="Choisir Envoyer vers DJI Pilot">
+    La fenêtre **Envoyer à DJI Pilot** s'ouvre. Elle montre l'état du **Serveur local**, le référentiel d'altitude et les deux destinations.
   </Step>
   <Step title="Choisir le référentiel d'altitude">
-    Dans **Référentiel d'altitude (DJI WPML)**, choisissez :
-    - **AMSL absolu** : les altitudes sont exprimées au-dessus du niveau de la mer.
-    - **Relatif au décollage** : les altitudes sont exprimées par rapport au point de décollage.
+    Sous **Référentiel d'altitude (DJI WPML)** :
+    - **AMSL absolu** *(par défaut)* : altitudes au-dessus du niveau de la mer ;
+    - **Relatif au décollage** : hauteurs au-dessus du point de décollage.
   </Step>
   <Step title="Choisir Local ou Cloud">
-    - **Local** : *« Pont LAN vers DJI Pilot sur la même radiocommande »*. Le plan arrive dans DJI Pilot sur la radiocommande reliée à votre réseau local.
-    - **Cloud** : *« Publie les waylines sur le portail Helix pour DJI Pilot »*. Le plan est publié sur le portail, puis récupéré par DJI Pilot.
+    - **Local** : « Pont LAN vers DJI Pilot sur la même radiocommande ». Démarrez d'abord le serveur local (voir plus bas).
+    - **Cloud** : « Publie les waylines sur le portail Helix pour DJI Pilot ».
   </Step>
-  <Step title="Envoyer">
-    Validez avec **Envoyer**.
+  <Step title="Cocher les plans et envoyer">
+    Sous **Plans à envoyer**, cochez les vols à envoyer, vérifiez le référentiel d'altitude, puis cliquez sur **Envoyer** (ou **Envoyer 3 plans**).
   </Step>
 </Steps>
 
-<Frame caption="Fenêtre Exporter le plan de vol : Plan de vol et Envoyer vers DJI Pilot">
-  <img src="/images/flight-planner/export.png" alt="Fenêtre Exporter le plan de vol avec les options Plan de vol et Envoyer vers DJI Pilot" />
+<Frame caption="Fenêtre Envoyer à DJI Pilot : serveur local, référentiel d'altitude, Local et Cloud">
+  <img src="/images/flight-planner/dji-envoyer.png" alt="Fenêtre Envoyer à DJI Pilot avec l'état du serveur local, le choix AMSL absolu / Relatif au décollage et les options Local et Cloud" />
 </Frame>
-
-{/* CAPTURE À FAIRE : fenêtre « Envoyer à DJI Pilot » ouverte, avec le choix du référentiel d'altitude (AMSL absolu / Relatif au décollage) et le choix Local / Cloud */}
 
 ### Local ou Cloud : quelle différence ?
 
 | Option | Quand la choisir | Ce qu'il faut |
 |---|---|---|
-| **Local** | Vous êtes sur le terrain, avec la radiocommande DJI sur le même réseau que ce poste. | Le pont DJI Pilot doit être démarré sur ce poste. |
-| **Cloud** | Vous voulez publier le plan sur le portail Helix et le retrouver depuis DJI Pilot. | Une licence qui autorise la publication cloud DJI. |
+| **Local** | Sur le terrain, la radiocommande DJI sur le même réseau que ce poste. Pas besoin d'internet. | Le serveur local démarré, et DJI Pilot connecté à ce serveur. |
+| **Cloud** | Pour publier le plan et le retrouver dans DJI Pilot depuis n'importe où. | Une connexion internet et une licence qui autorise la publication cloud DJI. |
 
-Si la licence ne le permet pas, Helix affiche : *« Votre licence ne permet pas la publication cloud DJI. »*
+Si la licence ne le permet pas : « Votre licence ne permet pas la publication cloud DJI. »
 
-### Le pont DJI Pilot (Local)
+Après un envoi **Cloud**, la notification **Mission envoyée** indique le nombre de vols envoyés. Si elle affiche **Envoyée, relais DJI en attente**, le plan est sur le portail Helix mais pas encore sur le serveur DJI : le portail réessaie seul, et le vol n'apparaît dans DJI Pilot qu'une fois relayé.
 
-Pour l'envoi **Local**, la fenêtre du pont affiche notamment **Démarrer** et **Arrêter**, l'**Adresse** à saisir dans DJI Pilot, un **Code** à 6 chiffres et la **Radiocommande** détectée.
+<Note>
+DJI n'accepte que des noms alphanumériques (A–Z, a–z, 0–9), sans espace ni accent. Nommez vos vols en conséquence.
+</Note>
 
-{/* CAPTURE À FAIRE : fenêtre du pont DJI Pilot (boutons Démarrer / Arrêter, Adresse, Code, Radiocommande) */}
+## Le serveur local (envoi Local)
 
-Dans DJI Pilot, l'adresse s'ouvre dans **Cloud Service → Open Platforms**, puis le mot de passe local est demandé.
+Le serveur local permet à DJI Pilot de lire les plans directement sur ce poste, par le réseau local.
 
-## Missions du compte DJI (DJI CLOUD)
+<Steps>
+  <Step title="Démarrer le serveur">
+    Dans la fenêtre **Envoyer à DJI Pilot**, sous **SERVEUR LOCAL**, cliquez sur **DÉMARRER**. L'état passe de **Hors ligne** à **Démarrage…**, puis **Actif**. **STOPPER** l'arrête.
+  </Step>
+  <Step title="Lire l'adresse et le code">
+    Cliquez sur le bouton **i** à côté de l'état. La fenêtre **Pont DJI Pilot** affiche l'**Adresse IP** et le **Code** à 6 chiffres. Cliquez sur une valeur pour la copier.
+  </Step>
+  <Step title="Connecter DJI Pilot">
+    Sur la radiocommande, ouvrez **DJI Pilot → Cloud Service → Open Platforms**, saisissez l'adresse affichée par Helix, puis le code (mot de passe local).
+  </Step>
+  <Step title="Envoyer">
+    Revenez à Helix et choisissez **Local**. Les plans apparaissent dans la bibliothèque de DJI Pilot.
+  </Step>
+</Steps>
 
-Le bouton **DJI CLOUD**, sur le tableau de bord, ouvre la liste des missions de votre compte DJI.
+La fenêtre **Pont DJI Pilot** affiche aussi le nombre de **Waylines** présentes sur le serveur et, dès qu'une radiocommande est connectée, une ligne **Radiocommande**. **Fermer** ferme la fenêtre, **Stopper** arrête le serveur.
+
+<Frame caption="Fenêtre Pont DJI Pilot : état, adresse IP, code et nombre de waylines (aucune radiocommande connectée ici)">
+  <img src="/images/flight-planner/dji-pont.png" alt="Fenêtre Pont DJI Pilot avec l'état Actif, l'adresse IP, le code à 6 chiffres et le nombre de waylines" />
+</Frame>
+
+<Tip>
+Le code à 6 chiffres se change dans **Réglages**, onglet **Serveur** (**Serveur DJI Pilot local**, champ **Mot de passe**). L'enregistrer redémarre le serveur. Voir [Réglages](/fr/flight-planner/reglages).
+</Tip>
+
+## Les waylines de la mission
+
+Le bouton **Wayline DJI** (icône de drone dans la barre du haut de la mission) ouvre la liste des vols de la mission déjà envoyés.
+
+- Onglet **Cloud** : chaque vol envoyé (« Vol #1 · sync ») avec son état :
+
+  | Pastille | Signification |
+  |---|---|
+  | **sync** | La dernière version est sur le cloud. |
+  | **modifié** | Le vol a changé depuis le dernier envoi : renvoyez-le. |
+  | **relais DJI en attente** | Sur le portail Helix, pas encore sur le serveur DJI. |
+  | **jamais** | Jamais envoyé. |
+
+  La corbeille rouge d'une ligne supprime le vol du cloud. Sans envoi : « Aucun vol de cette mission n’a encore été poussé vers le cloud depuis cette machine. Utilisez Export → DJI Pilot → Cloud. »
+- Onglet **Local** (visible quand le serveur local est actif) : les plans du serveur local, tels que DJI Pilot les voit, du plus récent au plus ancien. Sans plan : « Aucune mission sur le serveur local. Utilisez Export → DJI Pilot → Local. »
+
+<Frame caption="Fenêtre Wayline DJI, onglet Cloud : un vol envoyé, à jour (sync)">
+  <img src="/images/flight-planner/dji-waylines.png" alt="Fenêtre Wayline DJI avec les onglets Local et Cloud, et un vol envoyé marqué sync" />
+</Frame>
+
+## Toutes les missions du compte (DJI Cloud)
+
+Le bouton **DJI CLOUD**, sur le tableau de bord, ouvre « Toutes les missions de ce compte présentes sur le serveur DJI. »
+
+- En tête, le total (par exemple « 1 mission · 1 vol sur le serveur DJI »), puis les colonnes **Mission**, **Vols / taille**, **Mis à jour** et **État**.
+- **Ouvrir** déplie une mission pour voir ses vols (taille, date, état **Sur DJI**) ; la corbeille rouge d'un vol le supprime du serveur DJI. **Fermer**, sur la même ligne, replie la mission.
+- **Actualiser** relit la liste ; **Fermer** ferme la fenêtre.
+
+Sans mission : « Aucune mission de ce compte n'est sur le serveur DJI. »
 
 <Frame caption="Tableau de bord : bouton DJI CLOUD à côté de IMPORTER UNE MISSION">
   <img src="/images/flight-planner/dashboard.png" alt="Tableau de bord avec les boutons DJI CLOUD, IMPORTER UNE MISSION et + NOUVELLE MISSION" />
 </Frame>
 
-Si aucune mission n'est présente, le message *« Aucune mission de ce compte n'est sur le serveur DJI. »* s'affiche.
+<Frame caption="Fenêtre DJI Cloud : missions du compte sur le serveur DJI">
+  <img src="/images/flight-planner/dji-cloud-global.png" alt="Fenêtre DJI Cloud avec la liste des missions, leurs vols, la date de mise à jour et l'état" />
+</Frame>
 
-{/* CAPTURE À FAIRE : fenêtre DJI Cloud avec la liste des missions du compte DJI */}
+## Enregistrer un fichier WPML
 
-## Waylines
-
-La fenêtre du pont DJI Pilot comporte une rubrique **Waylines**. Les waylines sont les plans de vol tels que DJI Pilot les range dans sa bibliothèque.
-
-{/* CAPTURE À FAIRE : liste Waylines dans la fenêtre du pont DJI Pilot */}
-
-## Export WPML pour DJI Pilot (fichier)
-
-Pour enregistrer un fichier plutôt que d'envoyer, ouvrez **EXPORT**, puis **Plan de vol**, et choisissez **WPML (DJI Pilot)**. Cette option n'est active que si un drone DJI est sélectionné ; sinon elle affiche *« Sélectionnez un drone DJI pour activer cet export. »*
+Pour enregistrer un fichier plutôt que l'envoyer, ouvrez **EXPORT**, puis **Plan de vol**, et choisissez **WPML (DJI Pilot)**. Voir [Exporter le plan de vol](/fr/flight-planner/import-export/exporter).
 
 ## Voir aussi
 

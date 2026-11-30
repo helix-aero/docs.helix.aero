@@ -1,0 +1,118 @@
+---
+title: "Calculer le plan de vol"
+description: "Comment le plan de vol se calcule tout seul, ce qu'il faut pour qu'il parte, la barre de progression, et comment lire les alertes de validation."
+icon: "route"
+---
+
+Le **plan de vol** est la trajectoire que suivra l'appareil : les bandes de vol au-dessus de chaque tâche, les virages, le transit depuis le décollage et le retour. Vous n'avez pas de bouton « Calculer » à chercher : le plan se calcule automatiquement dès qu'une tâche est prête, et se recalcule à chaque modification.
+
+## Ce qu'il faut pour lancer le calcul
+
+| Condition | Message si elle manque |
+|---|---|
+| Être connecté à votre compte Helix. | **Non connecté : connectez-vous pour calculer un vol.** |
+| Un vol avec un appareil. | Les outils de dessin restent grisés (voir [Organiser les vols](/fr/flight-planner/missions/vols)). |
+| Une tâche de couverture : zone, corridor ou segment. | — |
+| Un capteur choisi pour la tâche (onglet **CAPTEUR**), ou pour le vol en avion. | **Choisissez un capteur pour calculer les bandes.** En avion : **Vol avion sans capteur**. |
+| Le relief chargé sur la zone. | **MNT indisponible** : « Le MNT n'est pas chargé sur cette zone. Zoomez sur l'AOI puis recalculez. » |
+
+## Ce qui déclenche un calcul
+
+Le calcul part tout seul quand :
+
+- vous terminez le tracé d'une zone, d'un corridor ou d'un segment ;
+- vous déplacez un sommet ou toute la forme ;
+- vous changez un réglage de la tâche (altitude, GSD, vitesse, recouvrement, orientation…) ;
+- vous changez l'appareil ou le capteur ;
+- vous ajoutez, modifiez ou supprimez une obstruction.
+
+Un réglage isolé relance le calcul tout de suite. Pendant une suite de modifications rapides (glisser un curseur, cliquer plusieurs fois), le calcul attend la fin du geste.
+
+<Steps>
+  <Step title="Dessiner ou modifier la tâche">
+    Tracez une zone, un corridor ou un segment, ou changez un réglage dans le panneau **Tâches**.
+  </Step>
+  <Step title="Suivre la progression">
+    Si le calcul dure plus de deux secondes, une barre de progression apparaît. Elle affiche l'étape en cours (voir le tableau). La croix de la barre arrête le calcul : il ne repart pas tant que vous ne modifiez pas la tâche.
+  </Step>
+  <Step title="Lire le résultat">
+    Les bandes de vol s'affichent sur la carte, et la liste **BANDES** du panneau se remplit. Voir [Les bandes de vol](/fr/flight-planner/parametres/bandes).
+  </Step>
+  <Step title="Vérifier les alertes">
+    Si le plan pose problème, une notification apparaît (voir plus bas). Corrigez, le plan se recalcule.
+  </Step>
+</Steps>
+
+<Frame caption="Barre de progression du calcul">
+  <img src="/images/flight-planner/calcul-progression.png" alt="Barre de progression avec l'étape Calcul de la trajectoire… et la croix d'arrêt" />
+</Frame>
+
+### Les étapes affichées
+
+| Étape | Ce qui se passe |
+|---|---|
+| **Recherche des tuiles du relief…** | L'application cherche les données de relief qui couvrent la zone. |
+| **Téléchargement du relief…** | Elle télécharge ces données (compteur de tuiles, par exemple « 12 / 40 tuiles »). |
+| **Calcul de la trajectoire…** | Elle calcule les bandes et la trajectoire. |
+| **Contrôle du relief…** | Elle vérifie que la trajectoire reste au-dessus du relief avec la marge de l'appareil. |
+
+Pendant une découpe automatique, la barre affiche **Découpe multi-vol en cours…**.
+
+## Les alertes du plan
+
+Après chaque calcul, le plan est contrôlé. Les problèmes détectés s'affichent dans le panneau **Notifications**, qui s'ouvre en bas de la carte. La cloche, en haut à droite, porte une pastille rouge avec le nombre de notifications non lues : cliquez dessus pour rouvrir le panneau.
+
+Chaque notification porte un titre (le nom du problème, ou la tâche concernée, par exemple **Tâche 1**), un message et une barre de couleur à gauche :
+
+| Couleur de la barre | Sens |
+|---|---|
+| Orange | Erreur : le plan ne peut pas être utilisé tel quel (par exemple **Altitude trop basse**). |
+| Jaune | Alerte : le plan est utilisable, mais à vérifier (par exemple **Garde au sol faible**, **Trajectoires périmées**). |
+| Bleu | Simple information (par exemple le nombre de photos d'une tâche). |
+
+<Steps>
+  <Step title="Lire le message">
+    Le message donne la valeur en cause et souvent le remède, par exemple « La consigne AMSL (100 m) passe sous le relief de la zone (458 m) + la marge de l'appareil (0,2 m). Montez à 459 m au moins. »
+  </Step>
+  <Step title="Agir">
+    Certaines notifications ont un bouton, par exemple **Recalculer** pour **Trajectoires périmées**.
+  </Step>
+  <Step title="Corriger ou fermer">
+    Corrigez le réglage en cause : la notification disparaît quand le problème est réglé. La croix d'une notification la retire ; la croix du panneau le ferme.
+  </Step>
+</Steps>
+
+<Note>
+Tant qu'une erreur empêche le calcul, la carte garde l'ancien tracé de la tâche.
+</Note>
+
+<Frame caption="Panneau Notifications avec une erreur (barre orange) et une alerte (barre jaune)">
+  <img src="/images/flight-planner/bandeau-validation.png" alt="Panneau Notifications : Altitude trop basse avec une barre orange, Trajectoires périmées avec une barre jaune et un bouton Recalculer" />
+</Frame>
+
+### Messages fréquents et remèdes
+
+| Message | Que faire |
+|---|---|
+| **Altitude trop basse** : « La consigne AMSL passe sous le relief de la zone. » | Augmentez l'altitude de la tâche. |
+| **Garde au sol faible** / **Garde au sol critique** | La trajectoire passe trop près du relief : montez l'altitude. |
+| **Plan sous le relief (N segment(s))** | Montez l'altitude ou modifiez la zone. L'export est bloqué tant que ce n'est pas corrigé. |
+| **Tracé dans l'obstruction « nom »** | La trajectoire traverse une obstruction : modifiez la zone, l'altitude ou l'obstruction. |
+| **Transit décollage → …** : « Le transit traverse le terrain » | Ajoutez un waypoint pour faire passer le transit au-dessus du relief. |
+| **Retour au décollage sous le relief** | Relevez la hauteur de retour (RTH) ou changez l'action de fin de vol, dans **Paramètres du vol…**. |
+| **Zone sans données de relief** / **Relief non lu** | Le relief n'a pas pu être lu sous certains segments : rétablissez la connexion ou importez un MNT qui couvre la zone. |
+| **Colorisation : cadence trop rapide** | Pour un LiDAR avec caméra : réduisez la vitesse ou montez l'altitude. Le relevé LiDAR n'est pas affecté. |
+| **Le mode AGL est réservé aux drones** | Pour un avion ou un hélicoptère, choisissez **IAGL** pour suivre le relief, ou **AMSL** pour une altitude constante. |
+| **Mode Télémètre indisponible** | L'appareil n'a pas de télémètre déclaré : choisissez un autre mode d'altitude. |
+
+<Note>
+L'export vérifie le plan une dernière fois. S'il trouve un problème bloquant, il est refusé avec un message qui nomme le vol et le segment en cause, par exemple « Export refusé, vol « Vol 1 » : la bande 3 de AOI traverse l'obstruction « Pylône ». » Voir [Exporter](/fr/flight-planner/import-export/exporter).
+</Note>
+
+## Voir aussi
+
+- [Dessiner les tâches](/fr/flight-planner/missions/taches)
+- [Altitude, GSD et vitesse (onglet VOL)](/fr/flight-planner/parametres/onglet-vol)
+- [Les bandes de vol](/fr/flight-planner/parametres/bandes)
+- [Contrôle qualité](/fr/flight-planner/qualite/controle-qualite)
+- [Exporter](/fr/flight-planner/import-export/exporter)

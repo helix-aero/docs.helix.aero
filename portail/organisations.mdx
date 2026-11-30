@@ -1,0 +1,138 @@
+---
+title: "Organizations and team"
+description: "What a Helix organization is, how to invite or remove members, and what each role can do."
+icon: "layer-group"
+---
+
+An **organization** (also called a **workspace**) groups people who work together. It holds the subscription and the license: all its members benefit from them.
+
+## Your personal workspace
+
+You do not need to create anything. When you register, the portal creates a personal workspace named "Workspace of" followed by your name. You are its **Owner**.
+
+While you are alone, the **Organization** page simply shows **Work as a team**: "You work solo. Invite a colleague to share your equipment, sensors, and projects." As soon as you invite someone, your workspace becomes a team.
+
+<Frame caption="The Organization page of a team">
+  <img src="/images/portail/organisation-equipe.png" alt="Organization page with the workspace name, the Owner role, the member list, and the Invite a member field" />
+</Frame>
+
+## Roles
+
+An organization has two roles: **Owner** and **Member**. There is only one owner per organization. Your role is shown under the workspace name: **Your role**: Owner or Member.
+
+| Action | Owner | Member |
+|---|---|---|
+| Use the organization license in Flight Planner | Yes | Yes |
+| See the list of **Members** | Yes | Yes |
+| **Rename** the workspace | Yes | No |
+| **Invite** a member | Yes | No |
+| **Remove** a member | Yes | No |
+| Set usage sharing and mission sharing | Yes | No |
+| Subscribe, change plan, cancel | Yes | No |
+| See and download **Invoices** | Yes | No |
+| Release their own machine in **My Machines** | Yes | Yes, after 30 days |
+| Release another member's machine | Yes, at any time | No |
+| **Leave** the organization | No | Yes |
+
+<Info>
+The owner cannot leave their own organization, and nobody can remove them. To change owner, contact [support](/portail/support).
+</Info>
+
+## Invite a member
+
+Owner only.
+
+<Steps>
+  <Step title="Open the Organization page">
+    In the menu, click **Organization**.
+  </Step>
+  <Step title="Enter the address">
+    In **Invite a member** (or **Work as a team** if you are alone), enter your colleague's **Email address**.
+  </Step>
+  <Step title="Send">
+    Click **Invite**. The message "Invitation sent to" followed by the address confirms it. Your colleague gets an email with a link valid for **7 days**.
+  </Step>
+</Steps>
+
+The invited person joins the team as a **Member**. If you invite them a second time, the new invitation replaces the old one.
+
+### Member limit
+
+The number of members is limited by the organization license: it cannot go over its number of seats. Pending invitations count too. When the limit is reached, the portal shows "Seat limit reached (N). Upgrade your plan to invite more members."
+
+Without an active license, you cannot invite anyone: the organization is limited to its owner.
+
+### Refused invitations
+
+The portal also refuses the invitation in these cases:
+
+- you are yourself a member of another team: leave it first;
+- the invited person already leads another organization.
+
+## Join an organization
+
+<Steps>
+  <Step title="Open the invitation email">
+    Click the link. The **Join** page with the organization name opens: "You have been invited to join … as Member."
+  </Step>
+  <Step title="Sign in or create your account">
+    **You already have an account**: click **Log in to accept**, sign in, and you come back to the invitation.
+
+    **You do not have an account**: enter your **Name**, your **Password**, and its confirmation (the **Email** is the one from the invitation), tick **I accept the Terms of Use**, then click **Create my account and join**.
+  </Step>
+  <Step title="Accept">
+    Click **Accept**. The message "You have joined …" confirms it. To refuse, click **Decline**.
+  </Step>
+</Steps>
+
+<Frame caption="The invitation page">
+  <img src="/images/portail/invitation.png" alt="Invitation page with the Join text and the Accept and Decline buttons" />
+</Frame>
+
+<Warning>
+You can only be in one team at a time: joining a team makes you leave the one you were in. Your personal workspace is kept.
+</Warning>
+
+The portal does not let you join a team if:
+
+- you pay for your own subscription: cancel it first, the team already gives you its license;
+- you lead an organization that already has members (or an organization that is not your personal workspace);
+- the organization owner is themselves a member of another team;
+- the organization has reached its seat limit.
+
+Link expired or already used? The **Invalid invitation** page appears. Ask the owner to invite you again.
+
+## Remove a member
+
+Owner only.
+
+1. In the **Members** list, click the **Remove** icon to the right of the member.
+2. The **Remove this member?** window opens. Click **Confirm**.
+
+The member immediately loses access to the workspace and to their license. Their machines are released and become available again for the team.
+
+## Leave an organization
+
+Members only.
+
+1. On the **Organization** page, click **Leave** to the right of the workspace name.
+2. Confirm **Leave this organization?**.
+
+You lose the team license, and your machines tied to this license are released. You get your personal workspace back.
+
+## Rename the workspace
+
+Owner only. Click **Rename**, enter the **Workspace name**, then click **Save**. The new name also appears on your next invoices.
+
+## Several organizations
+
+If you belong to several organizations (for example your personal workspace and a team), the menu under your name, at the top right, shows **Active workspace**. Click an organization to select it. The **Organization** page and the **My Machines** page apply to the active workspace. A reminder appears: "You manage the current workspace."
+
+## Organization settings
+
+Owner only, at the bottom of the **Organization** page. Each box saves as soon as you click it.
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Share detailed app usage with Helix Aero** | Sends daily counters (features, flight modes, exports, version, system) to improve the product. Never mission data. Kept for 13 months. | Your choice at registration (unticked by default) |
+| **Missions created by members are shared with the organization** | A project created by a member is visible and editable by their colleagues. If that member leaves, their projects go with them. When unticked, everyone keeps their own projects. Existing projects do not move. | Ticked |

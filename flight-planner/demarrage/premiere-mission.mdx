@@ -1,122 +1,142 @@
 ---
 title: "Your first mission in 10 minutes"
-description: "Create a mission, draw an area, choose a sensor, check the result and export the flight plan, from start to finish."
+description: "Create a mission, add a flight, draw an area, choose a sensor, check the result and export the flight plan, from start to finish."
 icon: "rocket"
 ---
 
-This page walks you through the process step by step, from creating a mission to exporting the flight plan. You need an active connection and a sensor available in the catalog. The examples use the mission "Corse - Haute-Corse lot 3" and the sensor **DJI Matrice 4E (Wide)**.
+This page guides you step by step, from creating a mission to exporting the flight plan. Each step links to the page that explains the options in detail.
+
+Before you start, make sure you are signed in with an active license (see [Sign in](/flight-planner/demarrage/connexion)) and that the app shows the dashboard.
 
 <Steps>
   <Step title="Create the mission">
-    On the dashboard, open the **Missions** tab and click **+ New mission**.
+    On the dashboard, **MISSIONS** tab, click **+ New mission**. A window opens on the **Information** step.
 
-    In step **01 Information**, type a name in the **Mission name** field, then click **Next**.
+    Enter a name in **Mission name**, for example "North Quarry". The name is required: **Next** stays grayed out while it is empty. Click **Next**.
 
-    <Frame caption="Step 01 Information, with a name entered">
+    <Frame caption="Information step, with a name entered">
       <img src="/images/flight-planner/nouvelle-mission-nom.png" alt="Information step of the New mission window, with a mission name entered and the Next button" />
     </Frame>
   </Step>
 
   <Step title="Choose the place (optional)">
-    Step **02 Place** is used to pre-center the map. The field is **optional**: you can leave it empty.
+    The **Place** step pre-centers the globe on your work area. It is **optional** ("Place — optional"): you can leave it empty.
 
-    Type a city or coordinates, for example "Corte", then pick the suggestion from the list. The globe pre-centers on that place.
+    Type a town or coordinates (for example "Ajaccio" or "41.92 8.74"), then choose a suggestion from the list (for example **Ajaccio, Corsica, France**). Places you have already used appear under **Recent**.
 
-    <Frame caption="Place “Corte, Corsica, France” selected">
-      <img src="/images/flight-planner/nouvelle-mission-lieu-choisi.png" alt="Place step with Corte, Corsica, France selected and the Previous and Create mission buttons" />
+    <Frame caption="Place selected in the Place step">
+      <img src="/images/flight-planner/nouvelle-mission-lieu-choisi.png" alt="Place step with a place selected and the Previous and Create mission buttons" />
     </Frame>
 
-    Click **Create mission**. The mission opens.
+    Click **Create mission**. The mission opens on the map, centered on the chosen place. **Previous** goes back to the name. See [Create a mission](/flight-planner/missions/creer-une-mission).
+  </Step>
+
+  <Step title="Add a flight">
+    A new mission does not contain any flight yet: the left panel shows **No flights**. A flight groups your tasks and the aircraft that performs them.
+
+    1. In the top bar, click **+ FLIGHT**. The **Configure the flight** window opens.
+    2. Keep or change the **Flight name** ("Flight 1" is suggested).
+    3. Click **Choose an aircraft…**: the **Choose an aircraft** window opens. Type the aircraft name in the search (for example "Mavic 3") and click your drone, airplane or helicopter, for example **DJI Mavic 3E**.
+    4. Click **Confirm** (grayed out until an aircraft is chosen). The flight appears as a numbered pill in the top bar.
+
+    <Frame caption="Configure the flight window, before choosing the aircraft">
+      <img src="/images/flight-planner/configurer-le-vol.png" alt="Configure the flight window with the flight name Flight 1, the Aircraft field Choose an aircraft and the Confirm button grayed out" />
+    </Frame>
+
+    <Note>
+    For an airplane, the window also asks for the sensor: it is part of the flight. For a drone, you will choose it in step 5, on each area.
+    </Note>
+
+    See [Organize flights](/flight-planner/missions/vols).
   </Step>
 
   <Step title="Draw the area to cover">
-    In the vertical toolbar on the left side of the map, click the **Draw area** tool (polygon icon). Place the vertices of the area on the map to draw its outline.
+    Zoom in on your work area. In the vertical toolbar to the left of the map, click **Draw area**. Click the map to place each vertex, then press **Enter** (or double-click) to close the area.
 
-    <Frame caption="Tooltip “Draw area” on the toolbar">
+    <Frame caption="“Draw area” tooltip on the toolbar">
       <img src="/images/flight-planner/barre-outils-dessin.png" alt="Vertical toolbar with the Draw area tooltip" />
     </Frame>
 
-    The area appears in the **Tasks** list, on the left side of the screen.
-
+    The area appears in the **Tasks** list, on the left. If the flight already has a sensor, the strips are calculated right away. For a road or a power line, use **Draw corridor**. See [Draw tasks](/flight-planner/missions/taches).
   </Step>
 
-  <Step title="Set the flight (FLIGHT tab)">
-    In the **Tasks** panel, open the **FLIGHT** tab. There you set the flight height:
+  <Step title="Choose the sensor">
+    In the **Tasks** panel, open the **SENSOR** tab and look at the **Sensor** field. It is often already filled in: check that it matches your equipment.
 
-    - **Mode**: **AMSL**, **AGL** or **IAGL**, depending on the altitude reference you want to use.
-    - **Altitude** (in m) or **GSD** (in cm): the flight altitude and the ground sampling distance are two ways of setting the same flight height. Fill in the one you care about.
-    - **Speed** (in m/s), then **Turn** and **Drone yaw** if your operation requires them.
+    - **Drone with a built-in camera** (DJI Mavic 3E, for example): the **Sensor** field is a list of the drone's cameras (**Wide**, **Zoom x7**…). Choose the one that will take the photos.
+    - **Drone with an interchangeable payload** (DJI Matrice 350 RTK, for example): click the **Sensor** field. The **Choose a sensor** window opens. Type the sensor name in the search, or filter by type (**All**, **Photo**, **LiDAR**…), then click it. When the **Show incompatible sensors** box is offered, check it to also see the sensors that do not fit this aircraft.
 
-    <Frame caption="FLIGHT tab: mode, altitude, GSD and speed">
-      <img src="/images/flight-planner/mission-vue-generale.png" alt="Tasks panel, FLIGHT tab, with Mode AGL, Altitude 120 m, GSD 4.0 cm and Speed 11.1 m/s, and the area drawn on the map" />
-    </Frame>
-
-    For the details of each field, see [Altitude, GSD and speed](/flight-planner/parametres/onglet-vol).
-  </Step>
-
-  <Step title="Choose the sensor (SENSOR tab)">
-    Open the **SENSOR** tab in the same panel, then click the **Sensor** field. The **Choose a sensor** window opens.
-
-    Type the sensor name in the search box, or filter with **All**, **Photo** or **LiDAR**. Select your sensor. You can mark it as a favorite with the star.
+    Then check the **Gimbal pitch** and the **Trigger**.
 
     <Frame caption="Choose a sensor window">
-      <img src="/images/flight-planner/choix-capteur.png" alt="Choose a sensor window with the search box, the All, Photo and LiDAR filters, and the sensor list" />
+      <img src="/images/flight-planner/choix-capteur.png" alt="Choose a sensor window with the search, the sensor type filters and the list of sensors" />
     </Frame>
-
-    Then check the trigger settings: **Gimbal pitch**, **Trigger** and **Min interval (s)**. For details, see [Choose the sensor](/flight-planner/parametres/onglet-capteur).
 
     <Tip>
-      Strips are only computed once a sensor is chosen. Without a sensor, the application shows the message "Choose a sensor to compute the strips."
+    Strips are only calculated with a sensor. If the field is empty, the app shows "Choose a sensor to compute the strips."
     </Tip>
+
+    See [Choose the sensor](/flight-planner/parametres/onglet-capteur).
   </Step>
 
-  <Step title="Check the calculated strips">
-    As soon as the sensor is chosen, the **flight strips** appear on the area. They are drawn in green, with the flight direction shown by arrows.
+  <Step title="Set the flight height and the overlap">
+    Open the **FLIGHT** tab to set the flight height: the altitude **Mode** (**AMSL**, **AGL** or **IAGL**; **AGL** by default for a drone), then the **Altitude** or the **GSD** (the size of one pixel on the ground; the two are linked), and the **Speed**. For a drone, the tab also offers **AGL tolerance**, **Turn**, **Drone yaw** and **Yaw angle**. Then set the overlap in the **GEOMETRY** tab.
 
-    At the bottom right of the map, the **Duration** and **Distance** box gives the time and the total length of the flight. The **STRIPS** list, in the **Tasks** panel, shows the number of strips; click it to expand the list.
+    Each time you change something, the software recalculates the strips. If the default values suit you, go to the next step.
+
+    <Frame caption="FLIGHT tab: mode, altitude, GSD and speed">
+      <img src="/images/flight-planner/mission-vue-generale.png" alt="Mission screen with the Tasks panel on the FLIGHT tab: AGL mode, altitude 100 m, GSD 2.7 cm, speed 5 m/s, and the strips calculated on the area" />
+    </Frame>
+
+    See [Altitude, GSD and speed](/flight-planner/parametres/onglet-vol) and [Overlap and orientation](/flight-planner/parametres/onglet-geometrie).
+  </Step>
+
+  <Step title="Check the strips">
+    The **flight strips** appear on the area, with the flight direction shown by arrows. The **Duration** and **Distance** card, near the compass, gives the time and the length of the flight. The **STRIPS** list in the **Tasks** panel shows how many there are: click it to expand it.
 
     <Frame caption="Strips calculated on the area, with Duration and Distance">
-      <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Green flight strips on the area, Duration box showing 30 min 42 s and Distance 20 km, STRIPS list collapsed at 16" />
+      <img src="/images/flight-planner/mission-bandes-calculees.png" alt="Flight strips on the area, Duration and Distance card, collapsed STRIPS list" />
     </Frame>
 
-    If the result does not suit you, go back to the **FLIGHT**, **SENSOR** or **GEOMETRY** tabs to change the settings.
-
-    For overlap and direction of the strips, see [Overlap and direction](/flight-planner/parametres/onglet-geometrie).
+    If an alert appears (bell at the top right), read it before going further: some block the export, for example a path that goes below the terrain. See [Flight strips](/flight-planner/parametres/bandes).
   </Step>
 
-  <Step title="Open quality control">
-    Click the **Quality control** button on the right side of the map (cube icon, tooltip "Quality control"). The **QC** panel opens.
-
-    In the panel, choose the **Flight** or **Task** tab, then the criterion to check. The **THRESHOLDS** (cm) set the color limits shown on the map.
+  <Step title="Check the quality">
+    Click the **Quality control** button (the cube-shaped icon), to the right of the map. The **QC** panel opens. Check the box at the top of the panel to turn on the quality map, then click **Compute**. When the calculation is done, the quality map appears on the area, colored according to the **CLASSES**: choose the **CRITERION** to display (**GSD**, **Passes**, **Footprint**…) and read the distribution under **THRESHOLDS**.
 
     <Frame caption="QC (quality control) panel">
-      <img src="/images/flight-planner/panneau-qc.png" alt="QC panel with the Flight and Task tabs, the criterion, multi-image GSD, GSD geometry, thresholds in cm and opacity" />
+      <img src="/images/flight-planner/panneau-qc.png" alt="Computed QC panel with the GSD criterion, the threshold histogram and the classes, next to the green quality map on the area" />
     </Frame>
 
-    For the details of the criteria and thresholds, see [Quality control (QC)](/flight-planner/qualite/controle-qualite).
+    See [Quality control (QC)](/flight-planner/qualite/controle-qualite).
   </Step>
 
   <Step title="Export the flight plan">
-    Click **Export**, at the top right. The **Export the flight plan** window opens with two options:
+    Click **Export**, at the top right. The button stays grayed out until at least one flight has calculated strips with no blocking problem. The **Export the flight plan** window offers two destinations:
 
-    - **Flight plan**: **.helix**, **KML** (line/waypoint) or **KMZ WPML** files, to save on your computer.
-    - **Send to DJI Pilot**: choose the altitude reference, then **Local** or **Cloud**.
+    - **Flight plan**: the **Flight plan format** window offers **.helix (Helix Archive)**, **KML** or **WPML (DJI Pilot)** (a .kmz file); you then choose where to save the file. The .helix is also the format received by the pilot's tablet (FMS).
+    - **Send to DJI Pilot**: you choose the altitude reference, then **Local** or **Cloud**.
 
     <Frame caption="Export the flight plan window">
-      <img src="/images/flight-planner/export.png" alt="Export the flight plan window with the Flight plan and Send to DJI Pilot options" />
+      <img src="/images/flight-planner/export.png" alt="Export the flight plan window with the Flight plan and Send to DJI Pilot destinations, and the Cancel button" />
     </Frame>
 
-    For the details of each format, see [Export the flight plan](/flight-planner/import-export/exporter). To send a plan to DJI, see [Working with DJI](/flight-planner/import-export/dji).
+    If the app detects major problems on the flight (for example **Terrain collision detected!**), it lists them and asks for confirmation before exporting. See [Export the flight plan](/flight-planner/import-export/exporter) and [Working with DJI](/flight-planner/import-export/dji).
   </Step>
 </Steps>
 
-## What's next
+## What next
 
-Your mission is ready. To go further, repeat these steps with your own areas: add flights with **+ FLIGHT**, draw more tasks, and check each flight before you export.
+Your mission is ready. To go further:
+
+- add flights with **+ FLIGHT** and draw more tasks;
+- split a large area into several flights with the [multi-flight split](/flight-planner/missions/decoupe);
+- learn the [keyboard shortcuts](/flight-planner/demarrage/raccourcis) to work faster;
+- if you run into trouble, see the [frequently asked questions](/flight-planner/aide/faq).
 
 ## See also
 
-- [Explore the interface](/flight-planner/demarrage/interface)
+- [A tour of the interface](/flight-planner/demarrage/interface)
 - [Create a mission](/flight-planner/missions/creer-une-mission)
 - [Flight strips](/flight-planner/parametres/bandes)
 - [Quality control (QC)](/flight-planner/qualite/controle-qualite)

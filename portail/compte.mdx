@@ -1,0 +1,242 @@
+---
+title: "Your account"
+description: "Create your Helix account, sign in, edit your profile and password, turn on two-factor authentication, choose your language, and delete your account."
+icon: "key"
+---
+
+Your Helix account works on the portal and in Helix Flight Planner. This page explains how to create it, secure it, and delete it.
+
+## Create your account
+
+<Steps>
+  <Step title="Open the Registration page">
+    Go to **app.helix.aero** and click **Registration** at the top right, or the **Registration** link under the login form.
+  </Step>
+  <Step title="Fill in the form">
+    Enter your **Name**, your **Email**, a **Password** (8 characters minimum), and type it again in **Confirm Password**. Choose the **Language** of the portal and the emails: **Français** by default.
+  </Step>
+  <Step title="Accept the terms">
+    Tick the box "I accept the Terms of Service and the End User License Agreement, and I acknowledge that I have read the Privacy Policy". It is required.
+  </Step>
+  <Step title="Choose usage sharing (optional)">
+    The **Help improve our services** box shares with Helix Aero which app features you use, never your missions or your data. It is unticked by default. You can change it later in [Organization](/portail/organisations#organization-settings).
+  </Step>
+  <Step title="Submit">
+    Click **Registration**.
+  </Step>
+  <Step title="Confirm your email address">
+    The **Verify Your Email Address** page appears. Open the email you received and click the link. Then come back to the portal and click **I've verified my email**. No email? Click **Resend Verification Email**.
+  </Step>
+</Steps>
+
+<Frame caption="The Registration page">
+  <img src="/images/portail/inscription.png" alt="Create your Helix account form with the Name, Email, Password, and Language fields" />
+</Frame>
+
+You can also create your account with **Continue with Google** or **Continue with Apple**, when these buttons are shown. The portal then asks for your **Name** and **Language**, and you click **Create my account**.
+
+When your account is created, the portal automatically creates a personal workspace named "Workspace of" followed by your name. See [Organizations](/portail/organisations).
+
+<Note>
+If registrations are temporarily closed, the portal shows the **Coming soon** page. You can leave your email address there to be notified.
+</Note>
+
+<Tip>
+Did you get an invitation from a team? Use the link in the invitation email. It creates your account and adds you to the team in one go. See [Join an organization](/portail/organisations#join-an-organization).
+</Tip>
+
+## Sign in
+
+<Steps>
+  <Step title="Open the Login page">
+    Go to **app.helix.aero**. The **Login** page appears with the title "Welcome back to Helix!".
+  </Step>
+  <Step title="Enter your credentials">
+    Enter your **Email** and **Password**. Tick **Remember me** to stay signed in on this computer (unticked by default).
+  </Step>
+  <Step title="Click Login">
+    You land on the **Dashboard**. If two-factor authentication is on, the portal first asks for your code. See [Sign in with two-factor authentication](#sign-in-with-two-factor-authentication).
+  </Step>
+</Steps>
+
+### Forgot your password
+
+<Steps>
+  <Step title="Ask for a link">
+    On the **Login** page, click **Forgot your password?**. Enter your **Email** and click **Send Password Reset Link**.
+  </Step>
+  <Step title="Open the email">
+    Click the link you received. The **Reset Password** page opens.
+  </Step>
+  <Step title="Choose a new password">
+    Enter your **Email** and the **New password**, type it again in **Confirm new password**, then click **Reset Password**.
+  </Step>
+</Steps>
+
+### Sign in from Flight Planner
+
+When you click **Sign in** in Flight Planner, your browser opens on the portal.
+
+1. Sign in if needed. The page shows "Sign in to connect Helix Flight Planner on this computer."
+2. The **Connect Helix Flight Planner on this computer?** page appears, with the address of the account used.
+3. Click **Connect**. Go back to Flight Planner: the sign-in finishes by itself.
+
+<Warning>
+Only accept if you just clicked **Sign in** in the app yourself. Otherwise, click **Cancel**. Wrong account? Click **Not you? Sign out**.
+</Warning>
+
+See also [Sign in to Flight Planner](/flight-planner/demarrage/connexion).
+
+## Edit your profile
+
+Open **Profile** in the menu (the **My profile** page).
+
+| Field | What it does |
+|---|---|
+| **Full name** | The name shown on the portal and seen by your team. |
+| **Email address** | The address you sign in with and where you get emails. |
+| **Language** | The language of the portal and emails: Français, English, or Deutsch. |
+
+Click **Save changes**. The message "Profile updated." confirms it.
+
+### Change your email address
+
+<Steps>
+  <Step title="Enter the new address">
+    In **Email address**, replace the current address.
+  </Step>
+  <Step title="Confirm your identity">
+    Enter your **Current password**. If two-factor authentication is on, also enter the **Two-factor authentication code** (an app code or a recovery code).
+  </Step>
+  <Step title="Save">
+    Click **Save changes**.
+  </Step>
+  <Step title="Confirm from the new address">
+    A link is sent to the new address. Until you open it, the page shows "Pending address change". Open the link within one hour to finish. Your old address is told about the change.
+  </Step>
+</Steps>
+
+<Note>
+Do you only sign in with Google or Apple? First set a password in **Security**, so you can change your email address.
+</Note>
+
+## Security
+
+Open **Security** in the menu.
+
+### Change your password
+
+1. In **Change password**, enter your **Current password**.
+2. Enter the **New password** (8 characters minimum), then type it again in **Confirm new password**.
+3. Click **Update password**. The message "Password updated." confirms it.
+
+If your account only uses Google or Apple, the card is called **Set a password** and does not ask for a current password.
+
+### Turn on two-factor authentication (2FA)
+
+Two-factor authentication adds a 6-digit code to each sign-in. An authenticator app on your phone gives you the code (Google Authenticator, Authy, 1Password…). It is **Disabled** by default.
+
+<Steps>
+  <Step title="Start the setup">
+    In the **Two-factor authentication (2FA)** card, click **Set up 2FA**. A window opens over the page.
+  </Step>
+  <Step title="Scan the QR code">
+    With your authenticator app, scan the QR code shown. Cannot scan? Click **Use a setup key** and type the **Manual secret key**. Click **Next**.
+  </Step>
+  <Step title="Enter the code">
+    Enter the 6-digit code shown by your app, then click **Verify and enable**.
+  </Step>
+  <Step title="Keep the recovery codes">
+    The portal shows your **Recovery codes**. Save them somewhere safe: they are not shown again. Each one works once and replaces the code if you lose your phone.
+  </Step>
+</Steps>
+
+<Frame caption="The two-factor authentication setup window">
+  <img src="/images/portail/securite-2fa.png" alt="Two-factor authentication (2FA) window with the QR code to scan, the Use a setup key link, and the Cancel and Next buttons" />
+</Frame>
+
+To turn it off, enter your **Current password** and click **Disable 2FA**.
+
+### Sign in with two-factor authentication
+
+After your password, the **Verification code** page appears.
+
+1. Enter the 6-digit code from your app in **TOTP code**.
+2. Tick **Stay signed in and remember this device for 90 days** if you do not want to enter a code again on this computer (unticked by default).
+3. Click **Validate**.
+
+Lost your phone? Click **Use a recovery code instead** and enter one of your recovery codes.
+
+### Remembered devices and sessions
+
+- **Remembered devices**: the number of devices that no longer ask for the 2FA code. Click **Forget these devices** to ask for the code again. Changing your password also forgets them.
+- **Active sessions**: the list of browsers signed in to your account, with their **Last activity**. The one you are using is marked **Current session**. Click **Revoke** to sign out another session.
+
+### Linked accounts (Google, Apple)
+
+When sign-in with Google or Apple is offered, the **Linked accounts** card lets you link these accounts to yours. Click **Link Google** or **Link Apple**, or **Unlink** to remove a link. The portal may ask you to **Confirm your identity** first.
+
+## Email preferences
+
+Open **Email preferences** in the menu, tick what you want to receive, then click **Save preferences**.
+
+| Email type | Content | Default |
+|---|---|---|
+| **Transactional emails** | Invoices, order confirmations, account alerts. | Always on (**Required**) |
+| **Product updates** | New features and updates of Helix Flight Planner. | Ticked |
+| **Newsletter** | Articles, tips, and news from aerial mapping. | Unticked |
+| **Commercial offers** | Promotions, discounts, and special offers. | Unticked |
+
+## Legal terms
+
+To use the portal, you must accept the current terms. When a new version needs your agreement, a page appears when you sign in:
+
+1. Click **Read** to open each document.
+2. Tick the boxes "I have read and accept" or "I have read".
+3. Click **Accept and continue**.
+
+Until you accept, the portal and Flight Planner stay blocked. You can also click **Log out**.
+
+You can read all the legal documents at any time from the bottom of the page, or on the **Legal information** page.
+
+## Delete your account
+
+You request deletion in **My GDPR rights** → **Account deletion**.
+
+<Warning>
+Deletion makes your account anonymous. Before you confirm, the **What this deletion will change** page lists what you lose: your active subscription is canceled right away, with no refund; your licenses are revoked; your machines are dissociated; your projects are deleted. Your invoices are kept for 10 years (legal requirement).
+</Warning>
+
+<Steps>
+  <Step title="Open the page">
+    In the menu, click **My GDPR rights**, then **Account deletion**.
+  </Step>
+  <Step title="Read what will change">
+    Check the **What this deletion will change** list.
+  </Step>
+  <Step title="Choose the mode">
+    In **Deletion mode**, choose **Delete in 30 days (cancellable)** (default) or **Delete immediately**.
+  </Step>
+  <Step title="Confirm">
+    Enter your address in **Confirm your email address** and your **Current password**. Tick the confirmation box, then click **Request deletion**.
+  </Step>
+</Steps>
+
+With the 30-day mode, the page shows **Deletion scheduled for** with the date. Until then, click **Cancel the deletion request** to keep your account.
+
+<Note>
+If you own a team, it is deleted with your account: all its members lose their license. The portal then asks for the **Exact organization name** and for you to confirm that you told the members. If you lead several organizations, contact support.
+</Note>
+
+### Your other rights over your data
+
+In **My GDPR rights**, you can also:
+
+- **Right to access**: click **Request my export** to get a ZIP file of your data by email;
+- **Portability**: click **Request my JSON export** for a structured file you can reuse elsewhere;
+- **Rectification request**: describe the data to correct (20 characters minimum), then click **Send the request**;
+- **My consents**: review your cookie choices.
+
+## Sign out
+
+Click your name at the top right, then **Logout**.

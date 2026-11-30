@@ -1,86 +1,155 @@
 ---
-title: "Basemap and layers"
-description: "The Basemap panel: choose Satellite, Map or Topo, show or hide each layer with its opacity slider, and add your own orthophoto or a WMS / WMTS feed."
+title: "Basemaps and layers"
+description: "Choose the basemap (Satellite, Map, Topo), show or hide each layer with its opacity, add your own orthophoto or a WMS / WMTS feed, and manage the GCP and obstruction lists."
 icon: "map"
 ---
 
-The **Basemap** panel controls what the map shows beneath your flights: the base map itself (**Satellite**, **Map** or **Topo**), and the overlay layers (flight lines, obstructions, airports, ground control points GCP, aeronautical). You can also add a data source of your choice.
+The **Map / Sources** panel sets what the map shows under your flights. It has four sections: **Basemap**, **Terrain**, **Layers** and **Offline area**. This page describes **Basemap** and **Layers**. Terrain is explained in [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides), and the offline map in [Offline areas](/flight-planner/carte/zones-offline).
 
-## Open the Basemap panel
+## Open the panel
 
 <Steps>
-  <Step title="Open the map">
-    In the vertical bar on the right side of the screen, click the map icon. Its tooltip reads **Map / Sources**.
+  <Step title="Click the map icon">
+    In the vertical bar on the right of the screen, click the first icon. Its tooltip reads **Map / Sources**.
   </Step>
-  <Step title="Read the panel">
-    The **Basemap** panel opens on the right. It has three areas: the choice of base map, the **Layers** list, and the **Add a source** button at the bottom.
+  <Step title="Choose a section">
+    The panel opens. On the left, a column of icons switches between sections: **Basemap**, **Terrain**, **Layers** and **Offline area**. The name of the current section is written at the top of the panel.
+  </Step>
+  <Step title="Close it">
+    Click the arrow at the top right of the panel, or the icon in the vertical bar.
   </Step>
 </Steps>
 
-<Frame caption="The Basemap panel, with Satellite selected and the list of layers">
-  <img src="/images/flight-planner/panneau-couches.png" alt="Basemap panel: Satellite, Map and Topo base maps, layer list with opacity sliders, Add a source button" />
+<Frame caption="The Basemap panel: the three basemaps, the Layers list and the Add a source button">
+  <img src="/images/flight-planner/panneau-couches.png" alt="Basemap panel with the Satellite, Map and Topo basemaps, the list of layers and the Add a source button" />
 </Frame>
 
-## Choose the base map
+Your choices (basemap, visible layers, opacities) are remembered from one session to the next.
 
-Three base maps are offered at the top of the panel. Click a tile to activate it. The selected base map is highlighted in green.
+## Choose the basemap
 
-| Base map | Use it to |
-|---|---|
-| **Satellite** | See an aerial image. Check the real terrain, buildings and vegetation. |
-| **Map** | See a road map. Locate roads and place names. |
-| **Topo** | See a topographic map. Read the relief. |
+**Basemap** section. Three thumbnails are offered at the top. Click one to turn it on: it gets a green outline.
 
-Changing the base map does not change your flights or your tasks. It only changes the reference image.
+| Basemap | What it is for | Default |
+|---|---|---|
+| **Satellite** | Aerial imagery. To spot the real terrain, buildings, vegetation. | Yes |
+| **Map** | Road map. To find roads and place names. | No |
+| **Topo** | Topographic map. To read the relief. | No |
+
+Changing the basemap does not change your flights or your tasks: only the reference image changes.
 
 ## Show and adjust the layers
 
-The **Layers** list contains five layers. Each one has the same controls:
+Under the thumbnails, the **Layers** list has five lines. Each line has the same controls:
 
-- **The eye** to the left of the name: click it to show or hide the layer. A crossed-out eye means the layer is hidden.
-- **The slider** under the name: it sets the layer's opacity, from 0% (invisible) to **100%** (opaque).
+- **The eye** to the left of the name: click to show or hide the layer. A crossed-out eye means "hidden".
+- **The slider** under the name: click or drag to set the opacity. The value is shown on the right, from **0%** (invisible) to **100%** (opaque).
 
-| Layer | What it shows |
-|---|---|
-| **Flight lines** | The flight lines calculated for your tasks. |
-| **Obstructions** | The obstacles you have drawn or imported. |
-| **Airports** | The airports shown on the map. |
-| **GCP** | The ground control points (GCP). |
-| **Aeronautical** | The aeronautical base layer. |
+| Layer | What it shows | Visible by default | Default opacity |
+|---|---|---|---|
+| **Flight lines** | The flight lines computed for your tasks. | Yes | 100 % |
+| **Obstructions** | The obstacles you drew. | Yes | 100 % |
+| **Airports** | The airports on the map. | No | 100 % |
+| **GCP** | The ground control points (GCP). | Yes | 100 % |
+| **Aeronautical** | The aeronautical chart, laid over the chosen basemap. It appears when you zoom in on a region. | No | 100 % |
 
 <Tip>
-Lower the opacity of a layer to see the map beneath it more clearly. Hide **Flight lines** to see the base map without the flight lines.
+Lower the opacity of a layer to see the basemap under it better. Hide **Flight lines** to see the map without the lines.
 </Tip>
 
-{/* CAPTURE TO DO: Layers list with one layer hidden (crossed-out eye, for example Airports) and a reduced opacity slider */}
+<Note>
+When **Airports** is on, the data source credit (openAIP) appears at the bottom of the map.
+</Note>
 
 ## Add a source
 
-The **Add a source** button lets you overlay your own data on the base map. Two types of source are accepted:
-
-- an **orthophoto GeoTIFF**: a georeferenced aerial image you already have;
-- a **WMS / WMTS feed**: an online map service.
+A **source** is an image you lay over the basemap: your own orthophoto (a georeferenced aerial photo) or an online map service (WMS or WMTS). It appears in a **Sources** list under the layers.
 
 <Steps>
   <Step title="Open the window">
-    In the **Basemap** panel, click **Add a source**.
+    At the bottom of the **Basemap** panel, click **Add a source**. The **Add a source** window opens.
   </Step>
-  <Step title="Choose the file">
-    The **Add a source** window opens, with the text **GeoTIFF orthophoto or WMS / WMTS feed, overlaid on the basemap.** Click **Choisir le fichier…** and select your orthophoto.
+  <Step title="Choose the type">
+    In **Source type**, choose **Orthophoto (TIFF / GeoTIFF)** (the default) or **WMS / WMTS**.
+  </Step>
+  <Step title="Follow the steps for your type">
+    See the two cases below.
   </Step>
 </Steps>
 
 <Frame caption="The Add a source window">
-  <img src="/images/flight-planner/ajouter-source-carte.png" alt="Add a source window with the Cancel and Choisir le fichier… buttons" />
+  <img src="/images/flight-planner/ajouter-source-carte.png" alt="Add a source window with the source type choice and the Cancel and Choose file buttons" />
 </Frame>
 
-To cancel without adding anything, click **Cancel**.
+### Orthophoto (TIFF / GeoTIFF)
 
-{/* CAPTURE TO DO: after adding a source, the source overlaid on the base map and its entry in the Layers list */}
+The file stays where it is on your disk: Helix does not copy it. The geographic position and the projection are read from the file.
+
+<Steps>
+  <Step title="Choose the file">
+    Click **Choose file…** and select a `.tif`, `.tiff` or `.geotiff` file.
+  </Step>
+  <Step title="Check the name and the projection">
+    An **Orthophoto** window opens. Helix analyzes the file and shows a summary (extent, etc.). Check the source name and the **CRS** (coordinate reference system). If the file does not declare one, search for it in the field (for example "2154" or "Lambert-93").
+  </Step>
+  <Step title="Import">
+    Click **Import**. The source appears at the top of the **Sources** list, visible and at 100 %.
+  </Step>
+</Steps>
+
+### WMS / WMTS feed
+
+<Steps>
+  <Step title="Paste the service address">
+    In **Service address**, paste the address of the service (it must start with `http://` or `https://`, for example `https://example.com/wms`). Helix looks for the layers automatically, with no button to confirm.
+  </Step>
+  <Step title="Choose the layer">
+    The summary shows the type (WMS or WMTS) and the number of layers found. Click the layer you want in the list. If the service offers eight or more, a **Filter layers…** field appears. A layer shown in red cannot be used (the reason is written under it, for example an unsupported projection): you cannot select it. If there is only one usable layer, it is chosen for you.
+  </Step>
+  <Step title="Add">
+    Click **Add**. The button stays greyed out until a usable layer is chosen.
+  </Step>
+</Steps>
+
+To leave without adding anything, click **Cancel**.
+
+<Note>
+If the service does not answer, or if the address does not start with `http://` or `https://`, an error message appears under the address field.
+</Note>
+
+## Manage the added sources
+
+Each source has its own line in the **Sources** list:
+
+| Control | What it does |
+|---|---|
+| **Eye** | Shows or hides the source. A new source is visible. |
+| **Ortho**, **WMS** or **WMTS** badge | Shows the type of the source. |
+| **Slider** | Sets the opacity (100 % by default). |
+| **↑** and **↓** | Changes the order. The source at the top of the list is drawn above the others. |
+| **×** | Removes the source from the list. Your file is not deleted. |
+
+<Frame caption="An added source, with its eye, its type badge, its order arrows and its opacity slider">
+  <img src="/images/flight-planner/carte-source-ajoutee.png" alt="Sources list with an added orthophoto" />
+</Frame>
+
+## The Layers section: GCP and obstructions
+
+The **Layers** section (third icon in the left column) lists the items of the open mission. Use it to find them, edit them or delete them. It has two collapsible blocks, with the number of items:
+
+- **GCP**: the ground control points. If there are none, the list says **No GCP imported.** Each line shows the name and the coordinates of the point. **Double-click** a line to move the map there. The trash icon deletes the point (a confirmation is asked).
+- **Obstructions**: the obstacles you drew. If there are none, the list says **No obstruction.** Each line shows the name and, if there is one, the safety margin. The pencil opens the obstruction so you can edit it, and the trash icon deletes it (confirmation asked).
+
+Click the title of a block to collapse or expand it.
+
+<Frame caption="The Layers section with the GCP and Obstructions lists">
+  <img src="/images/flight-planner/carte-section-couches.png" alt="Layers section with the GCP and Obstructions blocks expanded" />
+</Frame>
 
 ## See also
 
-- [Measuring on the map](/flight-planner/carte/mesures)
+- [Navigate the 3D map](/flight-planner/carte/navigation-3d)
+- [Measure on the map](/flight-planner/carte/mesures)
 - [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides)
+- [Offline areas](/flight-planner/carte/zones-offline)
 - [Weather](/flight-planner/carte/meteo)
-- [Quality control (QC)](/flight-planner/qualite/controle-qualite)

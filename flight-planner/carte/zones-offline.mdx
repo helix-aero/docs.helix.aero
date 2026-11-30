@@ -1,0 +1,83 @@
+---
+title: "Offline areas"
+description: "Download the basemap and the terrain of an area in advance to work in the field without a connection: draw the area, start the download, follow it, pause it or delete the area."
+icon: "cloud-arrow-down"
+---
+
+An **offline area** is an area of the map that you download in advance: the basemap (up to a high zoom level) and the terrain. Useful before you leave for a mission in a place with no network.
+
+## Draw an area
+
+There are two ways to start:
+
+- **Offline area** section of the **Map / Sources** panel: **DRAW AN AREA** button;
+- **Terrain** section of the same panel: green **Preload AOI** button, which does exactly the same thing.
+
+<Steps>
+  <Step title="Start the drawing">
+    Click **DRAW AN AREA**. The panel closes to clear the map, and a banner appears at the top: "Offline area: place vertices · double-click to close · right-click to cancel".
+  </Step>
+  <Step title="Place the vertices">
+    Click the map to place each corner of the area. The vertices and the outline are purple, so you do not confuse them with a mission area.
+  </Step>
+  <Step title="Close the area">
+    **Double-click** to close the outline. The panel reopens on the **New offline area** form. No mission task is created.
+  </Step>
+</Steps>
+
+A **right-click** cancels the drawing in progress.
+
+## Fill in the form
+
+| Field | What it does | Default |
+|---|---|---|
+| **Area name** | The name of the area in the list. | "Area 1", then "Area 2"… (first free number) |
+| **Basemap** | The basemap to download: **Google (satellite)**, **Map** or **Topo**. | **Google (satellite)** |
+| **Terrain** | Text "Terrain: native source, included." The terrain is always downloaded with the area. | — |
+
+Under these fields, a green line gives the estimate: the area, the number of basemap tiles (with the zoom level reached), the terrain and the approximate size on disk. For example: "1.6 km² · 996 basemap tiles (levels 0 to 18) + 287 terrain · ≈ 32 MB". It updates when you change the **Basemap**. The **Google (satellite)** and **Map** basemaps go down to level 18, **Topo** to level 16.
+
+If the area goes over a limit, the line turns red and **DOWNLOAD** stays greyed out:
+
+| Message | Limit |
+|---|---|
+| **Area too large** | 100 km² at most. |
+| **Area too spread out** | 1,000 km² at most for the rectangle around the outline (a thin diagonal area must not cover a whole region). |
+| **Too many tiles** | 40,000 basemap tiles at most. |
+| **Area too small.** | The outline is too tight to be used. |
+
+In all these cases, draw a smaller area or choose a lighter basemap.
+
+Click **DOWNLOAD** to start the download, or **CANCEL** to close the form without doing anything.
+
+<Frame caption="The New offline area form, with its estimate">
+  <img src="/images/flight-planner/zone-offline-formulaire.png" alt="New offline area form with the name, the basemap, the estimate line and the Cancel and Download buttons" />
+</Frame>
+
+## Follow and manage the areas
+
+Each downloaded area has its own card in the **Offline area** section:
+
+- the **name** and the chosen basemap;
+- during the download, a progress bar with the status: **Downloading… 42 %**, **Interrupted · 40 %** or **Paused** with the reason. Once the area is complete, the bar disappears;
+- the detail: area, tiles received out of tiles to receive, and size on disk;
+- if some tiles could not be received: "n tile(s) could not be downloaded".
+
+Click a card to show the outline of the area on the map. Click again to hide it.
+
+| Button | What it does |
+|---|---|
+| **PAUSE** | Stops the download in progress. |
+| **RESUME** | Restarts a paused or interrupted area. Tiles already received are kept. |
+| **DELETE** | Asks "Delete this area and its files?". **Delete** confirms, **Cancel** backs out. |
+
+At the bottom of the list, **Space used: … · outside the cache** shows the space taken by all your areas. It is counted apart from the [terrain cache](/flight-planner/carte/terrain-et-geoides): purging the cache does not delete your offline areas.
+
+<Frame caption="The Offline area section with one complete area and one area being downloaded">
+  <img src="/images/flight-planner/zone-offline-liste.png" alt="Offline area section with the DRAW AN AREA button and two areas in the list" />
+</Frame>
+
+## See also
+
+- [Basemaps and layers](/flight-planner/carte/fonds-et-couches)
+- [Terrain (DEM) and geoids](/flight-planner/carte/terrain-et-geoides)

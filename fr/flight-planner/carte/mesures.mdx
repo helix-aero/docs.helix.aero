@@ -1,68 +1,113 @@
 ---
 title: "Mesurer sur la carte"
-description: "Mesurer une distance, une surface, une altitude ou un profil altimétrique directement sur la carte, et lire la barre d'état."
+description: "Chercher un lieu, mesurer une distance, une surface ou une altitude, et afficher le profil altimétrique, directement sur la carte."
 icon: "ruler"
 ---
 
-Les outils de mesure servent à vérifier une distance, une surface ou un relief directement sur la carte, sans quitter la mission. Ils se trouvent en haut à droite de la carte.
+La barre de mesure sert à trouver un lieu et à vérifier une distance, une surface ou un relief sans quitter la mission. Elle se trouve en haut à droite de la carte, à gauche de la barre verticale **Carte / Sources**.
 
-## Utiliser un outil de mesure
+Elle contient cinq boutons, de gauche à droite :
+
+| Bouton (infobulle) | À quoi il sert |
+|---|---|
+| **Rechercher un lieu** (loupe) | Emmène la caméra sur une ville, un aéroport ou des coordonnées. |
+| **Distance** | Mesure la longueur d'un tracé posé point par point. |
+| **Surface** | Mesure l'aire d'une zone délimitée par vos points. |
+| **Altitude** | Donne l'altitude du terrain à l'endroit cliqué. |
+| **Profil altimétrique** | Affiche ou masque le profil du plan de vol. |
+
+<Frame caption="La barre de mesure en haut à droite de la carte">
+  <img src="/images/flight-planner/barre-outils-mesure.png" alt="Barre de mesure : recherche de lieu, Distance, Surface, Altitude, Profil altimétrique" />
+</Frame>
+
+## Rechercher un lieu
 
 <Steps>
-  <Step title="Choisir l'outil">
-    Cliquez sur l'icône de l'outil voulu dans la barre d'outils de mesure : **Distance**, **Surface**, **Altitude** ou **Profil altimétrique**.
+  <Step title="Ouvrir la recherche">
+    Cliquez sur la loupe (**Rechercher un lieu**). Un champ s'ouvre sous la barre, avec le texte d'exemple « Ajaccio, Chamonix, 41.92 8.74… ».
   </Step>
-  <Step title="Mesurer sur la carte">
-    Pour **Distance**, **Surface** et **Altitude**, cliquez sur la carte pour placer les points de la mesure. Le résultat s'affiche au fur et à mesure. **Profil altimétrique** s'affiche ou se masque d'un simple clic sur son icône.
+  <Step title="Taper le lieu">
+    Tapez au moins deux lettres : un nom de ville, de village ou de lieu. Jusqu'à cinq propositions s'affichent. Vous pouvez aussi taper des coordonnées : latitude puis longitude, séparées par un espace, une virgule ou un point-virgule (par exemple « 41.92 8.74 »). Les lettres N, S, E, O ou W devant ou derrière un nombre sont acceptées.
   </Step>
-  <Step title="Désactiver l'outil">
-    Cliquez à nouveau sur l'icône de l'outil actif. La carte revient à son fonctionnement normal.
+  <Step title="Aller sur le lieu">
+    Cliquez sur une proposition, ou appuyez sur **Entrée** pour prendre la première. La carte se déplace et la recherche se ferme.
   </Step>
 </Steps>
 
-<Frame caption="Barre d'outils de mesure en haut à droite de la carte">
-  <img src="/images/flight-planner/barre-outils-mesure.png" alt="Barre d'outils de mesure : Distance, Surface, Altitude, Profil altimétrique" />
+<Note>
+Si la recherche en ligne ne répond pas, le message **Recherche indisponible.** s'affiche. Les coordonnées, elles, marchent toujours. Les noms de lieux viennent de GeoNames (mention en bas de la liste). Pour fermer la recherche sans choisir, cliquez ailleurs ou appuyez sur **Échap**.
+</Note>
+
+<Frame caption="La recherche de lieu ouverte sous la barre de mesure">
+  <img src="/images/flight-planner/recherche-lieu.png" alt="Champ de recherche de lieu avec une liste de propositions sous la barre de mesure" />
 </Frame>
 
-## Les quatre outils
+## Mesurer une distance ou une surface
 
-| Outil | À quoi il sert |
-|---|---|
-| **Distance** | Mesure la longueur d'un tracé posé point par point sur la carte. |
-| **Surface** | Mesure l'aire d'une zone délimitée par les points que vous posez. |
-| **Altitude** | Affiche l'altitude du terrain à l'endroit cliqué. |
-| **Profil altimétrique** | Affiche ou masque le profil altimétrique. |
+<Steps>
+  <Step title="Choisir l'outil">
+    Cliquez sur **Distance** ou sur **Surface**. Le bouton s'allume en vert.
+  </Step>
+  <Step title="Poser les points">
+    Cliquez sur la carte pour poser le premier point, puis les suivants. Une ligne suit le curseur et le résultat s'affiche au fur et à mesure.
+  </Step>
+  <Step title="Terminer">
+    **Double-cliquez** pour valider la mesure. Il faut au moins **2 points** pour une distance et **3 points** pour une surface. Une fois validée, la mesure reste affichée.
+  </Step>
+  <Step title="Corriger ou recommencer">
+    Un **clic droit** retire le dernier point posé. Un nouveau clic, après une mesure validée, en démarre une nouvelle.
+  </Step>
+  <Step title="Éteindre l'outil">
+    Cliquez à nouveau sur le bouton allumé. La mesure disparaît et la carte revient à son fonctionnement normal.
+  </Step>
+</Steps>
 
-{/* CAPTURE À FAIRE : résultat affiché pour l'outil Distance (valeur lue sur la carte) */}
-{/* CAPTURE À FAIRE : résultat affiché pour l'outil Surface */}
-{/* CAPTURE À FAIRE : résultat affiché pour l'outil Altitude et pour le Profil altimétrique */}
+Ce que vous lisez :
+
+| Outil | Résultat affiché | Unités |
+|---|---|---|
+| **Distance** | La longueur totale du tracé, suivie du **cap** de la dernière portion (de 0 à 359°, 0° = nord). | m en dessous de 1 000 m, km au-dessus |
+| **Surface** | L'aire de la zone, comptée sur la surface de la Terre (pas sur un plan). | m², ha à partir de 1 ha, km² à partir de 100 ha |
+
+{/* CAPTURES : mesure de distance en cours, mesure de surface validée */}
+
+<Frame caption="Une distance mesurée sur la carte, avec son cap">
+  <img src="/images/flight-planner/mesure-distance.png" alt="Mesure de distance : trois points jaunes reliés par une ligne, avec l'étiquette de longueur et de cap" />
+</Frame>
+
+<Frame caption="Une surface mesurée sur la carte">
+  <img src="/images/flight-planner/mesure-surface.png" alt="Mesure de surface : contour fermé à points orange, avec l'étiquette de l'aire en hectares" />
+</Frame>
+
+## Connaître l'altitude d'un point
+
+<Steps>
+  <Step title="Choisir l'outil">
+    Cliquez sur **Altitude**. Le bouton s'allume.
+  </Step>
+  <Step title="Cliquer sur le terrain">
+    Cliquez à l'endroit voulu. Un repère vert se pose, avec une étiquette juste au-dessus, par exemple « AMSL 134 m · HAE 183 m » : l'altitude du sol au-dessus du niveau de la mer (**AMSL**) et sa hauteur au-dessus de l'ellipsoïde GPS (**HAE**). La barre d'état en bas de l'écran, elle, suit le curseur et non le repère (voir [Naviguer sur la carte 3D](/fr/flight-planner/carte/navigation-3d)).
+  </Step>
+  <Step title="Effacer le repère">
+    Cliquez à nouveau sur **Altitude** pour retirer le repère.
+  </Step>
+</Steps>
+
+Le résultat dépend des sources de relief actives. Voir [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides).
+
+## Le profil altimétrique
+
+Cliquez sur **Profil altimétrique** pour afficher ou masquer le profil de votre plan de vol : l'altitude de l'appareil le long du tracé, face au relief. Il faut avoir dessiné une zone et calculé un plan. Sinon, le message « Dessinez une zone et calculez un plan pour voir le profil. » s'affiche. Ce bouton ne change pas l'outil de mesure en cours.
 
 ## Ce qu'il faut savoir
 
-- **Un seul outil à la fois.** Choisir **Distance**, **Surface** ou **Altitude** désactive l'outil précédent.
-- **Les mesures ne sont pas conservées.** Quand vous désactivez l'outil ou changez d'outil, la mesure disparaît. Notez le résultat si vous en avez besoin.
-- **Indisponibles pendant la simulation.** **Distance**, **Surface** et **Altitude** sont grisés tant que la simulation est affichée ; l'infobulle indique alors « Indisponible pendant la simulation ». **Profil altimétrique** reste disponible.
-
-## La barre d'état
-
-La barre en bas de l'écran donne des repères en permanence :
-
-| Champ | Ce qu'il indique |
-|---|---|
-| **Zoom** | Le niveau de zoom de la carte. |
-| **Vue** | L'étendue visible de la carte. |
-| **UTM** | La zone UTM et son code EPSG. |
-| **Lat** / **Lon** | Les coordonnées du point sous le curseur. |
-| **AMSL** | L'altitude au-dessus du niveau moyen de la mer. |
-| **HAE** | L'altitude au-dessus de l'ellipsoïde. |
-| **Surface** | La surface de la zone dessinée. |
-
-<Frame caption="Barre d'état en bas de l'écran">
-  <img src="/images/flight-planner/mission-vue-generale.png" alt="Mission ouverte avec la barre d'état en bas de l'écran" />
-</Frame>
+- **Un seul outil à la fois.** Choisir **Distance**, **Surface** ou **Altitude** éteint celui d'avant. Activer un outil de dessin éteint aussi l'outil de mesure.
+- **Les mesures ne sont pas conservées.** Quand vous éteignez l'outil ou que vous en changez, la mesure disparaît. Notez le résultat si vous en avez besoin.
+- **Indisponibles pendant la simulation.** **Distance**, **Surface** et **Altitude** sont grisés tant que la simulation est affichée (infobulle « Indisponible pendant la simulation »). La recherche de lieu et le **Profil altimétrique** restent disponibles.
 
 ## Voir aussi
 
+- [Naviguer sur la carte 3D](/fr/flight-planner/carte/navigation-3d)
 - [Fonds de carte et couches](/fr/flight-planner/carte/fonds-et-couches)
 - [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides)
 - [Dessiner les tâches](/fr/flight-planner/missions/taches)

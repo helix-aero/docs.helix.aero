@@ -1,0 +1,118 @@
+---
+title: "Calculate the flight plan"
+description: "How the flight plan calculates by itself, what it needs to start, the progress bar, and how to read the validation alerts."
+icon: "route"
+---
+
+The **flight plan** is the path the aircraft will follow: the flight strips over each task, the turns, the transit from takeoff and the return. You do not have to look for a "Compute" button: the plan is calculated automatically as soon as a task is ready, and recalculated at each change.
+
+## What is needed to start the calculation
+
+| Condition | Message if it is missing |
+|---|---|
+| Be signed in to your Helix account. | **Not signed in: sign in to compute a flight.** |
+| A flight with an aircraft. | The drawing tools stay grayed out (see [Organize flights](/flight-planner/missions/vols)). |
+| A coverage task: area, corridor or segment. | — |
+| A sensor chosen for the task (**SENSOR** tab), or for the flight on an airplane. | **Choose a sensor to compute the strips.** On an airplane: **Airplane flight without a sensor**. |
+| Terrain loaded on the area. | **DTM unavailable**: "The DTM is not loaded on this area. Zoom to the AOI then recompute." |
+
+## What triggers a calculation
+
+The calculation starts by itself when:
+
+- you finish drawing an area, a corridor or a segment;
+- you move a vertex or the whole shape;
+- you change a task setting (altitude, GSD, speed, overlap, orientation…);
+- you change the aircraft or the sensor;
+- you add, edit or delete an obstruction.
+
+A single setting restarts the calculation right away. During a series of quick changes (dragging a slider, clicking several times), the calculation waits for the end of the gesture.
+
+<Steps>
+  <Step title="Draw or edit the task">
+    Draw an area, a corridor or a segment, or change a setting in the **Tasks** panel.
+  </Step>
+  <Step title="Follow the progress">
+    If the calculation takes more than two seconds, a progress bar appears. It shows the current step (see the table). The cross on the bar stops the calculation: it does not start again until you edit the task.
+  </Step>
+  <Step title="Read the result">
+    The flight strips appear on the map, and the **STRIPS** list of the panel fills in. See [Flight strips](/flight-planner/parametres/bandes).
+  </Step>
+  <Step title="Check the alerts">
+    If the plan has a problem, a notification appears (see below). Fix it, and the plan recalculates.
+  </Step>
+</Steps>
+
+<Frame caption="Calculation progress bar">
+  <img src="/images/flight-planner/calcul-progression.png" alt="Progress bar with the step Computing the trajectory… and the stop cross" />
+</Frame>
+
+### The steps shown
+
+| Step | What happens |
+|---|---|
+| **Looking for terrain tiles…** | The app looks for the terrain data that covers the area. |
+| **Downloading terrain…** | It downloads this data (tile counter, for example "12 / 40 tiles"). |
+| **Computing the trajectory…** | It calculates the strips and the trajectory. |
+| **Checking the terrain…** | It checks that the trajectory stays above the terrain with the aircraft's clearance. |
+
+During an automatic split, the bar shows **Splitting into multiple flights…**.
+
+## Plan alerts
+
+After each calculation, the plan is checked. The problems found appear in the **Notifications** panel, which opens at the bottom of the map. The bell, at the top right, carries a red badge with the number of unread notifications: click it to reopen the panel.
+
+Each notification has a title (the name of the problem, or the task concerned, for example **Task 1**), a message and a colored bar on the left:
+
+| Bar color | Meaning |
+|---|---|
+| Orange | Error: the plan cannot be used as it is (for example **Altitude too low**). |
+| Yellow | Alert: the plan is usable, but should be checked (for example **Low ground clearance**, **Stale trajectories**). |
+| Blue | Simple information (for example the number of photos of a task). |
+
+<Steps>
+  <Step title="Read the message">
+    The message gives the value at fault and often the remedy, for example "The AMSL setpoint (100 m) goes below the terrain of the area (458 m) + the aircraft clearance (0.2 m). Climb to at least 459 m."
+  </Step>
+  <Step title="Act">
+    Some notifications have a button, for example **Recompute** for **Stale trajectories**.
+  </Step>
+  <Step title="Fix or close">
+    Fix the setting at fault: the notification disappears when the problem is solved. The cross of a notification removes it; the cross of the panel closes it.
+  </Step>
+</Steps>
+
+<Note>
+As long as an error prevents the calculation, the map keeps the previous path of the task.
+</Note>
+
+<Frame caption="Notifications panel with an error (orange bar) and an alert (yellow bar)">
+  <img src="/images/flight-planner/bandeau-validation.png" alt="Notifications panel: Altitude too low with an orange bar, Stale trajectories with a yellow bar and a Recompute button" />
+</Frame>
+
+### Common messages and remedies
+
+| Message | What to do |
+|---|---|
+| **Altitude too low**: "The AMSL setpoint goes below the terrain of the area." | Raise the altitude of the task. |
+| **Low ground clearance** / **Critical ground clearance** | The trajectory passes too close to the terrain: raise the altitude. |
+| **Plan below terrain (N segment(s))** | Raise the altitude or edit the area. The export is blocked until this is fixed. |
+| **Path crosses the obstruction “name”** | The trajectory crosses an obstruction: edit the area, the altitude or the obstruction. |
+| **Transit takeoff → …**: "The transit crosses the terrain" | Add a waypoint so that the transit passes above the terrain. |
+| **Return to takeoff below terrain** | Raise the return height (RTH) or change the end-of-flight action, in **Flight settings…**. |
+| **Area without terrain data** / **Terrain not read** | The terrain could not be read under some segments: restore the connection or import a DEM that covers the area. |
+| **Colorization: cadence too fast** | For a LiDAR with a camera: reduce the speed or raise the altitude. The LiDAR survey is not affected. |
+| **AGL mode is reserved for drones** | For an airplane or a helicopter, choose **IAGL** to follow the terrain, or **AMSL** for a constant altitude. |
+| **Rangefinder mode unavailable** | The aircraft has no declared rangefinder: choose another altitude mode. |
+
+<Note>
+The export checks the plan one last time. If it finds a blocking problem, it is refused with a message that names the flight and the segment concerned, for example "Export refused, flight “Flight 1”: strip 3 of AOI crosses the obstruction “Pylon”." See [Export](/flight-planner/import-export/exporter).
+</Note>
+
+## See also
+
+- [Draw tasks](/flight-planner/missions/taches)
+- [Altitude, GSD and speed (FLIGHT tab)](/flight-planner/parametres/onglet-vol)
+- [Flight strips](/flight-planner/parametres/bandes)
+- [Quality control](/flight-planner/qualite/controle-qualite)
+- [Export](/flight-planner/import-export/exporter)

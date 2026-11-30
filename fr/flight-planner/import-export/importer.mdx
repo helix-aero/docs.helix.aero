@@ -1,103 +1,135 @@
 ---
 title: "Importer des données"
-description: "Importer une zone, des points GCP, des obstructions ou une mission complète dans Helix Flight Planner."
+description: "Importer des plans (zones, lignes, points), des points GCP, des obstructions ou une mission .helix dans Helix Flight Planner."
 icon: "file-import"
 ---
 
-Importez dans une mission des fichiers créés ailleurs : un plan de vol, des points d'appui (GCP) ou des obstructions. Le menu **Import** se trouve dans la barre du haut, à droite, à côté de **EXPORT**.
+Importez dans une mission des fichiers créés ailleurs : des zones à couvrir, des lignes, des points, des points d'appui (GCP) ou des obstructions. Le bouton **Import** se trouve dans la barre du haut de la mission, juste à gauche de **EXPORT**.
 
-## Ouvrir le menu Import
+## Ce que vous pouvez importer
 
-<Steps>
-  <Step title="Ouvrir une mission">
-    Depuis le tableau de bord, ouvrez la mission. Vérifiez que l'onglet de vol est affiché.
-  </Step>
-  <Step title="Cliquer sur Import">
-    Cliquez sur **Import** dans la barre du haut. Le menu propose trois entrées : **Zone**, **GCP** et **Obstructions**.
-  </Step>
-</Steps>
+| Entrée | Formats acceptés | Limite | Où |
+|---|---|---|---|
+| **Importer des plans** | KML, KMZ, GeoJSON, GPX, Shapefile (.shp ou .zip) | 10 Mo | Menu **Import** de la mission |
+| **GCP** | CSV, TXT, XYZ, PTS | 5 Mo | Menu **Import** de la mission |
+| **Obstructions** | KML, KMZ, GeoJSON, GPX, Shapefile | 10 Mo | Menu **Import** de la mission |
+| Mission complète | .helix (Archive Helix) | — | Bouton **IMPORTER UNE MISSION** du tableau de bord |
 
-<Frame caption="Le menu Import : Zone, GCP, Obstructions">
-  <img src="/images/flight-planner/menu-import.png" alt="Menu Import ouvert avec les entrées Zone, GCP et Obstructions" />
+Pour ajouter votre propre modèle de terrain (MNT), voir [Terrain (MNT) et géoïdes](/fr/flight-planner/carte/terrain-et-geoides).
+
+<Frame caption="Le menu Import : Importer des plans, GCP, Obstructions">
+  <img src="/images/flight-planner/menu-import.png" alt="Menu Import ouvert avec les entrées Importer des plans, GCP et Obstructions" />
 </Frame>
 
-## Importer une zone (plan de vol)
-
-L'entrée **Zone** ouvre la fenêtre **Importer un plan de vol**. Elle accepte les fichiers **KML**, **KMZ**, **GeoJSON** et **GPX** en WGS84.
+## Importer des plans (zones, lignes, points)
 
 <Note>
-Ajoutez un vol avant d'importer une géométrie. Sans vol, l'import ne peut pas être placé.
+Ajoutez d'abord un vol à la mission. Sans vol, Helix affiche « Ajoutez un vol avant d’importer une géométrie. »
 </Note>
 
 <Steps>
-  <Step title="Choisir Zone">
-    Dans le menu **Import**, cliquez sur **Zone**.
+  <Step title="Ouvrir la fenêtre d'import">
+    Cliquez sur **Import**, puis sur **Importer des plans**. La fenêtre **Importer un plan de vol** s'ouvre, sur l'onglet **SINGLE** (un seul fichier).
   </Step>
   <Step title="Choisir le fichier">
-    Une fenêtre de votre ordinateur s'ouvre. Choisissez votre fichier. La fenêtre **Importer un plan de vol** s'affiche ensuite avec le contenu du fichier.
+    Cliquez dans la zone **Glissez un fichier ou cliquez pour parcourir**, ou glissez-y votre fichier. Helix lit le fichier (« Analyse du fichier… ») et affiche son nom.
   </Step>
-  <Step title="Choisir le type de chaque géométrie">
-    Helix détecte les géométries du fichier et vous demande, pour chacune, ce qu'elle doit devenir. Les choix sont :
+  <Step title="Choisir ce que devient chaque type de géométrie">
+    Helix affiche par exemple « 3 géométries détectées — choisissez l'import par type ». Chaque type a sa ligne (**Zone**, **Ligne**, **Point**) avec un menu :
 
-    | Choix | Effet |
-    |---|---|
-    | **Zone (couverture)** | La géométrie devient une zone à couvrir |
-    | **Corridor** | La géométrie devient un corridor |
-    | **Waypoint** | La géométrie devient un point de passage |
-    | **Waypoints (chaque sommet)** | Chaque sommet devient un point de passage |
-    | **Obstruction** | La géométrie devient une obstruction (voir plus bas) |
-    | **Ignorer** | La géométrie n'est pas importée |
+    | Type dans le fichier | Choix possibles | Par défaut |
+    |---|---|---|
+    | **Zone** (polygone) | **Zone (couverture)**, **Ne pas importer** | **Zone (couverture)** |
+    | **Ligne** | **Corridor**, **Waypoints (chaque sommet)**, **Ne pas importer** | **Corridor** |
+    | **Point** | **Waypoint**, **Ne pas importer** | **Waypoint** |
+
+    - **Zone (couverture)** : la surface devient une zone à couvrir par des bandes.
+    - **Corridor** : la ligne devient un corridor (bande de vol le long d'un tracé).
+    - **Waypoints (chaque sommet)** : chaque point de la ligne devient un point de passage.
+    - **Waypoint** : le point devient un point de passage.
+
+    Une géométrie invalide est ignorée d'office.
   </Step>
-  <Step title="Valider">
-    Cliquez sur **Importer**. Pour annuler sans rien importer, cliquez sur **Annuler**.
+  <Step title="Importer">
+    Le compteur à côté du bouton indique combien de géométries seront importées (par exemple « 3 / 3 importés »). Cliquez sur **Importer**. **Annuler** ferme sans rien importer.
   </Step>
 </Steps>
 
-<Frame caption="Fenêtre Importer un plan de vol">
-  <img src="/images/flight-planner/import-plan-de-vol.png" alt="Fenêtre Importer un plan de vol avec les boutons Annuler et Importer" />
+<Frame caption="Fenêtre Importer un plan de vol, onglet Single, après lecture d'un fichier">
+  <img src="/images/flight-planner/import-plan-de-vol.png" alt="Fenêtre Importer un plan de vol avec les géométries détectées et le choix par type" />
 </Frame>
 
-<Warning>
-Un fichier de plus de 25 Mo est refusé : Helix affiche « Fichier trop volumineux. Limite : 25 Mo. » Découpez le fichier ou réduisez-le avant l'import.
-</Warning>
+<Tip>
+Pour importer plusieurs fichiers d'un coup et créer les vols automatiquement, utilisez l'onglet **BATCH** : voir [Import groupé (Batch)](/fr/flight-planner/import-export/import-groupe). Il est réservé à l'offre Pro.
+</Tip>
+
+### Bon à savoir sur les fichiers
+
+- Les coordonnées doivent être en **WGS84** (latitude et longitude GPS).
+- Un **Shapefile** peut être dans un autre système : placez son fichier **.prj** à côté du **.shp** (ou dans le même .zip). Sans .prj, Helix refuse le fichier car il ne sait pas dans quel système sont les coordonnées.
+- Un fichier de plus de 10 Mo est refusé : « Fichier trop volumineux. Limite : 10 Mo. »
 
 ## Importer des GCP
 
-Les points d'appui (GCP) servent à recaler les images. L'entrée **GCP** ouvre la fenêtre **Importer des GCP**. Elle accepte les fichiers **CSV**, **TXT**, **XYZ** et **PTS**.
+Les GCP (points d'appui au sol) sont des points mesurés précisément sur le terrain. Ils servent à recaler les images lors du traitement.
 
 <Steps>
   <Step title="Choisir GCP">
-    Dans le menu **Import**, cliquez sur **GCP**.
+    Cliquez sur **Import**, puis sur **GCP**. Une fenêtre de votre ordinateur s'ouvre : choisissez le fichier (CSV, TXT, XYZ ou PTS, 5 Mo au plus). La fenêtre **Importer des GCP** s'affiche.
   </Step>
-  <Step title="Choisir le fichier">
-    Une fenêtre de votre ordinateur s'ouvre : choisissez votre fichier. Dans la fenêtre **Importer des GCP**, vous pouvez aussi glisser un fichier dans la zone **Glissez un fichier ou cliquez pour parcourir**. Un fichier de plus de 5 Mo est refusé.
-  </Step>
-  <Step title="Vérifier la détection des colonnes">
-    Helix détecte les colonnes et affiche l'aperçu. Dans **Aperçu — assignez chaque colonne**, choisissez le rôle de chaque colonne : **Easting (X)**, **Northing (Y)**, **Élévation (Z)**, **Latitude**, **Longitude** ou **Non défini**.
-    Si besoin, changez le **Séparateur de champs** (**Virgule**, **Point-virgule**, **Espace**, **Tabulation**) et le **Séparateur décimal** (**Point** ou **Virgule**).
+  <Step title="Vérifier les séparateurs">
+    Helix détecte les séparateurs et les colonnes, et indique le nombre de lignes et de colonnes lues à côté du nom du fichier. Si l'aperçu est mal découpé, changez :
+    - **Séparateur de champs** : **Virgule**, **Point-virgule**, **Tabulation**, **Espace** ou **Autre** (saisissez le caractère, par exemple `|`) ;
+    - **Séparateur décimal** : **Point**, **Virgule** ou **Autre**.
   </Step>
   <Step title="Choisir le système de coordonnées">
-    Dans **Système de coordonnées source**, tapez un code EPSG (par exemple `2154`) ou un nom (Lambert, UTM, RGF93…). Si vos colonnes sont en latitude et longitude, ce champ ne sert pas : Helix l'indique.
+    Dans **Système de coordonnées source**, tapez un code EPSG (par exemple `2154`) ou un nom (Lambert, UTM, RGF93…). Par défaut : **EPSG:2154** (Lambert-93). Si vos colonnes sont en latitude et longitude, ce choix ne sert pas : Helix l'indique.
+  </Step>
+  <Step title="Assigner les colonnes">
+    Sous **Aperçu — assignez chaque colonne**, donnez un rôle à chaque colonne : **Nom**, **Easting (X)**, **Northing (Y)**, **Élévation (Z)**, **Latitude**, **Longitude** ou **Non défini**. Un rôle ne peut servir qu'une fois. L'aperçu ajoute à droite la latitude et la longitude calculées pour chaque point : vérifiez qu'elles tombent bien sur votre chantier. Le compteur en bas (par exemple « 6 / 6 valides ») indique les points lisibles.
   </Step>
   <Step title="Importer">
-    Cliquez sur **Importer**.
+    Cliquez sur **Importer**. Les points apparaissent sur la carte et dans la couche **GCP**.
   </Step>
 </Steps>
 
-<Frame caption="Fenêtre Importer des GCP">
-  <img src="/images/flight-planner/import-gcp.png" alt="Fenêtre Importer des GCP avec la zone de dépôt et les boutons Annuler et Importer" />
+<Frame caption="Fenêtre Importer des GCP : séparateurs, système de coordonnées et aperçu des colonnes">
+  <img src="/images/flight-planner/import-gcp.png" alt="Fenêtre Importer des GCP avec les séparateurs, l'aperçu des colonnes et le champ Système de coordonnées source" />
 </Frame>
 
 <Note>
-Il faut assigner au minimum **Easting (X)** et **Northing (Y)**, ou **Latitude** et **Longitude**. Sinon, Helix affiche « Assignez au minimum Easting + Northing (ou Latitude + Longitude). »
+Il faut au minimum **Easting (X)** et **Northing (Y)**, ou **Latitude** et **Longitude**. Sinon, Helix affiche « Assignez au minimum Easting + Northing (ou Latitude + Longitude). »
 </Note>
 
-Les points importés apparaissent dans la couche **GCP** du panneau des couches (voir [Fonds de carte et couches](/fr/flight-planner/carte/fonds-et-couches)). S'il n'y a aucun point, la couche affiche « Aucun GCP importé. »
+Les points importés sont listés dans la couche **GCP** du panneau des couches (voir [Fonds de carte et couches](/fr/flight-planner/carte/fonds-et-couches)). Sans point, la couche affiche « Aucun GCP importé. »
 
 ## Importer des obstructions
 
-Une obstruction est une zone à éviter pendant le vol. L'entrée **Obstructions** du menu **Import** ouvre une fenêtre de votre ordinateur : choisissez un fichier **KML**, **KMZ**, **GeoJSON** ou **GPX**. Chaque polygone du fichier devient une obstruction ; les lignes et les points sont ignorés. Vous pouvez aussi en créer une à la main.
+Une obstruction est une zone que le vol doit éviter (bâtiment, pylône, zone interdite).
 
+<Note>
+Ajoutez d'abord un vol. Sinon, Helix affiche « Ajoutez un vol avant d’importer des obstructions. »
+</Note>
+
+<Steps>
+  <Step title="Choisir Obstructions">
+    Cliquez sur **Import**, puis sur **Obstructions**. Choisissez un fichier KML, KMZ, GeoJSON, GPX ou Shapefile.
+  </Step>
+  <Step title="Choisir le sort de chaque type">
+    La fenêtre **Importer des obstructions** s'ouvre : « Polygone : obstruction ou ignorer. Point : ignorer ou obstruction (disque de 5 m). »
+
+    | Type dans le fichier | Choix possibles | Par défaut |
+    |---|---|---|
+    | **Zone** (polygone) | **Obstruction**, **Ne pas importer** | **Obstruction** |
+    | **Point** | **Ne pas importer**, **Obstruction** (disque de 5 m de rayon) | **Ne pas importer** |
+    | **Ligne** | **Ne pas importer** | **Ne pas importer** |
+  </Step>
+  <Step title="Importer">
+    Cliquez sur **Importer**. Une notification **Import d'obstructions** indique le nombre d'obstructions importées et de tâches ignorées.
+  </Step>
+</Steps>
+
+Chaque obstruction importée reçoit une marge de **1 m** et aucune hauteur : elle est donc traitée comme une **zone à ne pas survoler**. Modifiez-la ensuite pour lui donner une hauteur.
 
 ### Créer une obstruction à la main
 
@@ -106,12 +138,15 @@ Une obstruction est une zone à éviter pendant le vol. L'entrée **Obstructions
     Choisissez l'outil **Dessiner obstruction** dans la barre d'outils de la carte, puis dessinez la zone. La fenêtre **Nouvelle obstruction** s'ouvre.
   </Step>
   <Step title="Renseigner les champs">
-    - **Nom** (obligatoire) : le nom affiché dans la liste.
-    - **Marge (m)** : la distance de sécurité autour de l'obstruction. La valeur par défaut est **1**.
-    - **Hauteur (m)** : la hauteur de l'obstruction. Si vous laissez ce champ vide, l'obstruction devient une **zone à ne pas survoler**.
+
+    | Champ | Ce qu'il fait | Par défaut |
+    |---|---|---|
+    | **Nom** | Nom affiché dans la liste (obligatoire). | « Obstruction 1 », puis « Obstruction 2 »… |
+    | **Marge (m)** | Distance de sécurité autour de l'obstruction. | 1 |
+    | **Hauteur (m) — vide : zone à ne pas survoler** | Hauteur de l'obstacle, nombre entier de 1 à 1000 m. Vide ou 0 : le vol ne doit pas survoler la zone. | vide |
   </Step>
   <Step title="Valider">
-    Cliquez sur **Valider**, ou sur **Annuler** pour fermer sans créer d'obstruction.
+    Cliquez sur **Valider**, ou sur **Annuler** pour fermer sans rien créer.
   </Step>
 </Steps>
 
@@ -119,17 +154,34 @@ Une obstruction est une zone à éviter pendant le vol. L'entrée **Obstructions
   <img src="/images/flight-planner/nouvelle-obstruction.png" alt="Fenêtre Nouvelle obstruction avec les champs Nom, Marge (m) et Hauteur (m)" />
 </Frame>
 
-{/* CAPTURE À FAIRE : notification « Import d'obstructions » après un import depuis le menu Import > Obstructions */}
+## Importer une mission .helix
 
-## Importer une mission depuis le tableau de bord
+Une mission complète s'importe depuis le tableau de bord, pas depuis une mission ouverte.
 
-Une mission complète s'importe depuis le tableau de bord, et non depuis le menu **Import** d'une mission ouverte. Depuis le tableau de bord, cliquez sur **IMPORTER UNE MISSION**.
+<Steps>
+  <Step title="Ouvrir le tableau de bord">
+    Revenez au tableau de bord des missions.
+  </Step>
+  <Step title="Cliquer sur IMPORTER UNE MISSION">
+    Une fenêtre de votre ordinateur s'ouvre, filtrée sur les fichiers **Archive Helix** (.helix).
+  </Step>
+  <Step title="Choisir le fichier">
+    La mission est recréée avec ses options et les bandes des zones verrouillées.
+  </Step>
+</Steps>
 
-{/* CAPTURE À FAIRE : bouton IMPORTER UNE MISSION sur le tableau de bord et fenêtre de choix du fichier de mission */}
+<Warning>
+Si l'appareil ou le capteur du fichier n'existe pas dans votre catalogue, Helix vous demande de le choisir, par exemple « Capteur … introuvable dans le catalogue : choisissez-le ».
+</Warning>
+
+<Frame caption="Tableau de bord : bouton IMPORTER UNE MISSION">
+  <img src="/images/flight-planner/dashboard-importer-mission.png" alt="Tableau de bord avec le bouton IMPORTER UNE MISSION à côté de DJI CLOUD" />
+</Frame>
 
 ## Voir aussi
 
+- [Import groupé (Batch)](/fr/flight-planner/import-export/import-groupe)
+- [Exporter le plan de vol](/fr/flight-planner/import-export/exporter)
 - [Le tableau de bord](/fr/flight-planner/missions/tableau-de-bord)
 - [Organiser les vols](/fr/flight-planner/missions/vols)
-- [Exporter le plan de vol](/fr/flight-planner/import-export/exporter)
 - [Fonds de carte et couches](/fr/flight-planner/carte/fonds-et-couches)
