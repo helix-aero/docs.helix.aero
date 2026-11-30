@@ -57,6 +57,39 @@ Fields of `params`:
 
 The overlap, the direction, the buffer, the overshoot, the double grid and the strict zone are described in [Overlap and orientation](/flight-planner/parametres/onglet-geometrie).
 
+The same tool sets the takeoff, the end of the flight, the turns and the DJI LiDAR, like the **Flight** and **Sensor** panels of the application. Each parameter keeps the scope it has in the panel:
+
+| Parameter | Type | What it sets | Applies to |
+|---|---|---|---|
+| `takeoffMode` | `direct` or `safe` | Takeoff straight to the first waypoint, or vertical climb to a safe height first. | The whole flight |
+| `safeTakeoffHeightM` | number | Height of the safe climb, in meters. | The whole flight |
+| `takeoffClearanceM` | number | Ground clearance at takeoff, in meters. | The whole flight |
+| `takeoffAltitudeOffsetM` | number | Offset added to the takeoff altitude, in meters. | The whole flight |
+| `transitSpeedKmh` | number | Speed of the transits between tasks, in km/h. | The whole flight |
+| `finishAction` | `goHome`, `gotoFirstWaypoint`, `noAction` or `autoLand` | What the aircraft does at the end of the flight. | The whole flight |
+| `rcLostContinue` | `true` or `false` | Continue the mission when the remote control link is lost. | The whole flight |
+| `rthEnabled` | `true` or `false` | Return to home enabled. | The whole flight |
+| `rthAltitudeM` | number | Return-to-home altitude, in meters. | The whole flight |
+| `turnMode` | `stop` or `smooth` | Stop at each turn, or fly it smoothly. | The element |
+| `turnRadiusM` | number | Minimum turn radius, in meters. | The element |
+| `approach` | `turn`, `leadingLine` or `none` | How the airplane joins one strip to the next. | The element |
+| `leadingLinesM` | number | Length of the leading lines, in meters. | The element |
+| `skipBands` | integer | Number of strips skipped between two passes (airplane). | The element |
+| `triggerMode` | `distance` or `time` | Photo trigger by distance or by time. | The element |
+| `oblique` | `true` or `false` | Oblique collection. | The element |
+| `droneYawRef` | `track` or `north` | Reference of the aircraft heading: the track, or the north. | The element |
+| `droneYawDeg` | number | Heading angle of the aircraft, in degrees. | The element |
+| `segmentLeft`, `segmentRight` | integer | Strips on the left and on the right of a segment. | The element |
+| `lidarAdvanced` | `true` or `false` | Shows and applies the advanced LiDAR settings. | The tasks that share the sensor |
+| `lidarRateHz` | integer | Sampling rate, in Hz. | The tasks that share the sensor |
+| `lidarReturns` | `1`, `2`, `3`, `4`, `5`, `8` or `16` | Number of returns. | The tasks that share the sensor |
+| `lidarScan` | `repetitive`, `nonRepetitive` or `repetitivePro` | Scanning mode. | The tasks that share the sensor |
+| `imuCalibration` | `true` or `false` | IMU calibration in flight. | The tasks that share the sensor |
+| `imuIntervalS` | number | Interval between two calibrations, in seconds. | The tasks that share the sensor |
+| `colorize` | `true` or `false` | Colorizes the point cloud with the photos. | The tasks that share the sensor |
+
+A parameter that applies to the **whole flight** changes the flight, whatever the active element. One that applies to **the tasks that share the sensor** changes every task of the flight that uses the same sensor. The LiDAR values must exist in the catalog of the sensor: a rate, a number of returns or a scanning mode that the sensor does not offer is refused, and the answer lists the values it accepts.
+
 ```sh
 helix-cli params_set --params.altitudeMode AGL --params.altitudeM 120 --params.overlapFrontPct 80 --params.overlapSidePct 70
 ```
@@ -70,6 +103,7 @@ How the tool treats your values:
 - **Batch accepted or refused as a whole:** if one key is wrong, none is applied.
 - **Out-of-range value:** brought back into the valid range. Read the result to see the value that was kept.
 - **`IAGL` on an airplane:** refused with `LICENSE_REQUIRED` when your license does not allow it. The whole batch is then refused.
+- **LiDAR value outside the catalog of the sensor, or LiDAR setting on a flight without a LiDAR sensor:** refused with `INVALID_ARGS`, and the answer lists the legal values.
 
 ## `plan_compute`
 

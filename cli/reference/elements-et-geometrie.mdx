@@ -4,7 +4,7 @@ description: "Reference of the tools that read the geometry of a flight, add, se
 icon: "draw-polygon"
 ---
 
-An **element** is a task of the active flight: a zone (polygon), a corridor, a segment, a waypoint or a takeoff point. These eight tools create, find and edit elements. Every change goes through the same path as a gesture in the interface: it is checked, added to the history and saved.
+An **element** is a task of the active flight: a zone (polygon), a corridor, a segment, a waypoint or a takeoff point. These fourteen tools create, find, cut and edit elements. Every change goes through the same path as a gesture in the interface: it is checked, added to the history and saved.
 
 | Tool | Role |
 |---|---|
@@ -16,6 +16,12 @@ An **element** is a task of the active flight: a zone (polygon), a corridor, a s
 | [`vertex_move`](#vertex_move) | Moves one vertex. |
 | [`obstruction_add`](#obstruction_add) | Adds an obstruction. |
 | [`history`](#history) | Undoes or redoes the last change. |
+| [`zone_slice`](#zone_slice) | Cuts the active zone with lines. |
+| [`multiflight_split`](#multiflight_split) | Splits the computed element into several flights. |
+| [`wayline_convert`](#wayline_convert) | Turns a computed zone into a wayline of editable waypoints. |
+| [`profile_get`](#profile_get) | Reads the altitude profile of the active flight. |
+| [`waypoint_edit`](#waypoint_edit) | Moves a waypoint or sets its altitude. |
+| [`waypoint_delete`](#waypoint_delete) | Deletes a waypoint. |
 
 All the coordinates are **decimal degrees WGS84**: `lat` for the latitude, `lon` for the longitude. For the notation of the points on the command line, see [Arguments](/cli/utilisation/arguments#lists-of-points).
 
@@ -155,6 +161,102 @@ helix-cli history --action undo
 ```
 
 **Result:** `applied`, `true` if a change was undone or redone, `false` if there was nothing to do. The history is the one of the application: it also contains your changes made with the mouse.
+
+## `zone_slice`
+
+Cuts the active zone (polygon) with one or several lines.
+
+| Argument | Type | Required | Description |
+|---|---|---|---|
+| `lines` | list of lists of points | Yes | The cutting lines, written in JSON (see [Arguments](/cli/utilisation/arguments)). Each line has at least two points `lat`/`lon` and must cross the zone. |
+| `into` | `flights` or `tasks` | No | `flights` (default): one flight per piece, and the source flight is hidden. `tasks`: one task per piece, in the source flight. |
+
+```sh
+helix-cli zone_slice --lines '[[{"lat":42.30,"lon":9.15},{"lat":42.31,"lon":9.16}]]' --into tasks
+```
+
+A cut that is refused changes nothing.
+
+## `multiflight_split`
+
+Splits the **computed** active element into several flights, so that each fits the endurance of the aircraft or a limit that you choose. Without `apply`, the tool only gives a preview.
+
+| Argument | Type | Required | Description |
+|---|---|---|---|
+| `metric` | `time` or `distance` | No | What the limit measures. |
+| `timeMin` | number | No | Limit of a flight, in minutes. |
+| `distanceKm` | number | No | Limit of a flight, in kilometers. Without a limit, the endurance of the aircraft is used. |
+| `byZone` | `true` or `false` | No | `true` (default): each piece is planned again. `false`: the computed plan is cut as it is. |
+| `optimizeOrientation` | `true` or `false` | No | Chooses the best direction of the strips for each piece. |
+| `overlapM` | number, 0 to 500 | No | Overlap between two pieces, in meters. |
+| `vlos` | object | No | `enabled` and `radiusM`: keeps each piece within sight of the pilot. |
+| `takeoffs` | list of objects (JSON) | No | Extra takeoff points: `lat`, `lon` and optionally `elevationM` (above sea level; by default read from the terrain). |
+| `target` | `polygon` or `wayline` | No | `wayline` bakes each piece into a wayline. |
+| `apply` | `true` or `false` | No | `true` creates the flights. Without it: preview only. |
+
+```sh
+helix-cli multiflight_split --timeMin 20
+helix-cli multiflight_split --timeMin 20 --apply true
+```
+
+**Result (preview):** for each flight, its name, `timeS` and `distanceM`. With `apply`, the pieces are computed **in the background**: call [`plan_get`](/cli/reference/planification#plan_get) until the plans are there.
+
+## `wayline_convert`
+
+Turns a computed zone into a **wayline**: the strips become waypoints that you can edit, and the plan is no longer recomputed.
+
+| Argument | Type | Required | Description |
+|---|---|---|---|
+| `elementId` | text | Yes | The zone to convert, as returned by `mission_geometry`. |
+
+```sh
+helix-cli wayline_convert --elementId <elementId>
+```
+
+## `profile_get`
+
+Reads the altitude profile of the active flight: totals, ranges of altitude above ground, above sea level and of the terrain, a page of waypoints, sampled terrain and the spans of the segments. It needs a computed plan or a wayline.
+
+| Argument | Type | Required | Description |
+|---|---|---|---|
+| `from` | integer | No | Index of the first waypoint of the page. |
+| `limit` | integer, 1 to 500 | No | Number of waypoints in the page. |
+| `terrainPoints` | integer, 0 to 500 | No | Number of terrain samples. |
+
+```sh
+helix-cli profile_get --limit 50 --pretty
+```
+
+Each waypoint has a `ref`: a `stripId` and a `waypointIndex`, which [`waypoint_edit`](#waypoint_edit) and [`waypoint_delete`](#waypoint_delete) expect. A waypoint whose `ref` is `null` cannot be edited.
+
+## `waypoint_edit`
+
+Edits one waypoint of the active wayline: moves it, and/or sets its altitude. The change can be undone with [`history`](#history).
+
+| Argument | Type | Required | Description |
+|---|---|---|---|
+| `stripId` | text | Yes | The strip of the waypoint, from the `ref` of `profile_get`. |
+| `waypointIndex` | integer | Yes | The index of the waypoint in the strip. |
+| `lat`, `lon` | number | No | The new position. Give both together. |
+| `amslM` | number | No | The new altitude above sea level, in meters. |
+| `aglM` | number | No | The new altitude above the terrain under the waypoint, in meters. |
+
+```sh
+helix-cli waypoint_edit --stripId <stripId> --waypointIndex 3 --aglM 80
+```
+
+## `waypoint_delete`
+
+Deletes one waypoint of the active wayline. The change can be undone with [`history`](#history).
+
+| Argument | Type | Required | Description |
+|---|---|---|---|
+| `stripId` | text | Yes | The strip of the waypoint, from the `ref` of `profile_get`. |
+| `waypointIndex` | integer | Yes | The index of the waypoint in the strip. |
+
+```sh
+helix-cli waypoint_delete --stripId <stripId> --waypointIndex 3
+```
 
 ## See also
 

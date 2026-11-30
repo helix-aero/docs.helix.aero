@@ -4,7 +4,7 @@ description: "Référence des outils qui lisent l'état du planificateur, ouvren
 icon: "folder-open"
 ---
 
-Ces neuf outils couvrent la vie d'une mission : lire l'état de l'application, ouvrir ou créer une mission, ajouter et sélectionner des vols, et choisir le matériel.
+Ces dix outils couvrent la vie d'une mission : lire l'état de l'application, ouvrir ou créer une mission, ajouter et sélectionner des vols, et choisir ou créer le matériel.
 
 | Outil | Rôle |
 |---|---|
@@ -17,6 +17,7 @@ Ces neuf outils couvrent la vie d'une mission : lire l'état de l'application, o
 | [`flight_select`](#flight_select) | Rend un vol actif. |
 | [`flight_configure`](#flight_configure) | Règle le nom, l'appareil et le capteur d'un vol. |
 | [`equipment_list`](#equipment_list) | Liste les appareils et capteurs du catalogue. |
+| [`equipment_create`](#equipment_create) | Crée un appareil ou un capteur, depuis une copie ou depuis une fiche vierge. |
 
 Une mission contient un ou plusieurs **vols**, et un vol contient des **éléments** (les tâches de l'application : zone, corridor, waypoint…). Voir [Organiser les vols](/fr/flight-planner/missions/vols).
 
@@ -141,6 +142,7 @@ helix-cli flight_configure --name "Vol 1" --aircraftId <aircraftId> --sensorId <
 - Un `aircraftId` ou un `sensorId` inconnu donne `NOT_FOUND`, avec l'indication de consulter `equipment_list`.
 - Sans vol dans la mission, la commande donne `NOT_FOUND` et vous invite à lancer `flight_add`.
 - Un capteur donné dans l'appel est appliqué aux éléments du vol qui existent à ce moment. Configurez le vol **après** avoir ajouté ses zones.
+- Avec `name` seul, le vol est simplement renommé : ses plans calculés restent valides. Donner un appareil ou un capteur, en revanche, périme les plans.
 
 ## `equipment_list`
 
@@ -155,7 +157,39 @@ Liste les appareils et capteurs du catalogue, pour obtenir les identifiants qu'a
 helix-cli equipment_list --kind sensor --query "wide"
 ```
 
-**Résultat :** une liste `aircraft` et/ou une liste `sensors`, selon `kind`. Chaque entrée porte son `id`, son `name`, son `manufacturer` et son `type`.
+**Résultat :** une liste `aircraft` et/ou une liste `sensors`, selon `kind`. Chaque entrée porte son `id`, son `name`, son `manufacturer`, son `type` et `userMade`, qui vaut `true` pour une entrée que vous avez créée (voir [`equipment_create`](#equipment_create)) et `false` pour une entrée du catalogue.
+
+## `equipment_create`
+
+Crée un appareil ou un capteur, comme l'écran **Catalogue**. Une entrée du catalogue n'est **jamais modifiée en place** : vous partez d'une copie d'une entrée existante, ou d'une fiche vierge, et vous changez les champs voulus.
+
+| Argument | Type | Obligatoire | Description |
+|---|---|---|---|
+| `kind` | `aircraft` ou `sensor` | Oui | Ce qu'il faut créer. |
+| `fromId` | texte | L'un des deux | Identifiant de l'entrée à copier, tel que rendu par `equipment_list`. |
+| `type` | `drone`, `airplane` ou `helicopter` (appareil) ; `camera`, `thermal` ou `lidar` (capteur) | L'un des deux | Type d'une fiche vierge. |
+| `fields` | objet | Non | Les champs à régler, par leur nom. Leur valeur est un texte ou un nombre. |
+| `compatibleSensorIds` | liste de textes | Non | Capteurs compatibles avec le nouvel appareil (appareil seulement). |
+
+Donnez `fromId` **ou** `type`, pas les deux et pas aucun.
+
+Champs d'un appareil : `name`, `callSign`, `droneType`, `flightControlStack`, `cruiseSpeedKmh`, `maxHorizontalSpeedMs`, `maxFlightTimeMin`, `ceilingM`, `climbRateMs`, `descentRateMs`, `maxClimbRateMs`, `maxDescentRateMs`, `minTurnRadiusM`, `maxBankDeg`, `stallSpeedMs`, `maxTurnRateDegS`, `minObstacleClearanceM`, `maxRangeM` et `maxPayloadKg`.
+
+Champs d'un capteur : `name`, `manufacturer`, `imageWidthPx`, `imageHeightPx`, `pixelSizeUm`, `sensorWidthMm`, `sensorHeightMm`, `focalLengthsMm`, `intervalS`, `recommendedSpeedMs`, `fovAcrossDeg`, `maxRangeM`, `prrHz`, `wavelengthNm` et `beamDivergenceMrad`.
+
+```sh
+helix-cli equipment_create --kind sensor --fromId <sensorId> --fields.name "Grand angle, optique perso" --fields.focalLengthsMm 24
+helix-cli equipment_create --kind aircraft --type drone --fields.name "Mon drone" --fields.cruiseSpeedKmh 54 --fields.maxFlightTimeMin 30
+```
+
+**Résultat :** `id`, `kind`, `type` et `name` de la nouvelle entrée. Elle est enregistrée dans votre catalogue et utilisable aussitôt avec [`flight_configure`](#flight_configure).
+
+L'outil applique les mêmes règles que le bouton **Enregistrer** de la fiche :
+
+- **Champs obligatoires manquants :** refusé avec `INVALID_ARGS`, et la réponse liste les champs à donner.
+- **Champ inconnu :** refusé avec `INVALID_ARGS`, et la réponse liste les champs connus.
+- **Champ que cette entrée n'accepte pas :** refusé. Par exemple, le contrôleur de vol d'une copie que vous avez faite vous-même ne peut pas être réglé sur une plateforme DJI.
+- **`fromId` inconnu :** `NOT_FOUND`, avec l'indication de consulter `equipment_list`.
 
 ## Voir aussi
 

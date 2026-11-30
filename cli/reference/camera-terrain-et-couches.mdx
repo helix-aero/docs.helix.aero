@@ -4,7 +4,7 @@ description: "Reference of the tools that read and place the camera, frame an el
 icon: "camera"
 ---
 
-These five tools control what you see on the globe and give access to the terrain.
+These six tools control what you see on the globe and give access to the terrain and to the weather of the flight.
 
 | Tool | Role |
 |---|---|
@@ -12,6 +12,7 @@ These five tools control what you see on the globe and give access to the terrai
 | [`camera_set`](#camera_set) | Places the camera, by angles or by aiming at a target. |
 | [`camera_frame`](#camera_frame) | Flies the camera to an element or to the whole mission. |
 | [`terrain_at`](#terrain_at) | Gives the ground height at a point. |
+| [`weather_get`](#weather_get) | Reads the **Weather** panel: stations, METAR, TAF and sun times. |
 | [`layers_set`](#layers_set) | Shows or hides layers. |
 
 ## Heights: HAE, AMSL and AGL
@@ -126,6 +127,41 @@ helix-cli terrain_at --lat 42.302 --lon 9.153
 | `geoidUndulationM` | Geoid undulation at that point, in meters. `groundAmslM` is `groundHaeM` minus this value. |
 
 The values are rounded to the centimeter. If no terrain height is available at this point, the command gives `NOT_FOUND` (`aucune hauteur de terrain à ce point`).
+
+## `weather_get`
+
+Reads what the **Weather** panel shows for the active flight: the weather stations chosen for the aircraft, the departure and the arrival, their METAR and TAF bulletins, and the sunrise and sunset.
+
+| Argument | Type | Required | Description |
+|---|---|---|---|
+| `date` | text | No | Day of the flight, `YYYY-MM-DD`. Empty: real time. |
+| `station` | text | No | ICAO code of the station to use for the flight, in place of the nearest one. Empty: the nearest. |
+| `departure` | text | No | ICAO code of the departure station. Empty: the nearest. |
+| `arrival` | text | No | ICAO code of the arrival station. Empty: the nearest. |
+| `refresh` | `true` or `false` | No | Asks for the bulletins again. |
+
+```sh
+helix-cli weather_get --pretty
+helix-cli weather_get --date 2026-12-04 --station LFKJ
+```
+
+**Result:**
+
+| Field | Content |
+|---|---|
+| `date`, `utc` | The day shown, and whether the times are in UTC. |
+| `drone`, `departure`, `arrival` | The station chosen for each point of the flight. |
+| `icaos` | The ICAO codes of the stations in use. |
+| `routeM` | Length of the route, in meters. |
+| `loading` | `true` while the bulletins are being fetched. |
+| `error` | The reason, if the fetch failed, otherwise `null`. |
+| `metars`, `tafs` | The bulletins, as `{ "icao": …, "raw": … }`, with the text as the station sent it. |
+| `solar` | `sunrise`, `sunset`, `noon` and `dayLength` at the reference point of the flight, or `null`. |
+
+Things to know:
+
+- The bulletins are fetched in the background. The first call, or a call that changes the `date` or a station, answers with `loading` set to `true` and no bulletin yet: **call again** until `loading` is `false`.
+- A `date` that is not `YYYY-MM-DD` gives `INVALID_ARGS`.
 
 ## `layers_set`
 

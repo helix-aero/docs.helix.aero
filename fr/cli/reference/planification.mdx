@@ -57,6 +57,39 @@ Champs de `params` :
 
 Le recouvrement, la direction, le buffer, l'overshoot, la double grille et la zone stricte sont décrits dans [Recouvrement et orientation](/fr/flight-planner/parametres/onglet-geometrie).
 
+Le même outil règle le décollage, la fin de vol, les virages et le LiDAR DJI, comme les panneaux **Vol** et **Capteur** de l'application. Chaque paramètre garde la portée qu'il a dans le panneau :
+
+| Paramètre | Type | Ce qu'il règle | S'applique à |
+|---|---|---|---|
+| `takeoffMode` | `direct` ou `safe` | Décollage droit vers le premier waypoint, ou montée verticale à une hauteur de sécurité d'abord. | Tout le vol |
+| `safeTakeoffHeightM` | nombre | Hauteur de la montée de sécurité, en mètres. | Tout le vol |
+| `takeoffClearanceM` | nombre | Garde au sol au décollage, en mètres. | Tout le vol |
+| `takeoffAltitudeOffsetM` | nombre | Décalage ajouté à l'altitude de décollage, en mètres. | Tout le vol |
+| `transitSpeedKmh` | nombre | Vitesse des transits entre les tâches, en km/h. | Tout le vol |
+| `finishAction` | `goHome`, `gotoFirstWaypoint`, `noAction` ou `autoLand` | Ce que fait l'appareil en fin de vol. | Tout le vol |
+| `rcLostContinue` | `true` ou `false` | Poursuivre la mission quand la liaison de la radiocommande est perdue. | Tout le vol |
+| `rthEnabled` | `true` ou `false` | Retour maison activé. | Tout le vol |
+| `rthAltitudeM` | nombre | Altitude du retour maison, en mètres. | Tout le vol |
+| `turnMode` | `stop` ou `smooth` | Arrêt à chaque virage, ou virage fluide. | L'élément |
+| `turnRadiusM` | nombre | Rayon de virage minimal, en mètres. | L'élément |
+| `approach` | `turn`, `leadingLine` ou `none` | Comment l'avion enchaîne une bande et la suivante. | L'élément |
+| `leadingLinesM` | nombre | Longueur des lignes d'approche, en mètres. | L'élément |
+| `skipBands` | entier | Nombre de bandes sautées entre deux passages (avion). | L'élément |
+| `triggerMode` | `distance` ou `time` | Déclenchement des photos à la distance ou au temps. | L'élément |
+| `oblique` | `true` ou `false` | Collecte oblique. | L'élément |
+| `droneYawRef` | `track` ou `north` | Référence du cap de l'appareil : la trajectoire, ou le nord. | L'élément |
+| `droneYawDeg` | nombre | Angle du cap de l'appareil, en degrés. | L'élément |
+| `segmentLeft`, `segmentRight` | entier | Bandes à gauche et à droite d'un segment. | L'élément |
+| `lidarAdvanced` | `true` ou `false` | Affiche et applique les réglages LiDAR avancés. | Les tâches qui partagent le capteur |
+| `lidarRateHz` | entier | Fréquence d'échantillonnage, en Hz. | Les tâches qui partagent le capteur |
+| `lidarReturns` | `1`, `2`, `3`, `4`, `5`, `8` ou `16` | Nombre de retours. | Les tâches qui partagent le capteur |
+| `lidarScan` | `repetitive`, `nonRepetitive` ou `repetitivePro` | Mode de balayage. | Les tâches qui partagent le capteur |
+| `imuCalibration` | `true` ou `false` | Calibration de l'IMU en vol. | Les tâches qui partagent le capteur |
+| `imuIntervalS` | nombre | Intervalle entre deux calibrations, en secondes. | Les tâches qui partagent le capteur |
+| `colorize` | `true` ou `false` | Colorise le nuage de points avec les photos. | Les tâches qui partagent le capteur |
+
+Un paramètre qui s'applique à **tout le vol** modifie le vol, quel que soit l'élément actif. Un paramètre qui s'applique à **les tâches qui partagent le capteur** modifie toutes les tâches du vol qui utilisent le même capteur. Les valeurs LiDAR doivent exister dans le catalogue du capteur : une fréquence, un nombre de retours ou un mode de balayage que le capteur ne propose pas est refusé, et la réponse liste les valeurs acceptées.
+
 ```sh
 helix-cli params_set --params.altitudeMode AGL --params.altitudeM 120 --params.overlapFrontPct 80 --params.overlapSidePct 70
 ```
@@ -70,6 +103,7 @@ Comment l'outil traite vos valeurs :
 - **Lot accepté ou refusé en entier :** si une clé est incorrecte, aucune n'est appliquée.
 - **Valeur hors plage :** ramenée dans la plage valide. Lisez le résultat pour voir la valeur retenue.
 - **`IAGL` sur un avion :** refusé avec `LICENSE_REQUIRED` quand votre licence ne l'autorise pas. Tout le lot est alors refusé.
+- **Valeur LiDAR hors du catalogue du capteur, ou réglage LiDAR sur un vol sans capteur LiDAR :** refusé avec `INVALID_ARGS`, et la réponse liste les valeurs légales.
 
 ## `plan_compute`
 

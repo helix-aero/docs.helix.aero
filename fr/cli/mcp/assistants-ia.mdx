@@ -4,7 +4,7 @@ description: "Connecter Claude Desktop, Cursor ou un autre assistant IA au Fligh
 icon: "plug"
 ---
 
-Les assistants IA comme Claude Desktop ou Cursor parlent **MCP** (Model Context Protocol). Avec le pont MCP de `helix-cli`, un tel assistant peut utiliser les mêmes 31 outils que la ligne de commande : lire l'état de la mission, ajouter une zone, régler les paramètres, calculer le plan, lancer le contrôle qualité, exporter.
+Les assistants IA comme Claude Desktop ou Cursor parlent **MCP** (Model Context Protocol). Avec le pont MCP de `helix-cli`, un tel assistant peut utiliser les mêmes 39 outils que la ligne de commande : lire l'état de la mission, ajouter une zone, régler les paramètres, calculer le plan, lancer le contrôle qualité, exporter.
 
 ## Comment ça marche
 
@@ -92,7 +92,7 @@ La note sous **État** rappelle que le serveur démarre avec l'application, en l
 
 ## Ce que voit l'assistant
 
-- **Les outils :** les 31 outils de la [référence des commandes](/fr/cli/reference/missions-et-vols), avec leur description (en anglais) et le schéma de leurs arguments. Les outils qui ne font que lire sont signalés comme tels.
+- **Les outils :** les 39 outils de la [référence des commandes](/fr/cli/reference/missions-et-vols), avec leur description (en anglais) et le schéma de leurs arguments. Les outils qui ne font que lire sont signalés comme tels.
 - **Une indication d'usage :** le serveur indique à l'assistant l'ordre habituel d'emploi : lister les missions, en ouvrir une, lire sa géométrie, sélectionner ou ajouter un élément, régler les paramètres, calculer le plan, lancer le contrôle qualité. Les distances sont en mètres, les angles en degrés, les coordonnées en WGS84, et les outils agissent sur l'élément actif.
 - **Des erreurs qu'il peut lire :** quand un outil échoue, l'assistant reçoit le texte `CODE: message`, signalé comme une erreur, pour pouvoir corriger son appel. Un outil qui n'existe pas est signalé comme une erreur de protocole.
 - **La progression :** pour les opérations longues (plan, contrôle qualité), un assistant qui le demande reçoit des notifications de progression.

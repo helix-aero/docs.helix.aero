@@ -4,13 +4,14 @@ description: "Reference of the tools that import zones and obstructions from fil
 icon: "file-export"
 ---
 
-These three tools read and write files. They do the same work as the **Import** menu and the **Export** window of the application. See [Import data](/flight-planner/import-export/importer) and [Export the flight plan](/flight-planner/import-export/exporter).
+These four tools read and write files, or send the flights to DJI Pilot. They do the same work as the **Import** menu and the **Export** window of the application. See [Import data](/flight-planner/import-export/importer) and [Export the flight plan](/flight-planner/import-export/exporter).
 
 | Tool | Role |
 |---|---|
 | [`kml_import`](#kml_import) | Imports polygons from files as zones. |
 | [`obstructions_import`](#obstructions_import) | Imports obstructions from a file. |
 | [`mission_export`](#mission_export) | Writes the mission to a KMZ, KML or .helix file. |
+| [`cloud_push`](#cloud_push) | Pushes flights to DJI Cloud, for DJI Pilot. |
 
 <Warning>
 The paths you give are **read and written by the application**, not by `helix-cli`. Always give absolute paths, on a disk the application can reach. See [Arguments](/cli/utilisation/arguments#file-paths).
@@ -70,6 +71,7 @@ Writes the mission to a file.
 | `format` | `kmz`, `kml` or `helix` | Yes | The file format. |
 | `path` | text | Yes | The path of the file to write. |
 | `flightIds` | list of texts | No | The flights to export. By default, the active flight. |
+| `altitude` | `amsl` or `relative` | No | `kmz` only: altitudes above sea level, or relative to the takeoff point. By default, the choice of the **Export** window. |
 
 The formats:
 
@@ -92,6 +94,25 @@ Things to know:
 - Each format follows the license rules of the interface. A format your license does not allow gives `LICENSE_REQUIRED` and exit code 4.
 - If the export is refused or fails, the command ends with the real reason, for example a missing terrain or a missing aircraft. The same checks as in the **Export** window apply.
 - With no flight to export, the command gives `NOT_FOUND` (`aucun vol à exporter`). An empty `path` gives `INVALID_ARGS`.
+
+## `cloud_push`
+
+Sends flights to **DJI Cloud**: the wayline KMZ is stored on the Helix portal and DJI Pilot picks it up from there. It is the **Cloud** choice of the **Send to DJI Pilot** window.
+
+| Argument | Type | Required | Description |
+|---|---|---|---|
+| `flightIds` | list of texts | No | The flights to send. By default, the active flight. |
+
+```sh
+helix-cli cloud_push --flightIds <flight1> --flightIds <flight2>
+```
+
+Things to know:
+
+- A flight without a computed plan, or without a DJI aircraft, is **skipped**, and the answer gives the reason for each flight.
+- The tool needs the Cloud license and an online session. Without them, the command ends with the reason.
+- The command can take up to 180 seconds.
+- Sending to the **local bridge** of DJI Pilot (same network as the remote control) is done from the **Send to DJI Pilot** window of the application, not by this tool.
 
 ## See also
 
