@@ -7,7 +7,7 @@ Documentation utilisateur de HELIX Flight Planner, servie sur https://docs.helix
   Les composants `<Steps>`, `<Step title>`, `<Card title href>`, `<CardGroup cols>`, `<Tabs>`, `<Tab title>`,
   `<Note>`, `<Tip>`, `<Warning>`, `<Info>`, `<Frame caption>`, `<AccordionGroup>` et `<Accordion title>` s'utilisent sans import (`src/components/mintlify/`).
 - **Images** : dans `images/` à la racine, appelées en `/images/…` ; copiées dans le site au build.
-- **Navigation** : `docs.json` (`navigation.languages[].tabs[].groups[]`), une arborescence par langue.
+- **Navigation** : `docs.json` (`navigation.languages[].tabs[].groups[]`), une arborescence par langue. Une entrée de `pages` est une page ou un sous-groupe `{ "group", "pages" }` : la CLI et le Portail sont un groupe parent avec leurs sous-groupes, l'assistant IA (MCP) est un groupe à part.
   Une nouvelle page s'ajoute dans son groupe ; le libellé du menu est le `title` de la page.
 
 ## Travailler en local

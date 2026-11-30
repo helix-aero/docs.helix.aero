@@ -96,43 +96,48 @@
             "tab": "Command line",
             "groups": [
               {
-                "group": "CLI: getting started",
+                "group": "Command line (CLI)",
                 "pages": [
-                  "cli/index",
-                  "cli/demarrage/prerequis-et-licence",
-                  "cli/demarrage/installation",
-                  "cli/demarrage/premieres-commandes"
-                ]
-              },
-              {
-                "group": "CLI: usage",
-                "pages": [
-                  "cli/utilisation/arguments",
-                  "cli/utilisation/sorties-et-codes-de-retour"
-                ]
-              },
-              {
-                "group": "CLI: command reference",
-                "pages": [
-                  "cli/reference/missions-et-vols",
-                  "cli/reference/elements-et-geometrie",
-                  "cli/reference/planification",
-                  "cli/reference/controle-qualite",
-                  "cli/reference/camera-terrain-et-couches",
-                  "cli/reference/import-et-export"
+                  {
+                    "group": "Getting started",
+                    "pages": [
+                      "cli/index",
+                      "cli/demarrage/prerequis-et-licence",
+                      "cli/demarrage/installation",
+                      "cli/demarrage/premieres-commandes"
+                    ]
+                  },
+                  {
+                    "group": "Usage",
+                    "pages": [
+                      "cli/utilisation/arguments",
+                      "cli/utilisation/sorties-et-codes-de-retour"
+                    ]
+                  },
+                  {
+                    "group": "Command reference",
+                    "pages": [
+                      "cli/reference/missions-et-vols",
+                      "cli/reference/elements-et-geometrie",
+                      "cli/reference/planification",
+                      "cli/reference/controle-qualite",
+                      "cli/reference/camera-terrain-et-couches",
+                      "cli/reference/import-et-export"
+                    ]
+                  },
+                  {
+                    "group": "Examples and help",
+                    "pages": [
+                      "cli/exemples/scenarios",
+                      "cli/aide/depannage"
+                    ]
+                  }
                 ]
               },
               {
                 "group": "AI assistants (MCP)",
                 "pages": [
                   "cli/mcp/assistants-ia"
-                ]
-              },
-              {
-                "group": "CLI: examples and help",
-                "pages": [
-                  "cli/exemples/scenarios",
-                  "cli/aide/depannage"
                 ]
               }
             ]
@@ -141,27 +146,32 @@
             "tab": "Portal",
             "groups": [
               {
-                "group": "Portal: getting started",
+                "group": "Portal",
                 "pages": [
-                  "portail/index",
-                  "portail/compte"
-                ]
-              },
-              {
-                "group": "Portal: team and subscription",
-                "pages": [
-                  "portail/organisations",
-                  "portail/abonnements-et-droits",
-                  "portail/facturation",
-                  "portail/machines"
-                ]
-              },
-              {
-                "group": "Portal: software and help",
-                "pages": [
-                  "portail/telechargements",
-                  "portail/support",
-                  "portail/faq"
+                  {
+                    "group": "Getting started",
+                    "pages": [
+                      "portail/index",
+                      "portail/compte"
+                    ]
+                  },
+                  {
+                    "group": "Team and subscription",
+                    "pages": [
+                      "portail/organisations",
+                      "portail/abonnements-et-droits",
+                      "portail/facturation",
+                      "portail/machines"
+                    ]
+                  },
+                  {
+                    "group": "Software and help",
+                    "pages": [
+                      "portail/telechargements",
+                      "portail/support",
+                      "portail/faq"
+                    ]
+                  }
                 ]
               }
             ]
@@ -250,43 +260,48 @@
             "tab": "Ligne de commande",
             "groups": [
               {
-                "group": "CLI : pour commencer",
+                "group": "Ligne de commande (CLI)",
                 "pages": [
-                  "fr/cli/index",
-                  "fr/cli/demarrage/prerequis-et-licence",
-                  "fr/cli/demarrage/installation",
-                  "fr/cli/demarrage/premieres-commandes"
-                ]
-              },
-              {
-                "group": "CLI : utilisation",
-                "pages": [
-                  "fr/cli/utilisation/arguments",
-                  "fr/cli/utilisation/sorties-et-codes-de-retour"
-                ]
-              },
-              {
-                "group": "CLI : référence des commandes",
-                "pages": [
-                  "fr/cli/reference/missions-et-vols",
-                  "fr/cli/reference/elements-et-geometrie",
-                  "fr/cli/reference/planification",
-                  "fr/cli/reference/controle-qualite",
-                  "fr/cli/reference/camera-terrain-et-couches",
-                  "fr/cli/reference/import-et-export"
+                  {
+                    "group": "Pour commencer",
+                    "pages": [
+                      "fr/cli/index",
+                      "fr/cli/demarrage/prerequis-et-licence",
+                      "fr/cli/demarrage/installation",
+                      "fr/cli/demarrage/premieres-commandes"
+                    ]
+                  },
+                  {
+                    "group": "Utilisation",
+                    "pages": [
+                      "fr/cli/utilisation/arguments",
+                      "fr/cli/utilisation/sorties-et-codes-de-retour"
+                    ]
+                  },
+                  {
+                    "group": "Référence des commandes",
+                    "pages": [
+                      "fr/cli/reference/missions-et-vols",
+                      "fr/cli/reference/elements-et-geometrie",
+                      "fr/cli/reference/planification",
+                      "fr/cli/reference/controle-qualite",
+                      "fr/cli/reference/camera-terrain-et-couches",
+                      "fr/cli/reference/import-et-export"
+                    ]
+                  },
+                  {
+                    "group": "Exemples et aide",
+                    "pages": [
+                      "fr/cli/exemples/scenarios",
+                      "fr/cli/aide/depannage"
+                    ]
+                  }
                 ]
               },
               {
                 "group": "Assistants IA (MCP)",
                 "pages": [
                   "fr/cli/mcp/assistants-ia"
-                ]
-              },
-              {
-                "group": "CLI : exemples et aide",
-                "pages": [
-                  "fr/cli/exemples/scenarios",
-                  "fr/cli/aide/depannage"
                 ]
               }
             ]
@@ -295,27 +310,32 @@
             "tab": "Portail",
             "groups": [
               {
-                "group": "Portail : pour commencer",
+                "group": "Portail",
                 "pages": [
-                  "fr/portail/index",
-                  "fr/portail/compte"
-                ]
-              },
-              {
-                "group": "Portail : équipe et abonnement",
-                "pages": [
-                  "fr/portail/organisations",
-                  "fr/portail/abonnements-et-droits",
-                  "fr/portail/facturation",
-                  "fr/portail/machines"
-                ]
-              },
-              {
-                "group": "Portail : logiciel et aide",
-                "pages": [
-                  "fr/portail/telechargements",
-                  "fr/portail/support",
-                  "fr/portail/faq"
+                  {
+                    "group": "Pour commencer",
+                    "pages": [
+                      "fr/portail/index",
+                      "fr/portail/compte"
+                    ]
+                  },
+                  {
+                    "group": "Équipe et abonnement",
+                    "pages": [
+                      "fr/portail/organisations",
+                      "fr/portail/abonnements-et-droits",
+                      "fr/portail/facturation",
+                      "fr/portail/machines"
+                    ]
+                  },
+                  {
+                    "group": "Logiciel et aide",
+                    "pages": [
+                      "fr/portail/telechargements",
+                      "fr/portail/support",
+                      "fr/portail/faq"
+                    ]
+                  }
                 ]
               }
             ]
