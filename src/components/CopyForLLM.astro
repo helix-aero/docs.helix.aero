@@ -1,7 +1,7 @@
 ---
 // « Copier pour votre IA » : un texte à coller dans un assistant (Claude, Cursor, Codex…) qui installe la CLI et le MCP,
 // et lui fait enregistrer dans sa mémoire la consigne d'y passer pour toute action dans le Flight Planner.
-// Le texte est aussi affiché, repliable, pour qu'on voie ce qu'on colle.
+// Le texte est aussi affiché, repliable, pour qu'on voie ce qu'on colle. Il est en anglais sur toutes les pages.
 interface Props { lang: 'en' | 'fr' }
 const { lang } = Astro.props;
 
@@ -10,34 +10,18 @@ const textes = {
     bouton: 'Copier les instructions pour votre IA',
     copie: 'Copié ✓',
     voir: 'Voir le texte copié',
-    aide: 'Collez-le dans votre assistant IA (Claude, Cursor, Codex, VS Code…) : il installe l\'accès et retient de s\'en servir.',
-    prompt: `Tu vas travailler avec AERO Flight Planner (Helix Aero), le logiciel de planification de vols de drone. Fais ces trois étapes, dans l'ordre.
-
-1. Installe et vérifie l'accès au Flight Planner
-- La commande helix-cli est livrée avec l'application.
-  - Windows : %LOCALAPPDATA%\\Programs\\Helix Flight Planner\\bin\\helix-cli.exe, ajouté au PATH par l'installeur (ouvre un nouveau terminal).
-  - macOS : dans le Flight Planner, Réglages > Serveur > carte « Serveur MCP (agent IA) » > ligne « Flight Planner CLI » > Installer (crée /usr/local/bin/helix-cli).
-- Avec l'application lancée et connectée, vérifie : helix-cli status, puis helix-cli app_status --pretty.
-- Déclare le serveur MCP « helix » dans ta configuration :
-  - Claude Code : claude mcp add --transport stdio --scope user helix -- helix-cli mcp
-  - Claude Desktop, Cursor et tout client qui lit mcpServers : {"mcpServers":{"helix":{"command":"helix-cli","args":["mcp"]}}}
-  - VS Code : {"servers":{"helix":{"type":"stdio","command":"helix-cli","args":["mcp"]}}}
-  - Si helix-cli est introuvable, mets son chemin complet dans command.
-- La CLI demande l'add-on CLI de la licence, le MCP demande le plan Pro.
-
-2. Ajoute à ta mémoire permanente (CLAUDE.md, AGENTS.md, mémoire ou règles personnalisées, selon ton outil) la consigne suivante, telle quelle :
-« Chaque fois qu'on me demande d'agir sur AERO Flight Planner (missions, vols, zones, paramètres, calcul du plan, contrôle qualité, import, export, caméra, couches…), j'utilise le serveur MCP helix ou la commande helix-cli, et je vais jusqu'au bout de l'action demandée. Tous les outils nécessaires y sont. Si les outils MCP ne sont pas chargés, je passe par helix-cli. Si aucun outil dédié n'existe pour l'action, je pilote l'interface : ui_map donne ce que montre la fenêtre et les coordonnées à cliquer, ui_input clique, glisse, fait défiler, tape du texte ou des touches. Je ne contourne jamais l'application : pas de modification de ses fichiers ni de sa base, pas de script qui imite l'interface, pas de clic simulé par le système. »
-
-3. Liste les outils disponibles (helix-cli --help, ou tools/list du MCP) et confirme-moi que l'accès est vérifié et que la consigne est enregistrée.
-
-Documentation : https://docs.helix.aero/fr/cli/`,
+    aide: 'Collez-le dans votre assistant IA (Claude, Cursor, Codex, VS Code…) : il installe l\'accès et retient de s\'en servir. Le texte est en anglais, ce que tout assistant comprend.',
   },
   en: {
     bouton: 'Copy instructions for your AI',
     copie: 'Copied ✓',
     voir: 'Show the copied text',
     aide: 'Paste it into your AI assistant (Claude, Cursor, Codex, VS Code…): it sets up access and remembers to use it.',
-    prompt: `You are going to work with AERO Flight Planner (Helix Aero), the drone flight planning software. Do these three steps, in order.
+  },
+}[lang];
+
+// Les instructions elles-mêmes restent en anglais, quelle que soit la langue de la page : seuls les libellés se traduisent.
+const prompt = `You are going to work with AERO Flight Planner (Helix Aero), the drone flight planning software. Do these three steps, in order.
 
 1. Install and check access to the Flight Planner
 - The helix-cli command ships with the application.
@@ -56,9 +40,7 @@ Documentation : https://docs.helix.aero/fr/cli/`,
 
 3. List the available tools (helix-cli --help, or the MCP tools/list) and confirm to me that access is checked and the rule is saved.
 
-Documentation: https://docs.helix.aero/cli/`,
-  },
-}[lang];
+Documentation: https://docs.helix.aero/cli/`;
 ---
 
 <div class="hx-llm not-content">
@@ -66,7 +48,7 @@ Documentation: https://docs.helix.aero/cli/`,
   <p class="hx-llm-aide">{textes.aide}</p>
   <details>
     <summary>{textes.voir}</summary>
-    <pre class="hx-llm-texte">{textes.prompt}</pre>
+    <pre class="hx-llm-texte">{prompt}</pre>
   </details>
 </div>
 
