@@ -4,7 +4,13 @@ description: "Connect Claude Desktop, Cursor or another AI assistant to Flight P
 icon: "plug"
 ---
 
+import CopyForLLM from '../../src/components/CopyForLLM.astro';
+
 AI assistants such as Claude Desktop or Cursor speak **MCP** (Model Context Protocol). With the MCP bridge of `helix-cli`, such an assistant can use the same 39 tools as the command line: read the state of the mission, add a zone, set the parameters, compute the plan, run the quality check, export.
+
+The quickest way: copy the instructions below and paste them into your assistant. It installs the access itself, then saves in its memory the rule to always go through the MCP or the CLI for Flight Planner, instead of improvising around it.
+
+<CopyForLLM lang="en" />
 
 ## How it works
 

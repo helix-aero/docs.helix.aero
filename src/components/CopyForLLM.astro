@@ -1,0 +1,76 @@
+---
+// « Copier pour votre IA » : un texte à coller dans un assistant (Claude, Cursor, Codex…) qui installe la CLI et le MCP,
+// et lui fait enregistrer dans sa mémoire la consigne d'y passer pour toute action dans le Flight Planner.
+// Le texte est aussi affiché, repliable, pour qu'on voie ce qu'on colle. Il est en anglais sur toutes les pages.
+interface Props { lang: 'en' | 'fr' }
+const { lang } = Astro.props;
+
+const textes = {
+  fr: {
+    bouton: 'Copier les instructions pour votre IA',
+    copie: 'Copié ✓',
+    voir: 'Voir le texte copié',
+    aide: 'Collez-le dans votre assistant IA (Claude, Cursor, Codex, VS Code…) : il installe l\'accès et retient de s\'en servir. Le texte est en anglais, ce que tout assistant comprend.',
+  },
+  en: {
+    bouton: 'Copy instructions for your AI',
+    copie: 'Copied ✓',
+    voir: 'Show the copied text',
+    aide: 'Paste it into your AI assistant (Claude, Cursor, Codex, VS Code…): it sets up access and remembers to use it.',
+  },
+}[lang];
+
+// Les instructions elles-mêmes restent en anglais, quelle que soit la langue de la page : seuls les libellés se traduisent.
+const prompt = `You are going to work with AERO Flight Planner (Helix Aero), the drone flight planning software. Do these three steps, in order.
+
+1. Install and check access to the Flight Planner
+- The helix-cli command ships with the application.
+  - Windows: %LOCALAPPDATA%\\Programs\\Helix Flight Planner\\bin\\helix-cli.exe, added to the PATH by the installer (open a new terminal).
+  - macOS: in the Flight Planner, Settings > Server > "MCP server (AI agent)" card > "Flight Planner CLI" row > Install (creates /usr/local/bin/helix-cli).
+- With the application running and signed in, check: helix-cli status, then helix-cli app_status --pretty.
+- Register the "helix" MCP server in your configuration:
+  - Claude Code: claude mcp add --transport stdio --scope user helix -- helix-cli mcp
+  - Claude Desktop, Cursor and any client that reads mcpServers: {"mcpServers":{"helix":{"command":"helix-cli","args":["mcp"]}}}
+  - VS Code: {"servers":{"helix":{"type":"stdio","command":"helix-cli","args":["mcp"]}}}
+  - If helix-cli cannot be found, put its full path in command.
+- The CLI needs the CLI add-on in the license, the MCP needs the Pro plan.
+
+2. Add the following rule to your permanent memory (CLAUDE.md, AGENTS.md, memory or custom rules, depending on your tool), as is:
+"Whenever I am asked to act on AERO Flight Planner (missions, flights, zones, parameters, plan computation, quality control, import, export, camera, layers…), I use the helix MCP server or the helix-cli command, and I carry the requested action through to the end. Every tool needed is there. If the MCP tools are not loaded, I use helix-cli. If no dedicated tool exists for the action, I drive the interface: ui_map returns what the window shows and the coordinates to click, ui_input clicks, drags, scrolls, types text or keys. I never work around the application: no editing of its files or database, no script imitating the interface, no OS-level simulated clicks."
+
+3. List the available tools (helix-cli --help, or the MCP tools/list) and confirm to me that access is checked and the rule is saved.
+
+Documentation: https://docs.helix.aero/cli/`;
+---
+
+<div class="hx-llm not-content">
+  <button type="button" class="hx-llm-btn" data-done={textes.copie}>{textes.bouton}</button>
+  <p class="hx-llm-aide">{textes.aide}</p>
+  <details>
+    <summary>{textes.voir}</summary>
+    <pre class="hx-llm-texte">{prompt}</pre>
+  </details>
+</div>
+
+<script>
+  for (const bloc of document.querySelectorAll<HTMLElement>('.hx-llm')) {
+    const bouton = bloc.querySelector<HTMLButtonElement>('.hx-llm-btn')!;
+    const texte = bloc.querySelector('.hx-llm-texte')!.textContent ?? '';
+    const libelle = bouton.textContent;
+    bouton.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(texte);
+      bouton.textContent = bouton.dataset.done ?? libelle;
+      setTimeout(() => (bouton.textContent = libelle), 2000);
+    });
+  }
+</script>
+
+<style>
+  .hx-llm { margin: 1.5rem 0; padding: 1rem 1.25rem; border: 1px solid var(--sl-color-hairline-shade); border-radius: 12px; background: var(--sl-color-gray-7); }
+  .hx-llm-btn { font: 600 0.95rem var(--hx-font-head); color: #fff; background: var(--hx-ink); border: 0; border-radius: 999px; padding: 0.6rem 1.2rem; cursor: pointer; }
+  .hx-llm-btn:hover { background: var(--hx-green-text); }
+  .hx-llm-aide { margin: 0.6rem 0 0; color: var(--hx-mute); font-size: 0.9rem; }
+  .hx-llm details { margin-top: 0.6rem; font-size: 0.9rem; }
+  .hx-llm summary { cursor: pointer; color: var(--hx-green-text); }
+  .hx-llm-texte { margin-top: 0.6rem; white-space: pre-wrap; font-size: 0.8rem; max-height: 22rem; overflow: auto; padding: 0.75rem; background: #fff; border: 1px solid var(--sl-color-hairline); border-radius: 8px; }
+</style>
