@@ -24,6 +24,9 @@ helix-cli tools             # the tools and their one-line description
 helix-cli help <tool>       # arguments of one tool
 ```
 
+Use only the tools that `helix-cli tools` (or the MCP `tools/list`) lists: an older version of the application may lack
+some of the tools below, and an unknown tool is refused.
+
 CLI calls: `helix-cli <tool> --key value` (`--a.b v` nests, `--points "lat,lon lat,lon"`, a list repeats the flag:
 `--paths a.kml --paths b.kml`), or `helix-cli <tool> '{json}'`. Output is JSON on stdout; an error is `CODE: message`
 on stderr. Exit codes: 0 ok, 1 tool error, 2 usage, 3 application not reachable, 4 licence.
