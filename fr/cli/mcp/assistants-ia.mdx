@@ -86,6 +86,22 @@ Vous pouvez aussi copier la configuration depuis l'application et la coller dans
 Si l'assistant indique qu'il ne peut pas lancer `helix-cli`, mettez le chemin complet de la commande dans `command` (sous Windows, le chemin de `helix-cli.exe` indiqué dans [Installation](/fr/cli/demarrage/installation)).
 </Tip>
 
+## Le skill Flight Planner
+
+Le MCP donne les outils à l'assistant. Le **skill** lui dit quel outil employer pour quelle action : dessiner une zone, régler les paramètres, calculer, contrôler, exporter, envoyer au drone, dans le bon ordre, et ce qu'il faut éviter. C'est un seul fichier texte, `SKILL.md`, au format Agent Skills, rédigé en anglais. Les instructions copiées plus haut demandent déjà à l'assistant de l'installer.
+
+<Tabs>
+  <Tab title="Claude Code">
+    Téléchargez [SKILL.md](/skills/helix-planner/SKILL.md) dans `~/.claude/skills/helix-planner/` (sous Windows, `%USERPROFILE%\.claude\skills\helix-planner\`). Claude Code le prend en compte sans redémarrer.
+  </Tab>
+  <Tab title="Claude Desktop et claude.ai">
+    Téléchargez [helix-planner.zip](/skills/helix-planner.zip), puis dans Claude ouvrez **Customize**, **Skills**, **+**, **Upload a skill** (libellés de l'interface anglaise de Claude) et choisissez le fichier. Ne le décompressez pas.
+  </Tab>
+  <Tab title="Autres assistants">
+    Si votre assistant lit les Agent Skills, placez [SKILL.md](/skills/helix-planner/SKILL.md) dans un dossier `helix-planner` de son dossier de skills. Sinon, la règle enregistrée par les instructions copiées joue le même rôle.
+  </Tab>
+</Tabs>
+
 ## La carte des Réglages
 
 La carte **Serveur MCP (agent IA)** se trouve dans **Réglages**, section **Serveur**. Elle affiche :
