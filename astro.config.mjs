@@ -53,6 +53,7 @@ const apres = {
       appendFileSync(new URL('.htaccess', dir), [
         `RedirectMatch 301 ^/(introduction|quickstart|guides(/.*)?)?/?$ /${home('en')}/`,
         `RedirectMatch 301 ^/fr/(introduction|quickstart|guides(/.*)?)?/?$ /${home('fr')}/`,
+        'AddType "text/markdown; charset=utf-8" .md',
         '',
       ].join('\n'));
     },
