@@ -6,3 +6,4 @@ Voir `README.md`. Consignes pour qui modifie ce dépôt, humain ou agent :
 - Pages MDX en anglais à la racine, en français sous `fr/` : toute page ou tout changement de navigation (`docs.json`) se fait dans les deux langues.
 - Un site qui ne se construit pas ne se merge pas : `npm run build` (Node 22 ; le Node 20 de WSL ne convient pas, passer par `npx --yes node@22 node_modules/astro/bin/astro.mjs build`).
 - Les fichiers se modifient avec les outils d'édition, pas par un script qui réécrit.
+- Le skill public `public/skills/helix-planner/SKILL.md` suit le catalogue d'outils de `helix-cli` (pages `cli/`). Son zip pour Claude Desktop et claude.ai (`/skills/helix-planner.zip`) est refait à chaque build par `astro.config.mjs` : ne pas le versionner.

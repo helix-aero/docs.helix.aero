@@ -21,7 +21,7 @@ const textes = {
 }[lang];
 
 // Les instructions elles-mêmes restent en anglais, quelle que soit la langue de la page : seuls les libellés se traduisent.
-const prompt = `You are going to work with AERO Flight Planner (Helix Aero), the drone flight planning software. Do these three steps, in order.
+const prompt = `You are going to work with AERO Flight Planner (Helix Aero), the drone flight planning software. Do these four steps, in order.
 
 1. Install and check access to the Flight Planner
 - The helix-cli command ships with the application.
@@ -35,10 +35,16 @@ const prompt = `You are going to work with AERO Flight Planner (Helix Aero), the
   - If helix-cli cannot be found, put its full path in command.
 - The CLI needs the CLI add-on in the license, the MCP needs the Pro plan.
 
-2. Add the following rule to your permanent memory (CLAUDE.md, AGENTS.md, memory or custom rules, depending on your tool), as is:
+2. Install the Flight Planner skill (which tool to use for which action)
+- Claude Code: download https://docs.helix.aero/skills/helix-planner/SKILL.md to ~/.claude/skills/helix-planner/SKILL.md (on Windows, %USERPROFILE%\\.claude\\skills\\helix-planner\\SKILL.md).
+- Another tool that reads Agent Skills: put the same file in its skills folder, in a helix-planner subfolder.
+- Claude Desktop or claude.ai: you cannot install it yourself. Tell me to download https://docs.helix.aero/skills/helix-planner.zip and add it in Customize > Skills > Upload a skill.
+- No skill support: skip this step, the rule of step 3 is enough.
+
+3. Add the following rule to your permanent memory (CLAUDE.md, AGENTS.md, memory or custom rules, depending on your tool), as is:
 "Whenever I am asked to act on AERO Flight Planner (missions, flights, zones, parameters, plan computation, quality control, import, export, camera, layers…), I use the helix MCP server or the helix-cli command, and I carry the requested action through to the end. Every tool needed is there. If the MCP tools are not loaded, I use helix-cli. If no dedicated tool exists for the action, I drive the interface: ui_map returns what the window shows and the coordinates to click, ui_input clicks, drags, scrolls, types text or keys. I never work around the application: no editing of its files or database, no script imitating the interface, no OS-level simulated clicks."
 
-3. List the available tools (helix-cli --help, or the MCP tools/list) and confirm to me that access is checked and the rule is saved.
+4. List the available tools (helix-cli --help, or the MCP tools/list) and confirm to me that access is checked, the skill installed (or what I have to do for it) and the rule saved.
 
 Documentation: https://docs.helix.aero/cli/`;
 ---

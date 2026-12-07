@@ -6,7 +6,7 @@ icon: "plug"
 
 import CopyForLLM from '../../../src/components/CopyForLLM.astro';
 
-Les assistants IA comme Claude Desktop ou Cursor parlent **MCP** (Model Context Protocol). Avec le pont MCP de `helix-cli`, un tel assistant peut utiliser les mêmes 39 outils que la ligne de commande : lire l'état de la mission, ajouter une zone, régler les paramètres, calculer le plan, lancer le contrôle qualité, exporter.
+Les assistants IA comme Claude Desktop ou Cursor parlent **MCP** (Model Context Protocol). Avec le pont MCP de `helix-cli`, un tel assistant peut utiliser les mêmes 41 outils que la ligne de commande : lire l'état de la mission, ajouter une zone, régler les paramètres, calculer le plan, lancer le contrôle qualité, exporter.
 
 Le plus rapide : copiez les instructions ci-dessous et collez-les dans votre assistant. Il installe lui-même l'accès, puis enregistre dans sa mémoire la consigne de toujours passer par le MCP ou la CLI pour le Flight Planner, au lieu de bricoler autour.
 
@@ -86,6 +86,22 @@ Vous pouvez aussi copier la configuration depuis l'application et la coller dans
 Si l'assistant indique qu'il ne peut pas lancer `helix-cli`, mettez le chemin complet de la commande dans `command` (sous Windows, le chemin de `helix-cli.exe` indiqué dans [Installation](/fr/cli/demarrage/installation)).
 </Tip>
 
+## Le skill Flight Planner
+
+Le MCP donne les outils à l'assistant. Le **skill** lui dit quel outil employer pour quelle action : dessiner une zone, régler les paramètres, calculer, contrôler, exporter, envoyer au drone, dans le bon ordre, et ce qu'il faut éviter. C'est un seul fichier texte, `SKILL.md`, au format Agent Skills, rédigé en anglais. Les instructions copiées plus haut demandent déjà à l'assistant de l'installer.
+
+<Tabs>
+  <Tab title="Claude Code">
+    Téléchargez [SKILL.md](/skills/helix-planner/SKILL.md) dans `~/.claude/skills/helix-planner/` (sous Windows, `%USERPROFILE%\.claude\skills\helix-planner\`). Claude Code le prend en compte sans redémarrer.
+  </Tab>
+  <Tab title="Claude Desktop et claude.ai">
+    Téléchargez [helix-planner.zip](/skills/helix-planner.zip), puis dans Claude ouvrez **Customize**, **Skills**, **+**, **Upload a skill** (libellés de l'interface anglaise de Claude) et choisissez le fichier. Ne le décompressez pas.
+  </Tab>
+  <Tab title="Autres assistants">
+    Si votre assistant lit les Agent Skills, placez [SKILL.md](/skills/helix-planner/SKILL.md) dans un dossier `helix-planner` de son dossier de skills. Sinon, la règle enregistrée par les instructions copiées joue le même rôle.
+  </Tab>
+</Tabs>
+
 ## La carte des Réglages
 
 La carte **Serveur MCP (agent IA)** se trouve dans **Réglages**, section **Serveur**. Elle affiche :
@@ -98,7 +114,7 @@ La note sous **État** rappelle que le serveur démarre avec l'application, en l
 
 ## Ce que voit l'assistant
 
-- **Les outils :** les 39 outils de la [référence des commandes](/fr/cli/reference/missions-et-vols), avec leur description (en anglais) et le schéma de leurs arguments. Les outils qui ne font que lire sont signalés comme tels.
+- **Les outils :** les 41 outils de la [référence des commandes](/fr/cli/reference/missions-et-vols), avec leur description (en anglais) et le schéma de leurs arguments. Les outils qui ne font que lire sont signalés comme tels.
 - **Une indication d'usage :** le serveur indique à l'assistant l'ordre habituel d'emploi : lister les missions, en ouvrir une, lire sa géométrie, sélectionner ou ajouter un élément, régler les paramètres, calculer le plan, lancer le contrôle qualité. Les distances sont en mètres, les angles en degrés, les coordonnées en WGS84, et les outils agissent sur l'élément actif.
 - **Des erreurs qu'il peut lire :** quand un outil échoue, l'assistant reçoit le texte `CODE: message`, signalé comme une erreur, pour pouvoir corriger son appel. Un outil qui n'existe pas est signalé comme une erreur de protocole.
 - **La progression :** pour les opérations longues (plan, contrôle qualité), un assistant qui le demande reçoit des notifications de progression.
