@@ -1,111 +1,146 @@
 ---
-title: "Work with DJI (Pilot and Cloud)"
-description: "Send a mission to DJI Pilot locally or through the Cloud, manage the local server and find the waylines you sent."
+title: "Send to a DJI drone"
+description: "Send a mission to DJI Pilot through the Cloud, to the remote controller over the local network with no internet, or to DJI Fly over USB."
 icon: "plane"
 ---
 
-For a DJI drone, you can send the flight plan straight into **DJI Pilot**, with no file to carry:
+For a DJI drone, the **Send to DJI Pilot** entry of the export window sends the flight plan with no file to carry. Three destinations:
 
-- **Local**: over the local network (Wi-Fi), to the remote controller, with no internet;
-- **Cloud**: through the Helix portal, then the DJI server.
+| Destination | For which drone | What you need |
+|---|---|---|
+| **Cloud** | Drone flown with **DJI Pilot** | An internet connection and a licence that allows DJI cloud publishing. |
+| **Send to the RC (local)** | Remote controller with the Helix app installed | The remote controller and this computer on the same network. No internet needed. |
+| **DJI Fly (USB)** | Drone flown with **DJI Fly** | The DJI Fly phone or tablet connected to this computer by USB (Windows). |
 
 A **wayline** is a flight plan as DJI Pilot stores it in its library.
 
-## Before you send
+## Before sending
 
 - The mission must be **computed**: otherwise, "Compute the mission before exporting."
-- The flight must use a **DJI drone** that works with DJI Pilot. For another aircraft, **Local** and **Cloud** are greyed out with "Non-DJI aircraft — reserved for DJI drones".
-- Drones flown with **DJI Fly** do not receive a plan remotely: export the KMZ file (see [Export the flight plan](/flight-planner/import-export/exporter)).
+- The flight must use a **DJI drone**. For another aircraft, the destinations are greyed out with "Non-DJI aircraft — reserved for DJI drones".
+- **DJI Fly (USB)** is only offered for a DJI Fly drone (otherwise: "Not a DJI Fly drone"), and only on Windows.
 
-## Send to DJI Pilot
+## Open the send window
 
 <Steps>
   <Step title="Open the export">
     Click **EXPORT** at the top right of the mission.
   </Step>
   <Step title="Choose Send to DJI Pilot">
-    The **Send to DJI Pilot** window opens. It shows the state of the **Local server**, the altitude reference and the two destinations.
+    The **Send to DJI Pilot** window opens with the three destinations.
   </Step>
-  <Step title="Choose the altitude reference">
-    Under **Altitude reference (DJI WPML)**:
-    - **Absolute AMSL** *(default)*: altitudes above sea level;
-    - **Relative to takeoff**: heights above the takeoff point.
-  </Step>
-  <Step title="Choose Local or Cloud">
-    - **Local**: "LAN bridge to DJI Pilot on the same remote controller". Start the local server first (see below).
-    - **Cloud**: "Publishes waylines on the Helix portal for DJI Pilot".
-  </Step>
-  <Step title="Tick the plans and send">
-    Under **Plans to send**, tick the flights to send, check the altitude reference, then click **Send** (or **Send 3 plans**).
+  <Step title="Choose the altitude reference (DJI Pilot)">
+    For a DJI Pilot drone, under **Altitude reference (DJI WPML)**:
+    - **Absolute** *(default)*: altitudes above sea level; the mission does not depend on the exact takeoff spot;
+    - **Relative to takeoff**: heights above the takeoff point; take off from the planned point.
+
+    This choice does not appear for a DJI Fly mission: DJI Fly reads only heights above takeoff.
   </Step>
 </Steps>
 
-<Frame caption="Send to DJI Pilot window: local server, altitude reference, Local and Cloud">
-  <img src="/images/flight-planner/dji-envoyer.png" alt="Send to DJI Pilot window with the local server state, the Absolute AMSL / Relative to takeoff choice and the Local and Cloud options" />
+<Frame caption="Send to DJI Pilot window for a DJI Pilot drone: altitude reference, Cloud, RC over the local network, DJI Fly greyed out">
+  <img src="/images/flight-planner/dji-envoyer.png" alt="Send to DJI Pilot window with the Absolute / Relative to takeoff choice and the Cloud, Send to the RC (local) and DJI Fly (USB) destinations" />
 </Frame>
 
-### Local or Cloud: what is the difference?
+## Cloud
 
-| Option | When to choose it | What you need |
-|---|---|---|
-| **Local** | In the field, with the DJI remote controller on the same network as this computer. No internet needed. | The local server started, and DJI Pilot connected to this server. |
-| **Cloud** | To publish the plan and find it in DJI Pilot from anywhere. | An internet connection and a license that allows DJI cloud publishing. |
+**Cloud** ("Publishes waylines on the Helix portal for DJI Pilot"): tick the flights under **Plans to send**, then click **Send** (or **Send 3 plans**).
 
-If the license does not allow it: "Your license does not allow DJI cloud publishing."
+If the licence does not allow it: "Your licence does not allow DJI cloud publishing."
 
-After a **Cloud** send, the **Mission sent** notification shows the number of flights sent. If it shows **Sent, DJI relay pending**, the plan is on the Helix portal but not yet on the DJI server: the portal retries by itself, and the flight appears in DJI Pilot only once it is relayed.
+After sending, the **Mission sent** notification gives the number of flights sent. If it shows **Sent, DJI relay pending**, the plan is on the Helix portal but not yet on the DJI server: the portal retries on its own, and the flight appears in DJI Pilot only once relayed.
 
 <Note>
-DJI accepts only alphanumeric names (A–Z, a–z, 0–9), with no spaces or accents. Name your flights accordingly.
+DJI accepts only alphanumeric names (A–Z, a–z, 0–9), with no space or accent. Name your flights accordingly.
 </Note>
 
-## The local server (Local send)
+## Send to the RC (local)
 
-The local server lets DJI Pilot read the plans directly on this computer, over the local network.
+Sends the mission straight to the Helix app of a remote controller or tablet on the same network (Wi-Fi or the remote controller's hotspot), with no internet.
 
 <Steps>
-  <Step title="Start the server">
-    In the **Send to DJI Pilot** window, under **LOCAL SERVER**, click **START**. The state goes from **Offline** to **Starting…**, then **Active**. **STOP** stops it.
+  <Step title="Open local transfer on the device">
+    On the remote controller, open the **Local transfer** screen of the Helix app. It shows its address and waits for the transfer.
   </Step>
-  <Step title="Read the address and the code">
-    Click the **i** button next to the state. The **DJI Pilot bridge** window shows the **IP address** and the 6-digit **Code**. Click a value to copy it.
+  <Step title="Find the device">
+    In Helix, choose **Send to the RC (local)**, then click **Search**: the devices found are listed under **Devices found**; click yours. Otherwise, type its address in **Device address**.
   </Step>
-  <Step title="Connect DJI Pilot">
-    On the remote controller, open **DJI Pilot → Cloud Service → Open Platforms**, enter the address shown by Helix, then the code (local password).
+  <Step title="Enter the key">
+    Type the device password in **Device key**. Tick **Save the key on this computer** so you don't have to type it again (the **Forget the key** button clears it).
   </Step>
   <Step title="Send">
-    Go back to Helix and choose **Local**. The plans appear in the DJI Pilot library.
+    Click **Send**. Helix shows the result, for example "Sent to RC Plus: 12 received, 12 applied."
   </Step>
 </Steps>
 
-The **DJI Pilot bridge** window also shows the number of **Waylines** on the server and, as soon as a remote controller is connected, a **Remote controller** line. **Close** closes the window, **Stop** stops the server.
-
-<Frame caption="DJI Pilot bridge window: state, IP address, code and number of waylines (no remote controller connected here)">
-  <img src="/images/flight-planner/dji-pont.png" alt="DJI Pilot bridge window with the Active state, the IP address, the 6-digit code and the number of waylines" />
+<Frame caption="Send to the RC (local) window">
+  <img src="/images/flight-planner/envoi-rc-local.png" alt="Send to the RC (local) window with the devices found, the Search button, the device address and key" />
 </Frame>
 
-<Tip>
-The 6-digit code is changed in **Settings**, **Server** tab (**Local DJI Pilot server**, **Password** field). Saving it restarts the server. See [Settings](/flight-planner/reglages).
-</Tip>
+If the same data was edited on both sides, the **Edit conflicts** section lists it: choose **Keep mine** or **Take theirs**. Possible messages:
+
+| Message | What to do |
+|---|---|
+| **Wrong password** | Check the key shown on the device. |
+| **Too many attempts: wait before trying again.** | Wait a little before sending again. |
+| **Device unreachable: check the network and the Local transfer screen.** | Both devices must be on the same network, with the Local transfer screen open. |
+| **Different versions: update both apps.** | Update Helix on this computer and on the device. |
+
+## DJI Fly (USB)
+
+DJI Fly does not import files: Helix **replaces** an existing DJI Fly mission on the phone or tablet with yours, over the USB cable.
+
+<Steps>
+  <Step title="Prepare a mission in DJI Fly">
+    Once: in DJI Fly, with the drone on, create a waypoint mission. That is the one to replace.
+  </Step>
+  <Step title="Connect the device">
+    Connect the phone or tablet to this computer, pick **File transfer** in the USB notification and unlock the screen.
+  </Step>
+  <Step title="Choose DJI Fly (USB)">
+    The **Send to DJI Fly (USB)** window lists the device and its missions under **DJI Fly mission to replace**. **Search again** reads the connected devices again.
+  </Step>
+  <Step title="Choose the photos and the mission to replace">
+    Under **Photos (DJI Fly)**:
+    - **Timed shot** *(default)*: the file triggers no photo; before departure, set the camera to timed shot with the interval Helix gives;
+    - **At each point**: one photo at each point of the path (DJI Fly limits the number of points per flight).
+
+    Click the mission to replace, then **Send**.
+  </Step>
+  <Step title="Open the mission in DJI Fly">
+    Helix confirms **Mission sent to DJI Fly**. Open the mission with the date shown: it holds the new route (the list thumbnail stays the old one). The previous file is kept on this computer.
+  </Step>
+</Steps>
+
+<Frame caption="Send to DJI Pilot window for a DJI Fly drone: no altitude reference">
+  <img src="/images/flight-planner/dji-envoyer-fly.png" alt="Send to DJI Pilot window with no altitude choice, with Cloud, Send to the RC (local) and DJI Fly (USB)" />
+</Frame>
+
+<Frame caption="Send to DJI Fly (USB) window: photos and DJI Fly mission to replace">
+  <img src="/images/flight-planner/dji-fly-usb.png" alt="Send to DJI Fly (USB) window with the Timed shot / At each point choice and the DJI Fly mission to replace on the connected tablet" />
+</Frame>
+
+<Warning>
+DJI Fly heights are measured from takeoff: take off from the planned takeoff point. Some settings are removed from the file (in-flight calibrations, payload settings, rangefinder terrain follow…) and the speed may be lowered to the DJI Fly maximum: Helix tells you with a notification.
+</Warning>
+
+Possible messages: "No device found. Connect the phone or tablet, pick “File transfer” in the USB notification and unlock the screen."; "No DJI Fly mission on this device. Create one in DJI Fly with the drone on: that is the one to replace."
 
 ## The waylines of the mission
 
-The **DJI wayline** button (drone icon in the top bar of the mission) opens the list of flights of the mission already sent.
+The **DJI wayline** button (drone icon in the top bar of the mission) opens the list of the mission's flights sent to the Cloud, with their state:
 
-- **Cloud** tab: each flight sent ("Flight #1 · sync") with its state:
+| Badge | Meaning |
+|---|---|
+| **sync** | The latest version is on the cloud. |
+| **edited** | The flight changed since the last send: send it again. |
+| **DJI relay pending** | On the Helix portal, not yet on the DJI server. |
+| **never** | Never sent. |
 
-  | Badge | Meaning |
-  |---|---|
-  | **sync** | The latest version is on the cloud. |
-  | **edited** | The flight changed since the last send: send it again. |
-  | **DJI relay pending** | On the Helix portal, not yet on the DJI server. |
-  | **never** | Never sent. |
+The red trash icon on a line deletes the flight from the cloud.
 
-  The red trash icon on a line deletes the flight from the cloud. With nothing sent: "No flight from this mission has been pushed to the cloud from this machine yet. Use Export → DJI Pilot → Cloud."
-- **Local** tab (visible when the local server is active): the plans on the local server, as DJI Pilot sees them, from newest to oldest. With no plan: "No mission on the local server. Use Export → DJI Pilot → Local."
-
-<Frame caption="DJI wayline window, Cloud tab: one flight sent, up to date (sync)">
-  <img src="/images/flight-planner/dji-waylines.png" alt="DJI wayline window with the Local and Cloud tabs, and two sent flights marked sync" />
+<Frame caption="DJI wayline window: flights sent to the Cloud">
+  <img src="/images/flight-planner/dji-waylines.png" alt="DJI wayline window with the sent flights and their sync state" />
 </Frame>
 
 ## All missions of the account (DJI Cloud)

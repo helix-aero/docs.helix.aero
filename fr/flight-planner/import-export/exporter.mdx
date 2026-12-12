@@ -1,6 +1,6 @@
 ---
 title: "Exporter le plan de vol"
-description: "Enregistrer le plan de vol en .helix, KML ou KMZ WPML (DJI), ou l'envoyer directement vers DJI Pilot."
+description: "Enregistrer le plan de vol en .helix, KML ou KMZ WPML (DJI), l'envoyer vers un drone DJI, ou exporter le dossier de mission PDF et les couches SIG."
 icon: "download"
 ---
 
@@ -16,15 +16,21 @@ Au moins un vol doit être calculé. Tant que ce n'est pas le cas, le bouton **E
 Le bouton **EXPORT** se trouve en haut à droite, dans la barre de la mission.
 </Step>
 <Step title="Choisir une destination">
-La fenêtre propose deux entrées :
+La fenêtre propose quatre entrées :
 - **Plan de vol** (« .helix, KML (line/waypoint), KMZ WPML ») : enregistre un fichier ;
-- **Envoyer vers DJI Pilot** (« Choisir le référentiel d'altitude puis Local ou Cloud ») : envoie le plan au drone sans fichier à transporter. Voir [Travailler avec DJI](/fr/flight-planner/import-export/dji).
+- **Envoyer vers DJI Pilot** (« Cloud, radiocommande en local ou DJI Fly par USB ») : envoie le plan au drone sans fichier à transporter. Voir [Envoyer vers un drone DJI](/fr/flight-planner/import-export/dji) ;
+- **Dossier de mission (PDF)** (« Rapport de mission ») : le dossier à emporter sur le terrain ou à remettre au client (voir plus bas) ;
+- **Couches SIG** (« GeoJSON, Shapefile, DXF, GeoPackage ») : les zones, lignes de vol, trajectoires et points, pour un logiciel SIG ou de DAO.
 </Step>
 </Steps>
 
 <Frame caption="La fenêtre Exporter le plan de vol">
-  <img src="/images/flight-planner/export.png" alt="Fenêtre Exporter le plan de vol avec les options Plan de vol et Envoyer vers DJI Pilot" />
+  <img src="/images/flight-planner/export.png" alt="Fenêtre Exporter le plan de vol avec les entrées Plan de vol, Envoyer vers DJI Pilot, Dossier de mission (PDF) et Couches SIG" />
 </Frame>
+
+<Note>
+**Envoyer vers la RC (local)**, **Dossier de mission (PDF)** et **Couches SIG** s'ouvrent selon votre licence. Sans le droit, l'entrée reste visible et indique qu'elle n'est pas ouverte par votre licence.
+</Note>
 
 **Annuler** ferme la fenêtre sans rien exporter. Dans les écrans suivants, **Retour** revient à l'écran précédent.
 
@@ -90,7 +96,7 @@ Sous **Référentiel d'altitude (DJI WPML)** :
 
 | Option | Ce qu'elle fait | Par défaut |
 |---|---|---|
-| **AMSL absolu** | Altitudes au-dessus du niveau de la mer. La mission ne dépend pas du lieu exact de décollage. | Oui |
+| **Absolu** | Altitudes au-dessus du niveau de la mer. La mission ne dépend pas du lieu exact de décollage. | Oui |
 | **Relatif au décollage** | Hauteurs au-dessus du point de décollage. Décollez bien du point prévu. | — |
 
 Si un vol utilise le décollage sécurisé, Helix l'envoie toujours en altitude absolue et l'indique : en relatif, le drone redescendrait au sol.
@@ -118,24 +124,40 @@ Pour un drone piloté avec l'application **DJI Fly**, la fenêtre WPML change : 
 | **Prise à intervalle** | Le fichier ne déclenche aucune photo. Avant le départ, réglez l'appareil photo en prise à intervalle : Helix vous donne l'intervalle à utiliser. | Oui |
 | **À chaque point** | Une photo à chaque point du trajet. DJI Fly limite le nombre de points par vol. | — |
 
+DJI Fly n'importe pas de KMZ. Le plus simple est l'envoi **DJI Fly (USB)** : Helix remplace lui-même une mission DJI Fly du téléphone branché. Voir [Envoyer vers un drone DJI](/fr/flight-planner/import-export/dji#dji-fly-usb).
+
+<Warning>
+Les hauteurs sont mesurées depuis le décollage : décollez du point de décollage planifié. Certains réglages sont retirés du fichier (calibrations en vol, réglages de charge, suivi de terrain au télémètre…) et la vitesse peut être réduite au maximum de DJI Fly : Helix le signale par une notification.
+</Warning>
+
+## Dossier de mission (PDF)
+
+Le dossier de mission rassemble ce qu'il faut pour préparer et justifier le vol : pour chaque vol, durée, distance, appareil et autonomie, décollage et sécurité (plafond, altitude de retour, perte de liaison radio), tâches avec leur GSD, coordonnées des points et plans.
+
 <Steps>
-<Step title="Exporter le KMZ">
-Exportez le fichier comme ci-dessus.
+<Step title="Choisir Dossier de mission (PDF)">
+La fenêtre **Dossier de mission (PDF)** s'ouvre.
 </Step>
-<Step title="Préparer un vol factice dans DJI Fly">
-DJI Fly n'importe pas de KMZ : créez un vol par points factice dans DJI Fly.
+<Step title="Choisir les fichiers">
+Sous **Fichiers** :
+
+| Option | Ce qu'elle fait | Par défaut |
+|---|---|---|
+| **Un PDF pour tous les vols** | Un seul fichier PDF. | Oui |
+| **Un PDF par vol** | Un fichier par vol, dans le dossier choisi. | — |
+
+Avec plusieurs vols, cochez ceux à mettre dans le dossier.
 </Step>
-<Step title="Remplacer le fichier">
-Remplacez le fichier .kmz de ce vol factice par celui d'Helix, en gardant le même nom.
-</Step>
-<Step title="Décoller du point prévu">
-Les hauteurs sont mesurées depuis le décollage : décollez du point de décollage planifié.
+<Step title="Exporter">
+Cliquez sur **Exporter**, puis choisissez l'emplacement.
 </Step>
 </Steps>
 
-<Warning>
-DJI Fly ne reçoit pas de plan à distance : pour ces drones, **Local** et **Cloud** sont désactivés. Certains réglages sont aussi retirés du fichier (calibrations en vol, réglages de charge, suivi de terrain au télémètre…) et la vitesse peut être réduite au maximum de DJI Fly : Helix le signale par une notification.
-</Warning>
+<Frame caption="La fenêtre Dossier de mission (PDF)">
+  <img src="/images/flight-planner/export-pdf.png" alt="Fenêtre Dossier de mission (PDF) avec le choix Un PDF pour tous les vols / Un PDF par vol" />
+</Frame>
+
+Un vol dont une tâche n'est pas calculée apparaît sans durée ni distance, avec la mention « Durée et distance absentes : une tâche de ce vol n'est pas calculée ou son calcul n'est plus à jour. » Un vol plus long que l'autonomie utilisable de l'appareil est signalé.
 
 ## Si un problème est détecté sur le vol
 
@@ -148,7 +170,7 @@ Des avertissements moins graves s'affichent en bandeau en haut de la fenêtre (*
 
 ## Voir aussi
 
-- [Travailler avec DJI (Pilot et Cloud)](/fr/flight-planner/import-export/dji)
+- [Envoyer vers un drone DJI](/fr/flight-planner/import-export/dji)
 - [Importer des données](/fr/flight-planner/import-export/importer)
 - [Contrôle qualité (QC)](/fr/flight-planner/qualite/controle-qualite)
 - [Altitude, GSD et vitesse](/fr/flight-planner/parametres/onglet-vol)
