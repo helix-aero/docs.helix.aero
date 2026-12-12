@@ -1,6 +1,6 @@
 ---
 title: "Export the flight plan"
-description: "Save the flight plan as .helix, KML or WPML KMZ (DJI), or send it straight to DJI Pilot."
+description: "Save the flight plan as .helix, KML or WPML KMZ (DJI), send it to a DJI drone, or export the PDF mission report and the GIS layers."
 icon: "download"
 ---
 
@@ -16,15 +16,21 @@ At least one flight must be computed. Until then, the **EXPORT** button stays gr
 The **EXPORT** button is at the top right, in the mission bar.
 </Step>
 <Step title="Choose a destination">
-The window offers two entries:
+The window offers four entries:
 - **Flight plan** (".helix, KML (line/waypoint), KMZ WPML"): saves a file;
-- **Send to DJI Pilot** ("Choose the altitude reference then Local or Cloud"): sends the plan to the drone with no file to carry. See [Work with DJI](/flight-planner/import-export/dji).
+- **Send to DJI Pilot** ("Cloud, remote controller over the local network or DJI Fly over USB"): sends the plan to the drone with no file to carry. See [Send to a DJI drone](/flight-planner/import-export/dji);
+- **Mission report (PDF)** ("Mission report"): the report to take to the field or hand to the client (see below);
+- **GIS layers** ("GeoJSON, Shapefile, DXF, GeoPackage"): the areas, flight lines, routes and points, for GIS or CAD software.
 </Step>
 </Steps>
 
 <Frame caption="The Export the flight plan window">
-  <img src="/images/flight-planner/export.png" alt="Export the flight plan window with the Flight plan and Send to DJI Pilot options" />
+  <img src="/images/flight-planner/export.png" alt="Export the flight plan window with the Flight plan, Send to DJI Pilot, Mission report (PDF) and GIS layers entries" />
 </Frame>
+
+<Note>
+**Send to the RC (local)**, **Mission report (PDF)** and **GIS layers** open according to your licence. Without the right, the entry stays visible and says it is not enabled by your licence.
+</Note>
 
 **Cancel** closes the window without exporting anything. On the next screens, **Back** returns to the previous screen.
 
@@ -90,7 +96,7 @@ Under **Altitude reference (DJI WPML)**:
 
 | Option | What it does | Default |
 |---|---|---|
-| **Absolute AMSL** | Altitudes above sea level. The mission does not depend on the exact takeoff spot. | Yes |
+| **Absolute** | Altitudes above sea level. The mission does not depend on the exact takeoff spot. | Yes |
 | **Relative to takeoff** | Heights above the takeoff point. Take off from the planned point. | — |
 
 If a flight uses a safe takeoff, Helix always sends it in absolute altitude and says so: in relative mode, the drone would descend to the ground.
@@ -118,24 +124,40 @@ For a drone flown with the **DJI Fly** app, the WPML window changes: there is no
 | **Timed shot** | The file triggers no photo. Before departure, set the camera to timed shot: Helix gives you the interval to use. | Yes |
 | **At each point** | One photo at each point of the path. DJI Fly limits the number of points per flight. | — |
 
+DJI Fly does not import KMZ files. The simplest way is the **DJI Fly (USB)** send: Helix itself replaces a DJI Fly mission on the connected phone. See [Send to a DJI drone](/flight-planner/import-export/dji#dji-fly-usb).
+
+<Warning>
+Heights are measured from takeoff: take off from the planned takeoff point. Some settings are removed from the file (in-flight calibrations, payload settings, rangefinder terrain follow…) and the speed may be lowered to the DJI Fly maximum: Helix tells you with a notification.
+</Warning>
+
+## Mission report (PDF)
+
+The mission report gathers what you need to prepare and justify the flight: for each flight, duration, distance, aircraft and endurance, takeoff and safety (ceiling, return altitude, radio link loss), tasks with their GSD, point coordinates and plans.
+
 <Steps>
-<Step title="Export the KMZ">
-Export the file as above.
+<Step title="Choose Mission report (PDF)">
+The **Mission report (PDF)** window opens.
 </Step>
-<Step title="Prepare a dummy flight in DJI Fly">
-DJI Fly does not import KMZ files: create a dummy waypoint flight in DJI Fly.
+<Step title="Choose the files">
+Under **Files**:
+
+| Option | What it does | Default |
+|---|---|---|
+| **One PDF for all flights** | A single PDF file. | Yes |
+| **One PDF per flight** | One file per flight, in the chosen folder. | — |
+
+With several flights, tick the ones to include.
 </Step>
-<Step title="Replace the file">
-Replace the .kmz file of this dummy flight with the one from Helix, keeping the same name.
-</Step>
-<Step title="Take off from the planned point">
-Heights are measured from takeoff: take off from the planned takeoff point.
+<Step title="Export">
+Click **Export**, then choose the location.
 </Step>
 </Steps>
 
-<Warning>
-DJI Fly does not receive a plan remotely: for these drones, **Local** and **Cloud** are turned off. Some settings are also removed from the file (in-flight calibrations, payload settings, rangefinder terrain follow…) and the speed may be lowered to the DJI Fly maximum: Helix tells you with a notification.
-</Warning>
+<Frame caption="The Mission report (PDF) window">
+  <img src="/images/flight-planner/export-pdf.png" alt="Mission report (PDF) window with the One PDF for all flights / One PDF per flight choice" />
+</Frame>
+
+A flight with a task that is not computed appears without duration or distance, with "Duration and distance missing: a task of this flight is not computed or its result is out of date." A flight longer than the aircraft's usable endurance is flagged.
 
 ## If a problem is detected on the flight
 
@@ -147,7 +169,7 @@ Less serious warnings appear as a banner at the top of the window (**Warning** o
 
 ## See also
 
-- [Work with DJI (Pilot and Cloud)](/flight-planner/import-export/dji)
+- [Send to a DJI drone](/flight-planner/import-export/dji)
 - [Import data](/flight-planner/import-export/importer)
 - [Quality control (QC)](/flight-planner/qualite/controle-qualite)
 - [Altitude, GSD and speed](/flight-planner/parametres/onglet-vol)
